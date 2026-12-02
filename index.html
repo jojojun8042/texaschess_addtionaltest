@@ -1112,7 +1112,7 @@ table.hrk td:first-child{width:34%;white-space:normal}table.hrk td:first-child b
 .vxmtt{display:flex;flex-direction:column;min-width:0;line-height:1.3;padding-right:34px}
 .vxmtt b{font-size:15px}
 .vxmtt span{font-size:11.5px;font-weight:500;color:var(--mu);margin-top:2px;word-break:keep-all}
-.vxnew{position:absolute;top:10px;right:10px;font-style:normal;font-size:10px;font-weight:900;letter-spacing:.04em;padding:2px 7px;border-radius:999px;background:var(--gr);color:#14210b}
+.vxnew{position:absolute;top:10px;right:10px;font-style:normal;font-size:10.5px;font-weight:900;letter-spacing:.05em;padding:2px 8px;border-radius:999px;background:#e5484d;color:#fff;box-shadow:0 1px 4px rgba(229,72,77,.45)}
 /* 변형 목록 · 상세 페이지 */
 .vxgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .vxcard{display:flex!important;align-items:flex-start;gap:14px;width:100%;min-height:0;padding:16px!important;border-radius:16px;text-align:left;background:linear-gradient(145deg,color-mix(in srgb,var(--pn) 94%,#fff 6%),var(--pn));box-shadow:var(--shadow);font-weight:inherit}
@@ -1159,7 +1159,7 @@ table.hrk td:first-child{width:34%;white-space:normal}table.hrk td:first-child b
 .vxpn{margin-top:10px}
 .vxseg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .vxseg button{min-height:40px;padding:8px}
-.vxseg button.on{background:var(--gr);color:#14210b;border-color:var(--gr)}
+.vxseg button.on{background:#3f7d1c!important;color:#fff!important;border-color:#3f7d1c!important}
 .vxmr{margin-top:14px}
 .vxmr button{flex:1}
 .vxrm{margin:0 0 10px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--gr) 12%,transparent);font-size:14px;text-align:center}
@@ -1221,7 +1221,8 @@ table.hrk td:first-child{width:34%;white-space:normal}table.hrk td:first-child b
 .sq.vwall{background-image:repeating-linear-gradient(0deg,rgba(120,60,30,.55) 0 22%,rgba(60,30,15,.6) 22% 25%)!important}
 .vxb{position:absolute;font-style:normal;pointer-events:none;line-height:1;z-index:2}
 .vxbc{inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(16px,3.4vw,34px);filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
-.vxbk{right:2px;bottom:2px;font-size:clamp(11px,2.2vw,17px);letter-spacing:-1px;background:rgba(18,24,34,.78);border-radius:7px;padding:2px 3px;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.vxbk{right:2px;bottom:2px;display:flex;gap:1px;font-size:clamp(11px,2.2vw,17px);background:#8fd8fb;border:1px solid #38a9dd;border-radius:7px;padding:1px 2px;box-shadow:0 1px 3px rgba(0,0,0,.25);pointer-events:auto;cursor:help}
+.vxbk span{line-height:1}
 .sq.vtg{box-shadow:inset 0 0 0 4px #f4ca63;cursor:pointer}
 .sq.vtd{filter:brightness(.72)}
 /* 쇼다운 아이템 시간 */
@@ -1299,10 +1300,60 @@ table.hrk td:first-child{width:34%;white-space:normal}table.hrk td:first-child b
 .mpsd .pbs .cards{gap:4px}
 .mpsd .pbs .c{width:38px;height:55px;font-size:14px}
 .mpsd .pbs .pb{padding:6px 8px}
+
+/* ===== v17 ===== */
+.sq.vfog,.sq.vwall,.sq.vtg,.sq.vtd{transition:none!important}
+.vxbc{pointer-events:auto}
+.vxbox img{width:82%;height:82%;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));animation:vxbob 2.4s ease-in-out infinite}
+@keyframes vxbob{50%{transform:translateY(-4%)}}
+#vxtip{position:fixed;z-index:9999;max-width:280px;padding:10px 12px;border-radius:12px;background:var(--pn);color:var(--tx);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.28);font-size:13px;line-height:1.5;pointer-events:none;display:none;word-break:keep-all}
+#vxtip p{margin:4px 0 0}
+.vxth{display:flex;gap:8px;align-items:center}
+.vxth b{font-size:14.5px}
+.vxtg{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--mu);margin-top:1px}
+.vxtw{margin-top:6px;font-size:11.5px;color:var(--mu)}
+.vit.used{cursor:help;opacity:.92}
+.vxsub{display:flex;align-items:center;gap:6px;margin:10px 0 5px;font-size:12.5px;font-weight:800;color:var(--mu)}
+.vxsub span{font-size:11px;padding:0 6px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line)}
+.vxsv{background:color-mix(in srgb,var(--gr) 22%,var(--surface-2))!important;color:var(--tx)!important;border-color:color-mix(in srgb,var(--gr) 55%,var(--line))!important}
+.vxres{display:flex!important;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:56px;margin-bottom:8px;padding:10px 14px!important;border-radius:14px;text-align:left;border:2px solid color-mix(in srgb,var(--gr) 65%,var(--line))!important;background:color-mix(in srgb,var(--gr) 12%,var(--surface-2))}
+.vxres b{font-size:15px}
+.vxres span{font-size:12.5px;color:var(--mu);font-weight:600}
+.vxhb{position:relative;display:flex!important;align-items:center;gap:12px;width:100%;min-height:54px;margin-top:8px;padding:8px 14px!important;border-radius:14px;text-align:left;flex:none;background:linear-gradient(120deg,color-mix(in srgb,var(--gr) 16%,var(--surface-2)),var(--surface-2));border-color:color-mix(in srgb,var(--gr) 45%,var(--line))}
+.vxhb>svg{width:22px;height:22px;flex:none;color:var(--gr)}
+.vxhb>span{display:flex;flex-direction:column;min-width:0;line-height:1.3;padding-right:44px}
+.vxhb b{font-size:15px}
+.vxhb small{font-size:11.5px;color:var(--mu);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vxhb .vxnew{top:50%;transform:translateY(-50%);right:12px}
+/* 버그하우스: 내 판 크게, 동료 판은 왼쪽 아래 작게 */
+.mpbh{display:flex!important;flex-direction:column;gap:14px;align-items:flex-start}
+.mpbw.big{width:100%;max-width:640px}
+.mpbw.sm{width:min(100%,300px)}
+.mpbw.sm .mpbar{padding:4px 6px}
+.mpbw.sm .mpbn b{font-size:12.5px}
+/* 육각형 3인 체스 */
+.hxb{display:block;width:100%;max-width:680px;margin:0 auto;user-select:none;overflow:visible}
+.hq polygon{fill:#eee8d6;stroke:rgba(40,40,30,.22);stroke-width:.35;cursor:pointer}
+.hq.d polygon{fill:#76966a}
+.hq.lm.l polygon{fill:#f7eda8}.hq.lm.d polygon{fill:#a7be71}
+.hq.sel polygon{fill:#f5df72}
+.hq.kchk polygon{fill:#ff7b7b}
+.hq.sdq polygon{stroke:#e5484d;stroke-width:1.2}
+.hq image{pointer-events:none}
+.hmv{fill:rgba(18,28,41,.34);pointer-events:none}
+.hcp{fill:none;stroke:rgba(25,35,43,.5);stroke-width:1.1;pointer-events:none}
+.mph{width:100%;margin:4px 0 0}
+.vxlv{display:flex;flex-direction:column;gap:8px}
+.vxlvh{display:flex;gap:10px;align-items:center}
+.vxlvh .vxce{width:40px;height:40px;font-size:22px;border-radius:12px}
+.vxlv{align-items:stretch}
+.vxlv>button{width:100%;justify-content:center}
+.vxlvh{justify-content:center}
+.vxlv .lvm{text-align:center}
 </style>
 </head><body class="fit">
 <header><span class="logo" data-a="home"><img id="lg" src="data:image/png;base64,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" alt=""><span class="lgw">Texas Chess</span></span><span class="mu hm">체스 × 포커</span><span id="hauth" style="margin-left:auto;display:flex;gap:6px;align-items:center"></span><button class="mnb" data-a="menu" title="메뉴" aria-label="메뉴"><span class="lgt"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.1"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></g></svg>메뉴</span><span class="sht"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.1"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></g></svg></span></button><button data-a="rules"><span class="lgt">규칙·족보</span><span class="sht">규칙</span></button><button data-a="set" title="설정" aria-label="설정"><span class="lgt">설정</span><span class="sht"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="16" cy="7" r="2.4" fill="currentColor"/><circle cx="8" cy="17" r="2.4" fill="currentColor"/></svg></span></button><img id="hav" class="av" data-a="prof" alt="프로필" title="프로필"></header>
-<main><div id="home"><div class="hl"><div class="hero"><h1><span class="h1w">TEXAS</span> <span class="h1w">CHESS</span></h1><p class="sub">체스로 길을 열고, 포커로 승부를 가리세요!</p></div><div class="hcards"><div class="card"><b>AI 대결</b><div class="mu">컴퓨터와 연습해 보세요. 시간 제한과 레이팅 변동이 없습니다.</div><div class="row"><button class="g" style="flex:1" data-a="ai" data-c="w">백으로 시작</button><button class="g" style="flex:1" data-a="ai" data-c="b">흑으로 시작</button><button style="flex:1" data-a="ai" data-c="r">랜덤</button></div></div><div class="card"><b>온라인 게임</b><div class="mu">유저와 자동 매칭하거나, 방 코드로 친구와 대결할 수 있습니다. 시간 제한이 적용됩니다. (로그인 필요)</div><div class="row"><button class="g" style="flex:1" data-a="mm">무작위 게임</button><button class="g" style="flex:1" data-a="fr">친선 게임</button></div></div></div><nav class="qk" aria-label="바로가기"><button data-a="go" data-v="rank"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><span>순위표</span></button><button data-a="go" data-v="tut"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>튜토리얼</span></button><button data-a="go" data-v="watch"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>관전</span></button><button data-a="go" data-v="friends"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg><span>친구</span></button><button data-a="go" data-v="ach"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="6"/><path d="M8.5 9.8 5 2h5l2 4 2-4h5l-3.5 7.8"/></svg><span>업적</span></button><button data-a="go" data-v="forum"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14.5h4"/></svg><span>포럼</span></button></nav></div><div class="hr"><div class="card gd"><div class="gdv" id="gdv"><div class="gdt" id="gdt"><div class="gds"><div class="gdi" data-i="0"></div><div class="gdx"><b>1. 체스로 시작해요</b><p>평소처럼 체스를 둡니다. 그러다 상대 기물을 잡는 수를 두면 바로 기물을 가져가지 않고, 쇼다운으로 결과를 가립니다.</p></div></div><div class="gds"><div class="gdi" data-i="1"></div><div class="gdx"><b>2. 쇼다운 진행 방식</b><p>앤티를 내고 각자 손패 2장을 고른 뒤, 커뮤니티 카드 4장과 합쳐 6장의 족보로 겨룹니다. 공격자는 칩을 올릴 수 있고, 방어자는 콜 또는 폴드를 선택합니다.</p></div></div><div class="gds"><div class="gdi" data-i="2"></div><div class="gdx"><b>3. 기물별 특수 기능</b><p>나이트는 카드 교체, 비숍은 베팅 상한 15칩, 룩은 커뮤니티 카드 한 장 미리보기, 퀸은 손패 3장 선택입니다. 킹은 마지막 커뮤니티 카드 선택, 손패 3장입니다.</p></div></div><div class="gds"><div class="gdi" data-i="3"></div><div class="gdx"><b>4. 승패 결정 방식</b><p>체크메이트를 하거나, 킹 포획 쇼다운에서 이기거나, 상대의 칩이 0이 되면 승리합니다. 스테일메이트는 칩이 더 많은 쪽이 이깁니다.</p></div></div></div></div><div class="gdn"><button class="gar" data-a="gp" aria-label="이전">‹</button><span class="gdd"><i data-a="gdt" data-v="0"></i><i data-a="gdt" data-v="1"></i><i data-a="gdt" data-v="2"></i><i data-a="gdt" data-v="3"></i></span><button class="gar" data-a="gn" aria-label="다음">›</button></div></div></div></div>
+<main><div id="home"><div class="hl"><div class="hero"><h1><span class="h1w">TEXAS</span> <span class="h1w">CHESS</span></h1><p class="sub">체스로 길을 열고, 포커로 승부를 가리세요!</p></div><div class="hcards"><div class="card"><b>AI 대결</b><div class="mu">컴퓨터와 연습해 보세요. 시간 제한과 레이팅 변동이 없습니다.</div><div class="row"><button class="g" style="flex:1" data-a="ai" data-c="w">백으로 시작</button><button class="g" style="flex:1" data-a="ai" data-c="b">흑으로 시작</button><button style="flex:1" data-a="ai" data-c="r">랜덤</button></div></div><div class="card"><b>온라인 게임</b><div class="mu">유저와 자동 매칭하거나, 방 코드로 친구와 대결할 수 있습니다. 시간 제한이 적용됩니다. (로그인 필요)</div><div class="row"><button class="g" style="flex:1" data-a="mm">무작위 게임</button><button class="g" style="flex:1" data-a="fr">친선 게임</button></div></div></div><nav class="qk" aria-label="바로가기"><button data-a="go" data-v="rank"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><span>순위표</span></button><button data-a="go" data-v="tut"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg><span>튜토리얼</span></button><button data-a="go" data-v="watch"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>관전</span></button><button data-a="go" data-v="friends"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg><span>친구</span></button><button data-a="go" data-v="ach"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="6"/><path d="M8.5 9.8 5 2h5l2 4 2-4h5l-3.5 7.8"/></svg><span>업적</span></button><button data-a="go" data-v="forum"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14.5h4"/></svg><span>포럼</span></button></nav><button class="vxhb" data-a="go" data-v="vars"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.4l-4.8 2.5.9-5.4L4.2 8.7l5.4-.8z"/><path d="M4 21h16"/></svg><span><b>변형 체스</b><small>크레이지하우스 · 버그하우스 · 포그 오브 워 · 3인 · 4인 · 쓰리체크 · 아이템전</small></span><i class="vxnew">NEW</i></button></div><div class="hr"><div class="card gd"><div class="gdv" id="gdv"><div class="gdt" id="gdt"><div class="gds"><div class="gdi" data-i="0"></div><div class="gdx"><b>1. 체스로 시작해요</b><p>평소처럼 체스를 둡니다. 그러다 상대 기물을 잡는 수를 두면 바로 기물을 가져가지 않고, 쇼다운으로 결과를 가립니다.</p></div></div><div class="gds"><div class="gdi" data-i="1"></div><div class="gdx"><b>2. 쇼다운 진행 방식</b><p>앤티를 내고 각자 손패 2장을 고른 뒤, 커뮤니티 카드 4장과 합쳐 6장의 족보로 겨룹니다. 공격자는 칩을 올릴 수 있고, 방어자는 콜 또는 폴드를 선택합니다.</p></div></div><div class="gds"><div class="gdi" data-i="2"></div><div class="gdx"><b>3. 기물별 특수 기능</b><p>나이트는 카드 교체, 비숍은 베팅 상한 15칩, 룩은 커뮤니티 카드 한 장 미리보기, 퀸은 손패 3장 선택입니다. 킹은 마지막 커뮤니티 카드 선택, 손패 3장입니다.</p></div></div><div class="gds"><div class="gdi" data-i="3"></div><div class="gdx"><b>4. 승패 결정 방식</b><p>체크메이트를 하거나, 킹 포획 쇼다운에서 이기거나, 상대의 칩이 0이 되면 승리합니다. 스테일메이트는 칩이 더 많은 쪽이 이깁니다.</p></div></div></div></div><div class="gdn"><button class="gar" data-a="gp" aria-label="이전">‹</button><span class="gdd"><i data-a="gdt" data-v="0"></i><i data-a="gdt" data-v="1"></i><i data-a="gdt" data-v="2"></i><i data-a="gdt" data-v="3"></i></span><button class="gar" data-a="gn" aria-label="다음">›</button></div></div></div></div>
 <div id="acct" style="display:none"></div><div id="pg" style="display:none"></div>
 <div id="game"><div><div id="top"></div><div id="bd"></div><div id="bot"></div></div><div id="side"></div></div></main>
 <footer class="sft" id="sft"><nav aria-label="약관 및 정책"><a href="/terms" data-a="go" data-v="terms">이용약관</a><i>·</i><a href="/privacy" data-a="go" data-v="privacy" class="sfb">개인정보처리방침</a><i>·</i><a href="/licenses" data-a="go" data-v="licenses">라이선스</a><i>·</i><a href="#" data-a="go" data-v="fb">문의하기</a></nav><p>© 2026 Texas Chess. All rights reserved.</p></footer>
@@ -2239,7 +2290,7 @@ function specView(){const g=JSON.parse(JSON.stringify(G));g.deck=[];const P=g.pe
 function specHands(){if(!G||!G.h)return'';const nm=t=>esc(PI&&PI[t]&&PI[t].name||NM[t]);return`<div class="card sph"><b>양쪽 손패</b>${['b','w'].map(t=>`<div class="sphr"><span class="mu"><i class="sd2 ${t=='w'?'wh':'bl'}"></i>${NM[t]} · ${nm(t)}</span><div class="cards">${(G.h[t]||[]).map(x=>Number.isInteger(x)&&x>=0?cd(x,''):bk(1)).join('')||'<span class="mu">없음</span>'}</div></div>`).join('')}</div>`}
 function liveSync(force){if(!(mode==='on'&&isHost&&G&&PI&&PI.gid&&fbDb&&started))return;if(!featOn('spec')||!PSPEC){liveDel();return}const n=Date.now();if(!force&&n-LVW<500){clearTimeout(LVT);LVT=setTimeout(()=>liveSync(true),500-(n-LVW));return}LVW=n;clearTimeout(LVT);
  const gid=PI.gid;if(LVG&&LVG!==gid)liveDel();const ref=fbDb.ref('live/'+gid);if(LVG!==gid){LVG=gid;try{ref.onDisconnect().remove()}catch(e){}}const pi=t=>{const q=PI[t]||{};return{name:String(q.name||NM[t]).slice(0,16),rating:Math.round(+q.rating||0),id:String(q.id||'').slice(0,64)}};
- ref.set({s:JSON.stringify(specView()),p:JSON.stringify({gid,w:pi('w'),b:pi('b')}),v:netVer,ts:fbNowS(),k:kind==='random'?'random':'friend',wn:pi('w').name,bn:pi('b').name,wr:pi('w').rating,br:pi('b').rating,mv:(G.mv||[]).length,o:G.over?1:0}).catch(()=>{});
+ ref.set({s:JSON.stringify(specView()),p:JSON.stringify({gid,w:pi('w'),b:pi('b'),vr:(G&&G.vr)||''}),v:netVer,ts:fbNowS(),k:kind==='random'?'random':'friend',wn:pi('w').name,bn:pi('b').name,wr:pi('w').rating,br:pi('b').rating,mv:(G.mv||[]).length,o:G.over?1:0}).catch(()=>{});
  clearTimeout(LVX);if(G.over)LVX=setTimeout(()=>{if(LVG===gid&&(!G||G.over||!PI||PI.gid!==gid))liveDel()},45000)}
 function liveDel(){clearTimeout(LVT);clearTimeout(LVX);if(LVG&&fbDb){const r=fbDb.ref('live/'+LVG);try{r.onDisconnect().cancel()}catch(e){}r.remove().catch(()=>{})}LVG=null}
 function onPref(m){PSPEC=!!(m&&m.sp);liveSync(true)}
@@ -2247,8 +2298,8 @@ function wStop(){try{WREF&&WREF.off('value',WCB)}catch(e){}WREF=WCB=null;WG=null
 function wcntDraw(){document.querySelectorAll('.wct').forEach(e=>{e.textContent=WCNT?' · 관전 '+WCNT+'명':''})}
 function wSync(){const want=mode==='on'&&G&&PI&&PI.gid&&fbDb&&!G.over?PI.gid:null;if(want===WG)return;wStop();if(!want)return;WG=want;WREF=fbDb.ref('watch/'+want);WCB=s=>{WCNT=Math.min(999,s.numChildren());wcntDraw()};WREF.on('value',WCB)}
 async function watchLoad(T){await dbReady();if(T!==PGT)return;lvStop();const q=fbDb.ref('live').orderByChild('ts').limitToLast(40);LVQ=q;
- LVQCB=s=>{if(T!==PGT||cv!=='watch')return;const L=[],now=fbNowS();s.forEach(c=>{const v=c.val()||{};if(!v.s||v.o||!(now-(+v.ts||0)<90000))return;if(LVG&&c.key===LVG)return;L.push({gid:c.key,wn:String(v.wn||'백').slice(0,16),bn:String(v.bn||'흑').slice(0,16),wr:Math.round(nz(v.wr,0,0,4000)),br:Math.round(nz(v.br,0,0,4000)),mv:Math.round(nz(v.mv,0,0,9999)),k:v.k==='random'?'무작위 게임':'친선 게임'})});L.reverse();
-  $('#pgc').innerHTML=(L.length?`<div class="lvs">${L.map(g=>`<div class="card lvr"><div class="lvp"><i class="sd2 wh"></i><b>${esc(g.wn)}</b><span class="mu">${g.wr||'-'}</span></div><span class="lvv">VS</span><div class="lvp"><i class="sd2 bl"></i><b>${esc(g.bn)}</b><span class="mu">${g.br||'-'}</span></div><div class="lvm mu">${g.k} · ${g.mv?Math.ceil(g.mv/2)+'수째 진행 중':'방금 시작'}</div><button class="g" data-a="spc" data-g="${esc(g.gid)}">${IC.eye}<span>관전하기</span></button></div>`).join('')}</div>`:emptyH(IC.eye,'지금 관전할 수 있는 게임이 없습니다.','다른 플레이어가 온라인 게임을 시작하면 여기에 바로 나타납니다.'))+`<p class="mu pgn">관전 중에는 양쪽 손패와 쇼다운에서 낸 카드를 모두 볼 수 있습니다. 관전을 원하지 않으면 메뉴에서 '내 게임 관전 허용'을 꺼 주세요.</p>`};
+ LVQCB=s=>{if(T!==PGT||cv!=='watch')return;const L=[],now=fbNowS();s.forEach(c=>{const v=c.val()||{};if(!v.s||v.o||!(now-(+v.ts||0)<90000))return;if(LVG&&c.key===LVG)return;L.push({gid:c.key,wn:String(v.wn||'백').slice(0,16),bn:String(v.bn||'흑').slice(0,16),wr:Math.round(nz(v.wr,0,0,4000)),br:Math.round(nz(v.br,0,0,4000)),mv:Math.round(nz(v.mv,0,0,9999)),k:v.k==='random'?'무작위 게임':'친선 게임',x:(()=>{try{return JSON.parse(v.p||'{}')||{}}catch(e){return{}}})()})});L.reverse();
+  $('#pgc').innerHTML=(L.length?`<div class="lvs">${L.map(g=>g.x&&g.x.mp?vxLiveMpH(g):`<div class="card lvr"><div class="lvp"><i class="sd2 wh"></i><b>${esc(g.wn)}</b><span class="mu">${g.wr||'-'}</span></div><span class="lvv">VS</span><div class="lvp"><i class="sd2 bl"></i><b>${esc(g.bn)}</b><span class="mu">${g.br||'-'}</span></div><div class="lvm mu">${g.x&&g.x.vr&&VXI[g.x.vr]?VXI[g.x.vr].n+' · ':''}${g.k} · ${g.mv?Math.ceil(g.mv/2)+'수째 진행 중':'방금 시작'}</div><button class="g" data-a="spc" data-g="${esc(g.gid)}">${IC.eye}<span>관전하기</span></button></div>`).join('')}</div>`:emptyH(IC.eye,'지금 관전할 수 있는 게임이 없습니다.','다른 플레이어가 온라인 게임을 시작하면 여기에 바로 나타납니다.'))+`<p class="mu pgn">관전 중에는 양쪽 손패와 쇼다운에서 낸 카드를 모두 볼 수 있습니다. 관전을 원하지 않으면 메뉴에서 '내 게임 관전 허용'을 꺼 주세요.</p>`};
  q.on('value',LVQCB)}
 function lvStop(){try{LVQ&&LVQ.off('value',LVQCB)}catch(e){}LVQ=LVQCB=null}
 async function specStart(gid){if(mode==='on'&&G&&!G.over)return toast('게임 중에는 관전할 수 없습니다.');try{await dbReady()}catch(e){return toast(e.message)}lvStop();stopNet();aiGen++;aiBusy=0;specStop();
@@ -2781,7 +2832,7 @@ const VXI={
  zh:{n:'크레이지 하우스',e:'🎒',mp:0,np:'1:1',tag:'잡은 기물을 내 편으로 드롭',d:['쇼다운에서 이겨서 잡은 상대 기물이 내 주머니로 들어옵니다.','내 차례에 기물을 움직이는 대신, 주머니의 기물을 빈칸에 내려놓을(드롭) 수 있어요.','폰은 1·8랭크에 드롭할 수 없고, 승급했던 기물은 잡히면 폰으로 돌아갑니다.']},
  bh:{n:'버그 하우스',e:'🤝',mp:1,np:'2:2 팀',seats:4,tag:'체스판 두 개 · 2:2 팀전',d:['네 명이 두 팀으로 나뉘어 체스판 두 개에서 동시에 대결합니다.','쇼다운에서 이겨 잡은 기물은 같은 팀 동료의 주머니로 가고, 동료는 그 기물을 자기 판에 드롭할 수 있어요.','두 판 중 한 판이라도 이기면 그 팀이 승리합니다.']},
  fog:{n:'포그 오브 워',e:'🌫️',mp:0,np:'1:1',tag:'보이지 않는 전장',d:['내 기물이 움직일 수 있는 칸까지만 보이고, 나머지는 안개로 가려집니다.','체크 개념이 없어서 킹이 위험한 칸으로 가도 경고가 없어요.','상대 킹을 쇼다운으로 잡거나 상대 칩을 모두 없애면 승리합니다.']},
- '3p':{n:'3인 체스',e:'🔺',mp:1,np:'3인',seats:3,tag:'세 명이 동시에 · 개인전',d:['세 명이 십자형 보드에서 각자 싸우는 개인전입니다.','시작 전에 주사위로 순서를 정하고, 정해진 순서대로 돌아가며 둡니다. (순서를 정할 때도 채팅 가능)','킹이 잡히거나 체크메이트 · 칩 소진이면 탈락, 마지막까지 살아남는 사람이 승리!']},
+ '3p':{n:'3인 체스',e:'🔺',mp:1,np:'3인',seats:3,tag:'육각형 보드 · 세 명 개인전',d:['세 명이 얄타식 육각형 보드(96칸)에서 각자 싸우는 개인전입니다.','시작 전에 주사위로 순서를 정하고, 정해진 순서대로 돌아가며 둡니다. (순서를 정할 때도 채팅 가능)','킹이 잡히거나 체크메이트 · 칩 소진이면 탈락, 마지막까지 살아남는 사람이 승리!']},
  '4p':{n:'4인 체스',e:'➕',mp:1,np:'4인',seats:4,tag:'십자형 보드 · 4명 개인전',d:['네 명이 십자형 보드에서 각자 싸우는 개인전입니다.','시작 전에 주사위로 순서를 정하고, 시계 방향으로 돌아가며 둡니다. (순서를 정할 때도 채팅 가능)','킹이 잡히거나 체크메이트 · 칩 소진이면 탈락, 마지막까지 살아남는 사람이 승리!']},
  '3c':{n:'쓰리 체크',e:'✅',mp:0,np:'1:1',tag:'체크 3번이면 승리',d:['상대 킹에게 체크를 3번 먼저 걸면 바로 승리합니다.','체크메이트 · 킹 포획 · 상대 칩 소진으로도 이길 수 있어요.','지금까지 건 체크 수는 화면 오른쪽에 표시됩니다.']},
  item:{n:'아이템전',e:'🎁',mp:0,np:'1:1',tag:'아이템 44종으로 판을 뒤집기',d:['시작할 때 아이템 3개를 받고, 쇼다운에서 지면 1개, 보드의 상자 칸(🎁)을 밟으면 1개를 더 얻습니다.','쇼다운 · 체스 · 칩 · 특수 아이템이 있고, 모든 아이템은 한 번 쓰면 사라집니다.','쇼다운 직전과 바닥패 공개 직후에 아이템을 고르는 시간이 있어요.']}
@@ -2842,7 +2893,7 @@ const vxCardT=x=>x>=0?ST[x/13|0]+RL(2+x%13):'?';
 /* ---- 상태 정리 (Firebase를 거치며 빈 배열이 사라져도 안전하게) ---- */
 function vxArr(o,k){if(!Array.isArray(o[k]))o[k]=o[k]&&typeof o[k]==='object'?Object.values(o[k]):[];return o[k]}
 function vxN(){const X=G&&G.vx;if(!X)return null;
- if(G.vr==='item'){['wall','mine','trap','portal','frz','shd','fog','pg','tax','box','ev'].forEach(k=>vxArr(X,k));if(!X.it||typeof X.it!=='object')X.it={};['w','b'].forEach(s=>vxArr(X.it,s));if(!X.pv)X.pv={};if(X.nb==null)X.nb=10;if(X.dmz==null)X.dmz=0;
+ if(G.vr==='item'){['wall','mine','trap','portal','frz','shd','fog','pg','tax','box','ev','ul'].forEach(k=>vxArr(X,k));if(!X.us||typeof X.us!=='object')X.us={};['w','b'].forEach(q=>vxArr(X.us,q));if(!X.it||typeof X.it!=='object')X.it={};['w','b'].forEach(s=>vxArr(X.it,s));if(!X.pv)X.pv={};if(X.nb==null)X.nb=10;if(X.dmz==null)X.dmz=0;
   const P=G.pend;if(P){if(!P.ix||typeof P.ix!=='object')P.ix={};const I=P.ix;if(!I.xc||typeof I.xc!=='object')I.xc={};if(!I.spy||typeof I.spy!=='object')I.spy={};['w','b'].forEach(s=>vxArr(I.spy,s));if(P.rdy==null)P.rdy=''}}
  if(G.vr==='zh'){if(!X.pk||typeof X.pk!=='object')X.pk={};['w','b'].forEach(s=>vxArr(X.pk,s));vxArr(X,'pr')}
  if(G.vr==='3c'&&!X.ck)X.ck={w:0,b:0};return X}
@@ -2850,13 +2901,14 @@ function vxRand(){if(!G)return null;const on=!!G.clk;let r=Math.random()*VXGW.re
 function vxSetup(g,v){const G0=G;G=g;g.vr=v;g.vx={};
  if(v==='zh')g.vx={pk:{w:[],b:[]},pr:[]};
  else if(v==='3c')g.vx={ck:{w:0,b:0}};
- else if(v==='item'){g.vx={it:{w:[],b:[]},box:[],nb:10,ply:0,wall:[],mine:[],trap:[],portal:[],frz:[],shd:[],fog:[],tt:null,jp:null,dm:null,pg:[],tax:[],dmz:0,pv:{},ev:[]};['w','b'].forEach(s=>{for(let i=0;i<3;i++)g.vx.it[s].push(vxRand())})}
+ else if(v==='item'){g.vx={it:{w:[],b:[]},box:[],nb:10,ply:0,wall:[],mine:[],trap:[],portal:[],frz:[],shd:[],fog:[],tt:null,jp:null,dm:null,pg:[],tax:[],dmz:0,pv:{},ev:[],ul:[],us:{w:[],b:[]}};['w','b'].forEach(s=>{for(let i=0;i<3;i++)g.vx.it[s].push(vxRand())})}
  g.log='백이 먼저 둡니다. ('+VXI[v].n+')';G=G0;return g}
 /* ---- 아이템 효과 위치 도우미 ---- */
 const vxAt=(a,q)=>(a||[]).some(e=>e.q===q);
 const vxWallAt=q=>!!(G&&G.vx&&vxAt(G.vx.wall,q));
 const vxPortalAt=q=>!!(G&&G.vx&&(G.vx.portal||[]).some(p=>p.a===q||p.b===q));
 function vxEmpty(q,s){const X=G.vx;return q>=0&&q<64&&G.bd[q]==='.'&&!vxAt(X.wall,q)&&!(X.box||[]).includes(q)&&!vxPortalAt(q)&&!vxAt(X.trap,q)&&!(X.mine||[]).some(m=>m.q===q&&m.o===s)}
+function vxNote(e){const X=G&&G.vx;if(!e||!X||!Array.isArray(X.ul)||!X.ul.length)return;const mv=e.s,l=X.ul.map(u=>{const d=VXIT[u.k];return d?(u.s!==mv?NM[u.s]+':':'')+d[0]+d[1]:''}).filter(Boolean);X.ul=[];if(l.length){e.it=l;e.t=(e.t||e.b||'')+' ['+l.join(', ')+']'}}
 function vxEv(s,x){const X=G.vx;if(!X)return;vxArr(X,'ev').push({s,x,id:rndHex(3)});if(X.ev.length>8)X.ev.splice(0,X.ev.length-8);G.log=x}
 /* 기물이 움직이거나 사라질 때 그 기물에 붙은 효과도 함께 옮김 */
 function vxMoveTrack(s,d){const X=G.vx;if(!X)return;['shd','fog','frz'].forEach(k=>(X[k]||[]).forEach(e=>{if(e.q===s)e.q=d}));if(X.tt&&X.tt.q===s)X.tt.q=d;if(X.jp&&X.jp.q===s){X.jp.q=d}if(X.pr){const i=X.pr.indexOf(s);if(i>=0)X.pr[i]=d}}
@@ -2891,7 +2943,7 @@ function vxItemFilter(L,bd,t){const X=G.vx;if(!X)return L;
 function vxDoMove0(s,d,pr){if(G.over||G.pend)return;const X=vxN();
  if(s>=100){if(G.vr!=='zh')return;const t=G.t,k='pnbrq'[s-100];if(!k||!legal(G.bd,t).some(m=>m[0]===s&&m[1]===d))return;const i=X.pk[t].indexOf(k);if(i<0)return;X.pk[t].splice(i,1);
   const ch=t=='w'?k.toUpperCase():k;G.bd=G.bd.slice(0,d)+ch+G.bd.slice(d+1);G.lm=[d,d];G.ep=-1;const e=oth(t),ek=G.bd.indexOf(e=='w'?'K':'k'),ck=ek>=0&&atk(G.bd,ek,t);
-  const b=(k==='p'?'':k.toUpperCase())+'@'+vxSq(d);G.mv.push({s:t,b,x:ck?'+':'',t:b+(ck?'+':'')});G.log=NM[t]+' 드롭: '+PN[k]+' → '+vxSq(d);vxEndTurn();push();return}
+  const b=(k==='p'?'':k.toUpperCase())+'@'+vxSq(d);{const e0={s:t,b,x:ck?'+':'',t:b+(ck?'+':'')};vxNote(e0);G.mv.push(e0)}G.log=NM[t]+' 드롭: '+PN[k]+' → '+vxSq(d);vxEndTurn();push();return}
  if(s<0||s>63||G.bd[s]==='.'||!own(G.bd[s],G.t))return;
  if(G.vr==='item'&&!legal(G.bd,G.t).some(m=>m[0]===s&&m[1]===d))return;
  const ep=G.bd[s].toLowerCase()=='p'&&col(s)!=col(d)&&G.bd[d]=='.';
@@ -2901,7 +2953,7 @@ function vxDoMove0(s,d,pr){if(G.over||G.pend)return;const X=vxN();
   G.log=kg?'킹 포획 쇼다운 시작! 손패를 고르세요.':'쇼다운 시작! 손패를 고르세요.';
   if(G.vr==='item'){const P=G.pend;P.ix={xc:{},spy:{w:[],b:[]}};P.ph='i1';P.rdy='';G.log=(kg?'킹 포획 쇼다운!':'쇼다운!')+' 먼저 아이템 시간입니다.';vxWinStart()}
   phT(G.pend)}
- else{const e1=mvEntry(G.bd,s,d,pr,G,G.t);e1.t=e1.b+e1.x;G.mv.push(e1);G.log=NM[G.t]+' 이동';vxTrackMove(s,d);upd(s,d);G.bd=mk(G.bd,s,d,pr);vxEndTurn()}push()}
+ else{const e1=mvEntry(G.bd,s,d,pr,G,G.t);e1.t=e1.b+e1.x;vxNote(e1);G.mv.push(e1);G.log=NM[G.t]+' 이동';vxTrackMove(s,d);upd(s,d);G.bd=mk(G.bd,s,d,pr);vxEndTurn()}push()}
 function vxPick0(ids){const P=G.pend;if(!P)return;if(P.ph=='pa'){P.pa=ids;P.ph='pd'}else if(P.ph=='pd'){P.pd=ids;P.ph=P.kg?'pk':'ra'}else return;if(P.ph==='ra'){P.ph='i2';vxWinStart()}phT(P);push()}
 function vxKpick0(id){const P=G.pend;if(!P||P.ph!='pk'||!Number.isInteger(id)||id<0||id>51)return;G.deck=G.deck.filter(x=>x!==id);const inp=()=>[...G.h.w,...G.h.b,...P.cm,id];['w','b'].forEach(sd=>{const i=G.h[sd].indexOf(id);if(i>=0){const n=draw(inp());G.h[sd][i]=n;[P.pa,P.pd].forEach(q=>{const j=q.indexOf(id);if(j>=0)q[j]=n})}});const ci=P.cm.indexOf(id);if(ci>=0)P.cm[ci]=draw(inp());P.cm.push(id);P.kc=[];P.ph='i2';vxWinStart();phT(P);push()}
 /* 쇼다운 평가용 카드: 낸 카드 + (바닥패 +1) + (조커가 가장 좋은 카드로 변신) */
@@ -2928,7 +2980,7 @@ function vxResolve(fold){const P=G.pend,X=vxN()||{},it=G.vr==='item',I=(it&&P.ix
  if(aw){const cp=dp.toLowerCase();if(G.vr==='zh'){const prm=X.pr.includes(dsq);X.pk[P.a].push(prm||kcap?'p':cp)}
   G.cap[P.a].push(cp);vxTrackMove(P.s,P.d);upd(P.s,P.d);G.bd=mk(G.bd,P.s,P.d,P.pr);if(it&&X.pg.length){X.pg=[];vn.push('🏦 기물이 잡혀서 평화 선물이 사라졌습니다')}}
  else{G.ep=-1;G.lm=[]}
- {const e2=P.mv;if(e2){e2.t=aw?(kcap?e2.b+'#':e2.b+e2.x):e2.b;e2.sd={r:fold?'폴드':aw0?'승':'패',a:hName(A),d:hName(D),L:JSON.parse(JSON.stringify(G.last))};G.mv.push(e2)}}
+ {const e2=P.mv;if(e2){e2.t=aw?(kcap?e2.b+'#':e2.b+e2.x):e2.b;e2.sd={r:fold?'폴드':aw0?'승':'패',a:hName(A),d:hName(D),L:JSON.parse(JSON.stringify(G.last))};vxNote(e2);G.mv.push(e2)}}
  G.pend=null;if(aw&&kcap){G.lm=[P.s,P.d];['w','b'].forEach(q=>{while(G.h[q].length<4)G.h[q].push(draw())});fin(P.a,NM[P.a]+' 승리! (킹 포획)')}else vxEndTurn()}
 function vxEndTurn(){const X=vxN()||{},pv=G.t,it=G.vr==='item';
  if(it)vxArrive();
@@ -2967,7 +3019,7 @@ function vxCan(s,k){const X=vxN(),d=VXIT[k];if(!X||!d||G.vr!=='item')return'사�
  if(k==='allin'&&s===P.a)return'내가 방어자일 때만 쓸 수 있습니다. (칩은 공격자만 올립니다)';if(P.ph==='i1'&&(w==='i1'||w==='i12'))return'';if(P.ph==='i2'&&(w==='i2'||w==='i12'))return'';
  return'지금은 쓸 수 없습니다. 사용 시점: '+VXW[w]}
 function vxUsable(s){const X=vxN();if(!X)return[];return X.it[s].filter(x=>x&&VXIT[x.k]&&!vxCan(s,x.k))}
-function vxWinStart(){const P=G.pend;P.rdy='';[P.a,P.e].forEach(s=>{if(!vxUsable(s).length)P.rdy+=s});if(P.rdy.includes(P.a)&&P.rdy.includes(P.e))vxAdvance()}
+function vxWinStart(){const P=G.pend;P.rdy=''}
 function vxAdvance(){const P=G.pend;if(!P)return;P.rdy='';if(P.ph==='i1'){P.ph='pa';G.log='아이템 시간 끝! 손패를 고르세요.'}else if(P.ph==='i2'){P.ph='ra';G.log='아이템 시간 끝! 공격자가 칩을 올릴 차례입니다.'}phT(P)}
 function vxReady(s){const P=G.pend;if(!P||(P.ph!=='i1'&&P.ph!=='i2')||(s!==P.a&&s!==P.e))return 0;if(!P.rdy.includes(s))P.rdy+=s;if(P.rdy.includes(P.a)&&P.rdy.includes(P.e))vxAdvance();return 1}
 function vxDraw(){const P=G.pend,r=P?[...P.pa,...P.pd,...P.cm,...Object.values((P.ix&&P.ix.xc)||{})].filter(x=>x>=0):[];return draw(r)}
@@ -3055,7 +3107,7 @@ function vxUse(s,u,a){const X=vxN();if(!X)return'아이템전이 아닙니다.';
  X.it[s].splice(X.it[s].findIndex(x=>x&&x.u===u),1);
  if(k==='ipeek')X.pv[s]={l:X.it[e].map(x=>x.k),t:2};
  if(k==='istl'){const j=Math.random()*X.it[e].length|0,x=X.it[e].splice(j,1)[0];X.it[s].push(x);msg+=' → 상대 아이템 1개를 가져왔습니다'}
- vxEv(s,msg);if(P&&(P.ph==='i1'||P.ph==='i2')){[P.a,P.e].forEach(q=>{if(!P.rdy.includes(q)&&!vxUsable(q).length)P.rdy+=q});if(P.rdy.includes(P.a)&&P.rdy.includes(P.e))vxAdvance()}
+ vxEv(s,msg);vxArr(X,'ul').push({s,k});if(!X.us||typeof X.us!=='object')X.us={};vxArr(X.us,s).push(k);
  if(!P&&G.t===s&&!G.over){const kk=G.bd.indexOf(e=='w'?'K':'k');if(kk>=0&&atk(G.bd,kk,s)){/* 아이템으로 체크를 만든 경우: 상대는 다음 차례에 막아야 함 */}if(!legal(G.bd,s).length){G.t=e;G.log+=' · 둘 수 있는 수가 없어 차례가 넘어갑니다';if(G.clk){settle();G.cs=e;G.cb=Date.now()}vxTick(s)}}
  return''}
 /* ================= 기존 함수 연결 ================= */
@@ -3122,7 +3174,7 @@ function vxAiPick(B,L,deep){const st={cr:G.cr,ep:G.ep};const kc=L.find(m=>m[0]<6
   let sc;try{sc=Date.now()>TL?ev(nb,B):-negamax(nb,oth(B),ns,deep?1:0,-Infinity,Infinity,1)}catch(e){sc=0}if(m[0]>=100)sc-=15;sc+=Math.random()*24;if(sc>bs){bs=sc;bm=m}}return bm}
 {const f=aiMove;aiMove=async function(B){if(!G||!G.vr)return f(B);vxN();const L=legal(G.bd,B);if(!L.length)return null;if(G.vr==='zh')return vxAiPick(B,L,1);let m=null;try{m=await f(B)}catch(e){}if(m&&L.some(x=>x[0]===m[0]&&x[1]===m[1]))return m;return vxAiPick(B,L,0)}}
 /* ================= 변형 체스: 게임 화면 ================= */
-function vxItemBtn(x,v,spec){const d=VXIT[x.k];if(!d)return'';const ok=!spec&&!vxCan(v,x.k);return`<button class="vit vg${d[2]}${ok?'':' off'}" data-a="vit" data-u="${esc(x.u)}" title="${esc(d[1])} · ${VXG[d[2]][0]}"><i>${d[0]}</i><span>${d[1]}</span></button>`}
+function vxItemBtn(x,v,spec){const d=VXIT[x.k];if(!d)return'';const ok=!spec&&!vxCan(v,x.k);return`<button class="vit vg${d[2]}${ok?'':' off'}" data-a="vit" data-u="${esc(x.u)}" data-it="${x.k}"><i>${d[0]}</i><span>${d[1]}</span></button>`}
 function vxFxList(X,v){const o=[];
  if(X.dm)o.push('⚡ '+NM[X.dm.o]+' 두 번 이동'+(X.dm.st===2?' (두 번째)':''));if(X.tt)o.push('🧭 도발: '+NM[oth(X.tt.o)]+'은 '+vxSq(X.tt.q)+' 공격 필수');if(X.jp)o.push('🐴 점프 '+vxSq(X.jp.q));
  X.wall.forEach(w=>o.push('🧱 '+vxSq(w.q)+' · '+Math.ceil(w.t/2)+'턴'));X.portal.forEach(p=>o.push('🌉 '+(p.o===v?'내':'상대')+' 포털 '+vxSq(p.a)+'⇄'+vxSq(p.b)+' · '+Math.ceil(p.t/2)+'턴'));
@@ -3131,34 +3183,41 @@ function vxFxList(X,v){const o=[];
  X.pg.forEach(p=>o.push('🏦 '+NM[p.o]+' 평화 선물 · '+Math.ceil(p.t/2)+'턴'));X.tax.forEach(t=>o.push('🤝 '+NM[t.o]+' 세금 · '+t.n+'번'));return o}
 function vxItemsH(X,v,e){const spec=!me||mode==='spec';let h='';
  if(X.dmz>0)h+=`<div class="vxwarn">🔄 비무장 지대 · ${Math.ceil(X.dmz/2)}턴 동안 아이템을 쓸 수 없습니다</div>`;
- const mine=X.it[v]||[];h+='<div class="vxcats">'+VXC.map(([c,n])=>{const a=mine.filter(x=>x&&VXIT[x.k]&&VXIT[x.k][3]===c);return`<div class="vxcat vc-${c}"><div class="vxct"><b>${n}</b><span>${a.length}</span></div><div class="vxil">${a.length?a.map(x=>vxItemBtn(x,v,spec)).join(''):'<span class="vxno">없음</span>'}</div></div>`}).join('')+'</div>';
+ const cats=(side,live)=>{const a0=X.it[side]||[];return'<div class="vxcats">'+VXC.map(([c,n])=>{const a=a0.filter(x=>x&&VXIT[x.k]&&VXIT[x.k][3]===c);return`<div class="vxcat"><div class="vxct"><b>${n}</b><span>${a.length}</span></div><div class="vxil">${a.length?a.map(x=>vxItemBtn(x,side,!live)).join(''):'<span class="vxno">없음</span>'}</div></div>`}).join('')+'</div>'};
+ if(spec)h+=`<div class="vxsub">백 아이템</div>${cats('w',0)}<div class="vxsub">흑 아이템</div>${cats('b',0)}`;else h+=cats(v,1);
  const fx=vxFxList(X,v);if(fx.length)h+=`<div class="vxfx">${fx.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`;
- h+=`<div class="vxst"><span>${spec?'흑':'상대'} 아이템 <b>${(X.it[e]||[]).length}</b>개</span><span>다음 상자까지 <b>${X.nb}</b>수</span></div>`;
- const pv=X.pv&&X.pv[v];if(pv&&Array.isArray(pv.l))h+=`<div class="vxpv"><b>👁‍🗨 엿본 상대 아이템</b><span>${pv.l.length?pv.l.map(k=>VXIT[k]?VXIT[k][0]+' '+VXIT[k][1]:'?').join(' · '):'없음'}</span></div>`;
- const ev=(X.ev||[]).slice(-3).reverse();if(ev.length)h+='<div class="vxev">'+ev.map(x=>`<div>${esc(x.x)}</div>`).join('')+'</div>';
- if(!spec&&!G.over&&!G.pend&&G.t===me)h+='<div class="mu vxhint">아이템을 누르면 설명을 보고 바로 쓸 수 있어요. 체스·칩·특수 아이템은 기물을 움직이기 전에 씁니다.</div>';
+ h+=`<div class="vxst"><span>${spec?'아이템 상자':'상대 아이템 <b>'+(X.it[e]||[]).length+'</b>개'}</span><span>다음 상자까지 <b>${X.nb}</b>수</span></div>`;
+ const pv=X.pv&&X.pv[v];if(!spec&&pv&&Array.isArray(pv.l))h+=`<div class="vxsub">👁‍🗨 엿본 상대 아이템 <span>${pv.l.length}</span></div><div class="vxil">${pv.l.length?vxUsedH(pv.l):'<span class="vxno">없음</span>'}</div>`;
+ if(!spec){const us=(X.us&&X.us[e])||[];h+=`<div class="vxsub">상대가 쓴 아이템 <span>${us.length}</span></div><div class="vxil">${us.length?vxUsedH(us):'<span class="vxno">아직 없음</span>'}</div>`}
+ if(!spec&&!G.over&&!G.pend&&G.t===me)h+='<div class="mu vxhint">아이템을 누르면 바로 쓸 수 있어요. 체스·칩·특수 아이템은 기물을 움직이기 전에 씁니다.</div>';
  return h}
 function vxTargetBar(){const T=VXT,d=VXIT[T.k],st=T.sp[T.a.length];return`<div class="vxtb"><span class="vxtbi">${d[0]}</span><div><b>${d[1]}</b><span>${st?esc(st.m):''}</span></div><button data-a="vtx">취소</button></div>`}
 function vxSideH(X){const v=me||'w',e=oth(v),I=VXI[G.vr];let h=`<div class="card vxs"><div class="vxh"><b>${I.e} ${I.n}</b><button class="vxrb" data-a="vrul">규칙 보기</button></div>`;
  if(VXT)h+=vxTargetBar();
  if(G.vr==='zh'){const can=me&&mode!=='spec'&&G.t===me&&!G.pend&&!G.over,pkH=(t,cl)=>{const a=X.pk[t]||[];if(!a.length)return'<span class="vxno">비어 있음</span>';const cnt={};a.forEach(k=>cnt[k]=(cnt[k]||0)+1);return'pnbrq'.split('').filter(k=>cnt[k]).map(k=>{const on=cl&&sel===100+'pnbrq'.indexOf(k);return`<button class="vxpk${on?' on':''}"${cl?` data-a="vdp" data-k="${k}"`:' disabled'} title="${PN[k]}"><img src="${IM[t+k]}" alt="${PN[k]}"><b>${cnt[k]}</b></button>`}).join('')};
-  h+=`<div class="vxrow"><span class="vxrl">${me?'내 주머니':'백 주머니'}</span><div class="vxpks">${pkH(v,can)}</div></div><div class="vxrow"><span class="vxrl">${me?'상대 주머니':'흑 주머니'}</span><div class="vxpks">${pkH(e,0)}</div></div>`;
+  h+=`<div class="vxrow"><span class="vxrl">${me?'내 주머니':'백 주머니'}</span><div class="vxpks" data-s="${v}">${pkH(v,can)}</div></div><div class="vxrow"><span class="vxrl">${me?'상대 주머니':'흑 주머니'}</span><div class="vxpks" data-s="${e}">${pkH(e,0)}</div></div>`;
   if(can&&X.pk[v].length)h+=`<div class="mu vxhint">${sel>=100?'점이 표시된 빈칸을 누르면 드롭합니다.':'주머니의 기물을 누른 뒤 빈칸을 누르면 드롭합니다.'}</div>`}
  else if(G.vr==='3c'){const dots=n=>'<span class="vxck">'+[0,1,2].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')+'</span>';h+=`<div class="vxrow"><span class="vxrl">${me?'내가 건 체크':'백이 건 체크'}</span>${dots(X.ck[v])}<b class="vxcn">${X.ck[v]}/3</b></div><div class="vxrow"><span class="vxrl">${me?'상대가 건 체크':'흑이 건 체크'}</span>${dots(X.ck[e])}<b class="vxcn">${X.ck[e]}/3</b></div>`}
  else if(G.vr==='fog')h+=`<div class="mu">${G.over?'게임이 끝나 보드 전체를 공개합니다.':'내 기물이 움직일 수 있는 칸까지만 보입니다. 체크 경고가 없으니 킹을 직접 지키세요!'}</div>`;
  else if(G.vr==='item')h+=vxItemsH(X,v,e);
  return h+'</div>'}
 function vxBoardDeco(X){const bd=$('#bd');if(!bd)return;const v=me||'w',spec=!me||mode==='spec';let vis=null;
- if(G.vr==='fog'&&!G.over&&!spec){vis=new Set();for(let s=0;s<64;s++){const c=G.bd[s];if(c!=='.'&&own(c,v)){vis.add(s);pm(G.bd,s).forEach(q=>vis.add(q))}}}
+ if(G.vr==='fog'&&!G.over&&!spec){vis=new Set();for(let s=0;s<64;s++){const c=G.bd[s];if(c!=='.'&&own(c,v))vis.add(s)}
+  for(const[s,d]of vxFogLegal(G.bd,v)){const ep=G.bd[s].toLowerCase()==='p'&&col(s)!==col(d)&&G.bd[d]==='.';if(ep&&G.t!==v)continue;vis.add(d);if(ep)vis.add(d+(v=='w'?8:-8))}}
  const hid=new Set(),it=G.vr==='item';if(it&&!spec)X.fog.forEach(f=>{if(f.o!==v)hid.add(f.q)});const tg=VXT&&VXT.sq;
  bd.querySelectorAll('.sq[data-i]').forEach(el=>{const i=+el.dataset.i;el.querySelectorAll('.vxb').forEach(n=>n.remove());el.classList.remove('vfog','vwall','vtg','vtd');
   if(vis&&!vis.has(i)){el.classList.add('vfog');el.classList.remove('lm');const im=el.querySelector('img');if(im&&G.bd[i]!=='.'&&!own(G.bd[i],v))im.remove()}
   if(G.vr==='fog')el.classList.remove('kchk');
-  if(hid.has(i)){const im=el.querySelector('img');if(im)im.remove();if(el.classList.contains('cp')){el.classList.remove('cp');el.classList.add('mv')}if(el.classList.contains('lm'))el.classList.remove('lm')}
-  if(it){let c='',k='';if(vxAt(X.wall,i)){el.classList.add('vwall');c='🧱'}else if(X.box.includes(i)&&G.bd[i]==='.')c='🎁';
-   if(X.portal.some(p=>p.a===i||p.b===i))k+='🌉';if(vxAt(X.trap,i))k+='🕳';if(X.mine.some(m=>m.q===i&&m.o===v&&!spec))k+='💣';if(G.bd[i]!=='.'&&!hid.has(i)){if(vxAt(X.frz,i))k+='❄';if(vxAt(X.shd,i))k+='🛡';if(X.fog.some(f=>f.q===i&&f.o===v))k+='🌫';if(X.tt&&X.tt.q===i)k+='🧭';if(X.jp&&X.jp.q===i)k+='🐴'}
-   if(c)el.insertAdjacentHTML('beforeend',`<i class="vxb vxbc">${c}</i>`);if(k)el.insertAdjacentHTML('beforeend',`<i class="vxb vxbk">${k}</i>`)}
-  if(tg){el.classList.add(tg.has(i)?'vtg':'vtd')}})}
+  if(hid.has(i)){const im=el.querySelector('img');if(im)im.remove();if(el.classList.contains('cp')){el.classList.remove('cp');el.classList.add('mv')}el.classList.remove('lm')}
+  if(it){let c='';const k=[];
+   if(vxAt(X.wall,i)){el.classList.add('vwall');const w=X.wall.find(z=>z.q===i);c=`<i class="vxb vxbc" data-tip="🧱 벽: 아무도 지나가거나 들어올 수 없는 칸입니다. (${Math.ceil(w.t/2)}턴 남음)">🧱</i>`}
+   else if(X.box.includes(i)&&G.bd[i]==='.')c=`<i class="vxb vxbc vxbox" data-tip="🎁 아이템 상자: 기물을 이 칸에 도착시키면 그 기물의 주인이 아이템 1개를 얻습니다."><img src="${VXGIFT}" alt="아이템 상자" draggable="false"></i>`;
+   const pt=X.portal.find(p=>p.a===i||p.b===i);if(pt)k.push(['🌉',`🌉 ${spec?NM[pt.o]:pt.o===v?'내':'상대'} 포털: ${vxSq(pt.a)} ⇄ ${vxSq(pt.b)} · 포털 주인의 기물만 반대쪽으로 나옵니다. (${Math.ceil(pt.t/2)}턴 남음)`]);
+   const tp=X.trap.find(p=>p.q===i);if(tp)k.push(['🕳',`🕳 ${spec?NM[tp.o]:tp.o===v?'내':'상대'} 함정: 상대 기물이 들어오면 2턴 동안 움직이지 못합니다. (킹 제외)`]);
+   const mn=X.mine.find(m=>m.q===i&&(spec||m.o===v));if(mn)k.push(['💣',`💣 ${spec?NM[mn.o]:'내'} 지뢰: 상대 기물(킹 제외)이 밟으면 쇼다운 없이 제거됩니다. 상대에게는 보이지 않아요.`]);
+   if(G.bd[i]!=='.'&&!hid.has(i)){const fz=X.frz.find(f=>f.q===i);if(fz)k.push(['❄',`❄ 얼음: 이 기물은 지금 움직일 수 없습니다. (${Math.ceil(fz.t/2)}턴 남음)`]);const sh=X.shd.find(z=>z.q===i);if(sh)k.push(['🛡',`🛡 방패 (${NM[sh.o]}이 씌움): 이 기물이 걸린 쇼다운에서 져도 1번은 잡히지 않습니다.`]);const fg=X.fog.find(f=>f.q===i&&(spec||f.o===v));if(fg)k.push(['🌫',`🌫 안개: 상대 화면에서 이 기물이 숨겨져 있습니다. (${Math.ceil(fg.t/2)}턴 남음)`]);if(X.tt&&X.tt.q===i)k.push(['🧭',`🧭 도발: ${NM[oth(X.tt.o)]}은 이번 턴에 이 기물을 잡을 수 있으면 반드시 공격해야 합니다.`]);if(X.jp&&X.jp.q===i)k.push(['🐴','🐴 점프: 이번 턴에 다른 기물을 뛰어넘어 움직일 수 있습니다.'])}
+   if(c)el.insertAdjacentHTML('beforeend',c);if(k.length)el.insertAdjacentHTML('beforeend',`<i class="vxb vxbk">${k.map(([e,t])=>`<span data-tip="${esc(t)}">${e}</span>`).join('')}</i>`)}
+  if(tg)el.classList.add(tg.has(i)?'vtg':'vtd')})}
 function vxWinH(P){const v=me,I=P.ix||{},part=v&&mode!=='spec'&&(v===P.a||v===P.e),o=part?oth(v):P.e,t=P.ph==='i1'?'바닥패 공개 전':'바닥패 공개 후';
  let h=`<div class="card vxsd vxwin"><b>🎁 아이템 시간 · ${t}</b>`;if(!part)return h+'<div class="mu">양쪽이 아이템을 고르는 중입니다...</div></div>';
  const rd=P.rdy.includes(v),sealed=(I.seal||'').includes(v),us=(G.vx.it[v]||[]).filter(x=>x&&VXIT[x.k]&&VXIT[x.k][4]!=='t');
@@ -3182,7 +3241,7 @@ function vxSdDeco(){const o2=$('#sd');if(!o2||o2.style.display==='none'||G.vr!==
  else if(L&&Array.isArray(L.vn)&&L.vn.length&&L.id!=dis){const hv=`<div class="vxsd vxsi vxvn">${L.vn.map(x=>`<div>${esc(x)}</div>`).join('')}</div>`,ok=c1.querySelector('.okr');if(ok)ok.insertAdjacentHTML('beforebegin',hv);else c1.insertAdjacentHTML('beforeend',hv);ch=1}
  if(ch)o2._h=''}
 function vxSideDeco(X){const s=$('#side');if(!s)return;s.querySelectorAll('.vxs').forEach(n=>n.remove());const f=s.querySelector('.card');const h=vxSideH(X);if(f)f.insertAdjacentHTML('afterend',h);else s.insertAdjacentHTML('afterbegin',h)}
-function vxPost(){if(!G||!G.vr)return;const X=vxN();vxBoardDeco(X);vxSideDeco(X);vxSdDeco()}
+function vxPost(){if(!G||!G.vr)return;const X=vxN();vxBoardDeco(X);vxSideDeco(X);vxSdDeco();try{vxDropAnim()}catch(e){}}
 function vxStillOk(){if(!VXT||!G||G.vr!=='item'||!me)return false;const X=G.vx,it=(X.it[me]||[]).find(x=>x&&x.u===VXT.u);return!!it&&!vxCan(me,VXT.k)}
 {const f=render;render=function(){if(!G||!G.vr){VXT=null;return f.apply(this,arguments)}vxN();const P=G.pend;let tmp=0;if(P&&P.ph==='i2'){P.ph='ra';tmp=1}
  if(VXT&&!vxStillOk())VXT=null;
@@ -3226,33 +3285,35 @@ PGTT.vars=['변형 체스',''];PGTT.var=['변형 체스',''];PGTT.mp=['멀티 �
 {const f=pgQ;pgQ=function(v){return v==='var'?'?v='+encodeURIComponent(VXSEL):f(v)}}
 {const f=renderPg;renderPg=function(v){if(v==='vars'||v==='var'||v==='mp'){try{lvStop()}catch(e){}PGT++;if(v==='vars')vxVarsPg();else if(v==='var')vxVarPg();else mpRender();return}return f(v)}}
 {const f=menuH;menuH=function(){return f().replace('<div class="mnu-s">바로가기</div>','<div class="mnu-s">바로가기</div><button class="vxmt" data-a="go" data-v="vars"><span class="mti">'+IC.vars+'</span><span class="vxmtt"><b>변형 체스</b><span>크레이지하우스 · 버그하우스 · 포그 오브 워 · 3인 · 4인 · 쓰리체크 · 아이템전</span></span><i class="vxnew">NEW</i></button>')}}
-{const f=view;view=function(v){const pv=cv;f(v);if(pv==='mp'&&v!=='mp'&&MPS)mpLeave(1)}}
+{const f=view;view=function(v){const pv=cv;if(v==='mp'&&!MPS){v='vars';if(NAVPOP){try{const st=history.state||{};history.replaceState({v:'vars',d:st.d||1},'',ROOT+RT.vars)}catch(e){}}}f(v);if(pv==='mp'&&v!=='mp'&&MPS)mpLeave(1)}}
 const VXBASE=[['기본 규칙 (텍사스 체스)',['체스처럼 기물을 움직이고, 상대 기물을 잡으려고 하면 <b>쇼다운</b>이 시작됩니다.','쇼다운: 손패 4장 중 2장을 내고 바닥패 4장과 합쳐 포커 족보로 승부합니다. 공격자는 칩을 올릴 수 있고(최대 10칩), 방어자는 콜 또는 폴드를 고릅니다.','공격자가 이기면 기물을 잡고, 지면 기물이 원래 자리로 돌아갑니다. 팟의 칩은 이긴 사람이 가져갑니다.','기물 능력: 나이트 카드 1장 교체 · 비숍 베팅 15칩 · 룩 바닥패 1장 미리보기 · 퀸 손패 3장 · 킹은 마지막 바닥패를 직접 고르고 손패 3장.','승리: 체크메이트 · 킹 포획 · 상대 칩 소진.']]];
 const VXR={
  zh:[['주머니',['쇼다운에서 이겨서 상대 기물을 잡으면, 그 기물이 <b>내 색으로 바뀌어 내 주머니</b>에 들어갑니다.','공격에 실패하면(쇼다운 패배) 주머니에 들어가지 않습니다.','주머니는 오른쪽 크레이지 하우스 카드에서 볼 수 있어요.']],['드롭',['내 차례에 기물을 움직이는 대신, 주머니의 기물 하나를 <b>아무 빈칸</b>에 내려놓을 수 있습니다. 드롭은 쇼다운이 없습니다.','폰은 1랭크·8랭크에 드롭할 수 없습니다.','드롭한 뒤 내 킹이 체크 상태가 되는 곳에는 둘 수 없고, 드롭으로 체크·체크메이트를 걸 수 있습니다.','체크를 받았을 때 드롭으로 막을 수 있으면 체크메이트가 아닙니다.']],['승급한 기물',['폰이 승급해서 된 기물은 잡히면 <b>폰</b>으로 주머니에 들어갑니다.']]],
- fog:[['시야',['내 기물이 있는 칸과, 내 기물이 <b>움직일 수 있는 칸</b>만 보입니다.','상대 기물은 내 기물이 움직일 수 있는 칸(잡을 수 있는 칸 포함)에 있을 때만 보여요.','보이지 않는 칸은 안개로 어둡게 표시되고, 기보에서도 상대의 이동은 ?? 로 가려집니다. 게임이 끝나면 모두 공개됩니다.']],['체크가 없음',['킹이 공격받는 칸으로 움직여도 막지 않고, 체크 경고도 없습니다.','체크메이트로는 이기지 않습니다. <b>상대 킹을 쇼다운으로 잡거나</b>, 상대 칩을 모두 없애면 승리합니다.','둘 수 있는 수가 하나도 없으면 스테일메이트입니다.']]],
+ fog:[['시야 (체스닷컴 포그 오브 워와 같음)',['내 기물이 있는 칸과, 내 기물이 <b>규칙상 움직일 수 있는 모든 칸</b>만 보입니다. 나머지는 안개로 가려집니다.','상대 기물은 내 기물이 잡을 수 있는 칸에 있을 때만 보입니다. 내 룩·비숍·퀸의 길을 막고 있는 첫 번째 상대 기물은 보이고, 그 뒤는 안 보여요.','폰: 앞칸은 비어 있을 때만 보이고(막고 있는 기물은 안 보임), 대각선 칸은 잡을 수 있는 상대 기물이 있을 때만 보입니다.','앙파상을 할 수 있으면 그 칸과 잡을 수 있는 상대 폰이 보입니다.','기보(전체 보기 포함)에서도 상대의 이동은 ?? 로 가려지고, 게임이 끝나면 모두 공개됩니다.']],['체크가 없음',['킹이 공격받는 칸으로 움직여도 막지 않고, 체크 경고도 없습니다. 체크 상태이거나 공격받는 칸을 지나가도 캐슬링할 수 있어요.','체크메이트로는 이기지 않습니다. <b>상대 킹을 쇼다운으로 잡거나</b>, 상대 칩을 모두 없애면 승리합니다.','둘 수 있는 수가 하나도 없으면 스테일메이트입니다.']]],
  '3c':[['체크 3번',['상대 킹에게 체크를 걸 때마다 1번으로 셉니다. <b>3번을 먼저 채우면 바로 승리</b>합니다.','쇼다운에서 이겨 기물을 잡은 뒤 체크가 되어도 1번으로 셉니다.','지금까지 건 체크 수는 오른쪽 쓰리 체크 카드에 점으로 표시됩니다.']],['그 밖의 승리',['체크메이트 · 킹 포획 · 상대 칩 소진으로도 이길 수 있습니다.']]],
- item:[['아이템 얻기',['게임을 시작할 때 무작위 아이템 <b>3개</b>를 받습니다.','쇼다운에서 지면(폴드 포함) 아이템 <b>1개</b>를 받습니다.','<b>10수마다</b> 보드 가운데(3~6랭크) 빈칸에 🎁 상자 칸이 생기고(최대 3개), 상자 칸에 도착한 기물의 주인이 아이템 1개를 얻습니다.','가질 수 있는 아이템 개수에는 제한이 없습니다.']],['등급',['브론즈 · 실버 · 골드 · 다이아 · <b style="color:#a66bff">전설(보라색)</b> 다섯 등급이 있고, 높은 등급일수록 잘 나오지 않습니다.','모든 아이템은 한 번 쓰면 사라집니다. 같은 아이템을 연속으로 써도 됩니다.']],['쓰는 시점',['체스 · 칩 · 특수 아이템: <b>내 차례</b>에 기물을 움직이기 전에 씁니다. (여러 개 써도 됨)','쇼다운 아이템: 쇼다운마다 <b>아이템 시간</b>이 두 번 있습니다. ① 쇼다운 화면이 뜨고 손패를 고르기 전 ② 바닥패가 공개되고 칩을 올리기 전. 두 사람 모두 <b>준비 완료</b>를 누르면 넘어갑니다.','킹 포획 쇼다운에서도 아이템을 쓸 수 있습니다.','아이템 끄기 옵션은 없습니다. 🔄 비무장 지대가 켜져 있을 때만 쓸 수 없습니다.']],['알아 두기',['<b>1턴</b> = 나와 상대가 한 번씩 두는 것입니다. (예: 벽 3턴 = 양쪽이 3번씩 둘 동안)','킹은 지뢰 · 함정 · 얼리기의 영향을 받지 않습니다.','시간 압박 · 시간 도둑은 온라인 대전 전용이라 AI 대전에서는 나오지 않습니다.','아이템을 쓸 수 없는 상황이면 아이템 창에서 이유를 알려 줍니다.']]],
+ item:[['아이템 얻기',['게임을 시작할 때 무작위 아이템 <b>3개</b>를 받습니다.','쇼다운에서 지면(폴드 포함) 아이템 <b>1개</b>를 받습니다.','<b>10수마다</b> 보드 가운데(3~6랭크) 빈칸에 🎁 상자 칸이 생기고(최대 3개), 상자 칸에 도착한 기물의 주인이 아이템 1개를 얻습니다.','가질 수 있는 아이템 개수에는 제한이 없습니다.']],['등급',['브론즈 · 실버 · 골드 · 다이아 · <b style="color:#a66bff">전설(보라색)</b> 다섯 등급이 있고, 높은 등급일수록 잘 나오지 않습니다.','모든 아이템은 한 번 쓰면 사라집니다. 같은 아이템을 연속으로 써도 됩니다.']],['쓰는 시점',['체스 · 칩 · 특수 아이템: <b>내 차례</b>에 기물을 움직이기 전에 씁니다. (여러 개 써도 됨)','쇼다운 아이템: 쇼다운마다 <b>아이템 시간</b>이 두 번 있습니다. ① 쇼다운 화면이 뜨고 손패를 고르기 전 ② 바닥패가 공개되고 칩을 올리기 전. 두 사람 모두 <b>준비 완료</b>를 누르면 넘어갑니다. 쓸 아이템이 없어도 직접 준비 완료를 눌러야 해요. (온라인은 15초가 지나면 자동으로 넘어감)','킹 포획 쇼다운에서도 아이템을 쓸 수 있습니다.','아이템에 마우스를 올리면 설명이 뜨고, 사용한 아이템은 기보에 [ ] 로 함께 적힙니다. 상대가 쓴 아이템도 오른쪽 아이템전 카드에서 볼 수 있어요.','아이템 끄기 옵션은 없습니다. 🔄 비무장 지대가 켜져 있을 때만 쓸 수 없습니다.']],['알아 두기',['<b>1턴</b> = 나와 상대가 한 번씩 두는 것입니다. (예: 벽 3턴 = 양쪽이 3번씩 둘 동안)','킹은 지뢰 · 함정 · 얼리기의 영향을 받지 않습니다.','시간 압박 · 시간 도둑은 온라인 대전 전용이라 AI 대전에서는 나오지 않습니다.','아이템을 쓸 수 없는 상황이면 아이템 창에서 이유를 알려 줍니다.']]],
  bh:[['팀과 판',['네 명이 두 팀으로 나뉩니다. <b>1번 판 백 + 2번 판 흑</b>이 A팀, <b>1번 판 흑 + 2번 판 백</b>이 B팀입니다. (같은 팀 동료는 서로 다른 색)','두 판은 동시에 진행되고, 각 판에서는 백과 흑이 번갈아 둡니다.','칩과 손패는 사람마다 따로이고, 쇼다운은 같은 판의 두 사람끼리 합니다.']],['기물 넘겨주기',['쇼다운에서 이겨 잡은 기물은 <b>동료의 주머니</b>로 갑니다.','동료는 자기 차례에 기물을 움직이는 대신 주머니의 기물을 빈칸에 드롭할 수 있어요. (폰은 1·8랭크 불가, 승급했던 기물은 폰으로)']],['승리',['두 판 중 <b>한 판이라도</b> 체크메이트 · 킹 포획 · 상대 칩 소진으로 이기면 그 팀이 승리합니다.','둘 수 있는 수가 없지만 체크가 아니면 차례를 넘깁니다.']],['방 · 진행',['로비에서 원하는 자리(팀)를 골라 앉고, 빈자리는 AI가 채웁니다.','온라인에서는 내 차례 60초 · 쇼다운 선택 20초 안에 두지 않으면 자동으로 진행되고, 연결이 끊기면 AI가 대신 둡니다.','간단하게: 앙파상은 없고, 폰은 끝 줄에 닿으면 자동으로 퀸이 됩니다. 캐슬링은 가능합니다.']]],
- '3p':[['보드',['모서리가 잘린 <b>14×14 십자형 보드</b>에서 세 명이 아래 · 왼쪽 · 위에 자리를 잡습니다.','내 화면에서는 항상 내 기물이 아래쪽에 보이도록 보드가 돌아갑니다.']],['순서 정하기',['시작 전에 모두 <b>주사위 두 개</b>를 굴려 합이 높은 사람부터 둡니다. 동점이면 그 사람들만 다시 굴려요.','순서를 정하는 동안에도 채팅을 할 수 있습니다.','1번은 빨강(아래), 다음 순서는 시계 방향으로 파랑(왼쪽) · 노랑(위)이 됩니다.']],['진행',['정해진 순서대로 한 명씩 둡니다. 쇼다운은 공격자와 방어자 두 사람만 하고, 나머지는 구경합니다.','폰은 자기 앞 방향으로 움직이고, <b>8번째 줄</b>(보드 가운데를 넘은 줄)에 닿으면 퀸으로 자동 승급합니다. 앙파상은 없고 캐슬링은 가능합니다.']],['탈락과 승리',['킹이 잡히거나 · 내 차례에 체크인데 둘 수 있는 수가 없거나(체크메이트) · 칩이 0이 되면 탈락하고, 그 사람의 기물은 보드에서 사라집니다.','체크가 아닌데 둘 수 있는 수가 없으면 차례를 넘깁니다.','<b>마지막까지 살아남은 한 명</b>이 승리합니다.','온라인에서는 내 차례 60초 · 쇼다운 선택 20초, 빈자리와 연결이 끊긴 자리는 AI가 대신 둡니다.']]],
+ '3p':[['육각형 보드 (얄타식 3인 체스)',['정육각형을 여섯 조각(조각마다 4×4칸)으로 나눈 <b>96칸 보드</b>입니다. 한 사람이 두 조각, 즉 4줄×8칸을 자기 진영으로 씁니다.','내 화면에서는 항상 내 진영이 아래쪽에 보이도록 보드가 돌아갑니다. 진영의 바깥 테두리 색이 그 사람의 색입니다.']],['줄이 이어지는 방법',['내 진영의 4번째 줄(가운데 쪽)을 넘어가면, 오른쪽 절반(e~h 파일)은 <b>오른쪽 위 사람의 진영</b>으로, 왼쪽 절반(a~d 파일)은 <b>왼쪽 위 사람의 진영</b>으로 이어지고 그 사람의 맨 뒷줄 쪽으로 계속 갑니다.','가운데에서는 여섯 칸이 한 점에서 만납니다. 대각선으로 가운데 점을 지나가면 <b>같은 색 칸 두 갈래</b> 중 하나로 갈 수 있고(비숍·퀸·킹, 폰의 포획도 같음), 정반대쪽의 다른 색 칸으로는 갈 수 없습니다.','나이트는 두 칸+한 칸의 L자로 움직이고, 가운데 근처에서는 길에 따라 갈 수 있는 칸이 더 많아질 수 있어요.']],['폰 · 캐슬링',['폰은 자기 진영에서는 가운데 쪽으로, 다른 사람의 진영에 들어가면 그 사람의 맨 뒷줄 쪽으로 움직입니다. 첫 이동은 2칸까지 가능합니다.','상대의 맨 뒷줄에 닿으면 퀸으로 자동 승급합니다. 앙파상은 없고, 캐슬링은 보통 체스처럼 할 수 있습니다.']],['순서 정하기',['시작 전에 모두 <b>주사위 두 개</b>를 굴려 합이 높은 사람부터 둡니다. 동점이면 그 사람들만 다시 굴려요. 순서를 정하는 동안에도 채팅할 수 있습니다.','1번 빨강(아래) → 2번 파랑(오른쪽 위) → 3번 노랑(왼쪽 위) 순서로 돌아갑니다.']],['탈락과 승리',['쇼다운은 공격자와 방어자 두 사람만 하고, 나머지는 구경합니다.','킹이 잡히거나 · 내 차례에 체크인데 둘 수 있는 수가 없거나(체크메이트) · 칩이 0이 되면 탈락하고, 그 사람의 기물은 보드에서 사라집니다. 체크가 아닌데 둘 수가 없으면 차례를 넘깁니다.','<b>마지막까지 살아남은 한 명</b>이 승리합니다.','온라인에서는 내 차례 60초 · 쇼다운 선택 20초 안에 두지 않으면 자동으로 진행되고, 빈자리와 연결이 끊긴 자리는 AI가 대신 둡니다.']]],
  '4p':[['보드',['모서리가 잘린 <b>14×14 십자형 보드</b>에서 네 명이 아래 · 왼쪽 · 위 · 오른쪽에 자리를 잡습니다.','내 화면에서는 항상 내 기물이 아래쪽에 보이도록 보드가 돌아갑니다.']],['순서 정하기',['시작 전에 모두 <b>주사위 두 개</b>를 굴려 합이 높은 사람부터 둡니다. 동점이면 그 사람들만 다시 굴려요.','순서를 정하는 동안에도 채팅을 할 수 있습니다.','1번 빨강(아래)부터 시계 방향으로 파랑(왼쪽) · 노랑(위) · 초록(오른쪽) 순서입니다.']],['진행',['정해진 순서대로 한 명씩 둡니다. 쇼다운은 공격자와 방어자 두 사람만 하고, 나머지는 구경합니다.','폰은 자기 앞 방향으로 움직이고, <b>8번째 줄</b>(보드 가운데를 넘은 줄)에 닿으면 퀸으로 자동 승급합니다. 앙파상은 없고 캐슬링은 가능합니다.']],['탈락과 승리',['킹이 잡히거나 · 내 차례에 체크인데 둘 수 있는 수가 없거나(체크메이트) · 칩이 0이 되면 탈락하고, 그 사람의 기물은 보드에서 사라집니다.','체크가 아닌데 둘 수 있는 수가 없으면 차례를 넘깁니다.','<b>마지막까지 살아남은 한 명</b>이 승리하는 개인전입니다.','온라인에서는 내 차례 60초 · 쇼다운 선택 20초, 빈자리와 연결이 끊긴 자리는 AI가 대신 둡니다.']]]
 };
 function vxCatalogH(){return VXC.map(([c,n])=>{const ks=Object.keys(VXIT).filter(k=>VXIT[k][3]===c);return`<div class="vxcg"><h4>${n} 아이템 <span>${ks.length}종</span></h4><div class="vxcl">${ks.map(k=>{const d=VXIT[k];return`<div class="vxci"><span class="vxie sm vg${d[2]}">${d[0]}</span><div><div class="vxcn2"><b>${d[1]}</b><i class="vxgb vg${d[2]}">${VXG[d[2]][0]}</i></div><div class="mu">${d[5]}</div><div class="vxcw">${VXW[d[4]]}</div></div></div>`}).join('')}</div></div>`}).join('')}
 function vxRulesH(k){const R=(VXR[k]||[]).concat(VXBASE);return R.map(([t,a])=>`<div class="vxrs"><h4>${t}</h4><ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')+(k==='item'?`<div class="vxrs"><h4>아이템 목록</h4>${vxCatalogH()}</div>`:'')}
 function vxRulesM(k){const I=VXI[k];if(!I)return;openM(`<div class="vxrm2"><h3 class="mxh" style="margin:0 0 6px;color:var(--gr)">${I.e} ${I.n} 규칙</h3><div class="vxrmb">${vxRulesH(k)}</div><button class="dg" style="width:100%;margin-top:10px" data-a="cm">닫기</button></div>`);$('#mxc').style.maxWidth='640px'}
-function vxVarsPg(){document.title='Texas Chess · 변형 체스';const card=k=>{const I=VXI[k];return`<button class="vxcard${k==='item'?' feat':''}" data-a="vgo" data-v="${k}"><span class="vxce">${I.e}</span><span class="vxcb"><span class="vxct2"><b>${I.n}</b><i>${I.np}</i></span><span class="vxtag">${I.tag}</span><span class="vxcd">${I.d[0]} ${I.d[1]}</span><span class="vxgo">규칙 보기 · 시작하기 →</span></span></button>`};
+function vxVarsPg(){document.title='Texas Chess · 변형 체스';const card=k=>{const I=VXI[k],sv=!I.mp&&vxSaved(k);return`<button class="vxcard${k==='item'?' feat':''}" data-a="vgo" data-v="${k}"><span class="vxce">${I.e}</span><span class="vxcb"><span class="vxct2"><b>${I.n}</b><i>${I.np}</i>${sv?'<i class="vxsv">이어서 하기</i>':''}</span><span class="vxtag">${I.tag}</span><span class="vxcd">${I.d[0]} ${I.d[1]}</span><span class="vxgo">규칙 보기 · 시작하기 →</span></span></button>`};
  $('#pg').innerHTML=`<div class="pgw vxpg"><div class="pgh"><button class="pgb" data-a="pgb" aria-label="뒤로" title="뒤로">${IC.back}</button><div class="pgt"><h2>변형 체스</h2><p class="mu">텍사스 체스에 7가지 변형 규칙을 더했어요. 모드를 골라 규칙을 보고 시작하세요.</p></div></div><div class="vxgrid">${VXK.map(card).join('')}</div></div>`}
-function vxVarPg(){const k=VXI[VXSEL]?VXSEL:'zh',I=VXI[k];VXSEL=k;document.title='Texas Chess · '+I.n;
- const st=I.mp?`<div class="vxsb"><button class="g" data-a="vst" data-m="mp">🌐 온라인 방 만들기</button><button class="g" data-a="vst" data-m="mpai">🤖 AI와 연습하기</button></div>`:`<div class="vxsb"><button class="g" data-a="vst" data-m="ai">🤖 AI와 대결</button><button class="g" data-a="vst" data-m="host">👥 친구와 대결 · 방 만들기</button></div>`;
+function vxVarPg(){const k=VXI[VXSEL]?VXSEL:'zh',I=VXI[k];VXSEL=k;document.title='Texas Chess · '+I.n;const sv=!I.mp&&vxSaved(k);
+ const st=(sv?`<button class="vxres" data-a="vres" data-v="${k}"><b>AI와 이어서 하기</b><span>${vxSvInfo(sv)}</span></button>`:'')+`<div class="vxsb"><button class="g" data-a="vst" data-m="${I.mp?'mpai':'ai'}">AI와 대결</button><button class="g" data-a="vst" data-m="${I.mp?'mp':'host'}">친선 대결</button></div>`;
  $('#pg').innerHTML=`<div class="pgw vxpg"><div class="pgh"><button class="pgb" data-a="pgb" aria-label="뒤로" title="뒤로">${IC.back}</button><div class="pgt"><h2>${I.e} ${I.n}</h2><p class="mu">${I.np} · ${I.tag}</p></div></div>
  <div class="card vxbrief"><b>한눈에 보기</b><ol>${I.d.map(x=>`<li>${x}</li>`).join('')}</ol></div>
- <div class="card vxstart"><b>게임 시작</b>${st}<div class="fm vxjoin"><div class="row"><input id="vxcode" placeholder="방 코드" maxlength="8" style="text-transform:uppercase" aria-label="방 코드"><button data-a="vjn">코드로 입장</button></div></div><div class="mu">${I.mp?'온라인 방은 로그인 후 만들 수 있고, 빈자리는 AI가 채웁니다.':'친구와 대결은 로그인 후 이용할 수 있습니다. 변형 체스는 레이팅에 반영되지 않습니다.'}</div></div>
+ <div class="card vxstart"><b>게임 시작</b>${st}<div class="fm vxjoin"><div class="row"><input id="vxcode" placeholder="방 코드" maxlength="8" style="text-transform:uppercase" aria-label="방 코드"><button data-a="vjn">코드로 입장</button></div></div><div class="mu">${I.mp?'친선 대결은 로그인 후 방을 만들어 친구를 초대합니다. 모자란 자리는 AI로 채울 수 있어요.':'친선 대결은 로그인 후 방을 만들어 친구와 겨룹니다. 변형 체스는 레이팅에 반영되지 않습니다.'}</div></div>
  <div class="card vxrules"><b>${I.n} 규칙</b>${vxRulesH(k)}</div></div>`}
 var VXSC='w',VXSL='n';
 function vxStartM(k,m){const I=VXI[k];if(!I)return;VXSC='w';VXSL='n';let h=`<div class="vxpre"><div class="vxph"><span>${I.e}</span><div><b>${I.n}</b><div class="mu">${I.np} · ${I.tag}</div></div></div><div class="vxpt">시작하기 전에 알아 두세요</div><ol>${I.d.map(x=>`<li>${x}</li>`).join('')}</ol>`;
  if(m==='ai')h+=`<div class="vxpt">내 색</div><div class="vxseg" data-g="c">${[['w','백'],['b','흑'],['r','랜덤']].map(([v,l])=>`<button data-a="vsg" data-g="c" data-v="${v}" class="${v===VXSC?'on':''}">${l}</button>`).join('')}</div><div class="vxpt">AI 난이도</div><div class="vxseg" data-g="l">${[['e','쉬움'],['n','보통'],['h','어려움']].map(([v,l])=>`<button data-a="vsg" data-g="l" data-v="${v}" class="${v===VXSL?'on':''}">${l}</button>`).join('')}</div>`;
+ if(m==='ai'&&vxSaved(k))h+='<div class="mu vxpn">새로 시작하면 이어서 하던 AI 게임 기록은 사라집니다.</div>';
  if(m==='mpai')h+=`<div class="mu vxpn">나를 뺀 나머지 자리는 모두 AI가 맡습니다.${k!=='bh'?' 주사위로 순서를 정한 뒤 시작해요.':''}</div>`;
- const go={ai:'AI와 시작하기',host:'방 만들기',mp:'온라인 방 만들기',mpai:'AI와 연습 시작'}[m];
+ if(m==='mp')h+='<div class="mu vxpn">방을 만든 뒤 친구에게 방 코드를 보내 주세요. 모자란 자리는 대기실에서 AI로 채울 수 있어요.</div>';
+ const go={ai:'AI와 시작하기',host:'방 만들기',mp:'방 만들기',mpai:'AI와 시작하기'}[m];
  openM(h+`<div class="row vxmr"><button class="g" style="flex:1" data-a="vgo2" data-v="${k}" data-m="${m}">${go}</button><button data-a="cm">취소</button></div></div>`)}
 function vxStartAI(k,c,l){VXAI=k;VXKEEP=1;startAI(c,l)}
 Object.assign(A,{
@@ -3287,11 +3348,11 @@ function mpPlace(B,p,pos){const W=B.W,H=B.H,big=W===14,o=big?3:0;for(let i=0;i<8
  B.b[by*W+bx]={o:p,k:MPBACK[i],m:0};B.b[py*W+px]={o:p,k:'p',m:0}}}
 function mpNewGame(S){const g={v:S.v,bh:S.v==='bh'?1:0,pl:[],bd:[],deck:rnd([...Array(52).keys()]),over:'',win:-1,log:'게임 시작!'};
  if(g.bh){for(let s=0;s<4;s++)g.pl.push({s,col:s&1,pos:(s&1)?2:0,ch:CHIPS,h:[],al:1,why:'',pk:[]});for(let b=0;b<2;b++){const B={W:8,H:8,b:Array(64).fill(null),pi:[2*b,2*b+1],t:2*b,pend:null,last:null,lm:[],log:'백이 먼저 둡니다.',tl:0,n:0};mpPlace(B,2*b,0);mpPlace(B,2*b+1,2);g.bd.push(B)}}
- else{const ord=S.ord.length?S.ord:S.seats.map((_,i)=>i);ord.forEach((s,i)=>g.pl.push({s,col:i,pos:i,ch:CHIPS,h:[],al:1,why:''}));const B={W:14,H:14,b:Array(196).fill(null),pi:g.pl.map((_,i)=>i),t:0,pend:null,last:null,lm:[],log:'',tl:0,n:0};g.pl.forEach((pl,i)=>mpPlace(B,i,pl.pos));g.bd.push(B);B.log=mpNm(g,0)+'부터 시작합니다.'}
+ else{const ord=S.ord.length?S.ord:S.seats.map((_,i)=>i);ord.forEach((s,i)=>g.pl.push({s,col:i,pos:i,ch:CHIPS,h:[],al:1,why:''}));const hx=S.v==='3p',B={W:hx?0:14,H:hx?0:14,hx:hx?1:0,b:Array(hx?96:196).fill(null),pi:g.pl.map((_,i)=>i),t:0,pend:null,last:null,lm:[],log:'',tl:0,n:0};g.pl.forEach((pl,i)=>hx?hxPlace(B,i,pl.pos):mpPlace(B,i,pl.pos));g.bd.push(B);B.log=mpNm(g,0)+'부터 시작합니다.'}
  g.pl.forEach(pl=>{for(let i=0;i<4;i++)pl.h.push(g.deck.pop())});g.bd.forEach(B=>B.tl=Date.now()+MPTL);return g}
 const mpNm=(g,p)=>{const pl=g.pl[p],S=MPS&&MPS.S,st=S&&S.seats[pl.s];return(st&&st.n)||('플레이어 '+(p+1))};
 /* ---- 이동 규칙 ---- */
-function mpPm(g,B,s,ao){const c=B.b[s];if(!c)return[];const W=B.W,x=s%W,y=s/W|0,p=c.k,me=c.o,pos=g.pl[me].pos,o=[],at=(X,Y)=>mpOk(B,X,Y)?Y*W+X:-1,en=q=>B.b[q]&&B.b[q].o!==me;
+function mpPm(g,B,s,ao){if(B.hx)return hxPm(g,B,s,ao);const c=B.b[s];if(!c)return[];const W=B.W,x=s%W,y=s/W|0,p=c.k,me=c.o,pos=g.pl[me].pos,o=[],at=(X,Y)=>mpOk(B,X,Y)?Y*W+X:-1,en=q=>B.b[q]&&B.b[q].o!==me;
  if(p==='p'){const[fx,fy]=MPF[pos],px=Math.abs(fy),py=Math.abs(fx);for(const sg of[-1,1]){const q=at(x+fx+sg*px,y+fy+sg*py);if(q>=0&&(ao||en(q)))o.push(q)}if(ao)return o;
   const q1=at(x+fx,y+fy);if(q1>=0&&!B.b[q1]){o.push(q1);const q2=at(x+2*fx,y+2*fy);if(mpRel(B,pos,x,y)===1&&q2>=0&&!B.b[q2])o.push(q2)}return o}
  if(p==='n'||p==='k'){for(const[a,b]of p==='n'?[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]]:[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){const q=at(x+a,y+b);if(q>=0&&(ao||!B.b[q]||en(q)))o.push(q)}return o}
@@ -3300,11 +3361,12 @@ function mpPm(g,B,s,ao){const c=B.b[s];if(!c)return[];const W=B.W,x=s%W,y=s/W|0,
 function mpAtt(g,B,q,vic){for(let s=0;s<B.b.length;s++){const c=B.b[s];if(!c||c.o===vic||!g.pl[c.o]||!g.pl[c.o].al)continue;if(mpPm(g,B,s,1).includes(q))return true}return false}
 const mpKing=(B,p)=>B.b.findIndex(c=>c&&c.o===p&&c.k==='k');
 function mpApply(g,B,p,m){const b=B.b.slice(),W=B.W,s=m[0],d=m[1];if(s>=1000){b[d]={o:p,k:'pnbrq'[s-1000],m:1};return b}
- const c=Object.assign({},b[s]);c.m=1;b[s]=null;if(m[2]!=null){const r=Object.assign({},b[m[2]]);r.m=1;b[m[2]]=null;b[s+Math.sign((d%W)-(s%W))+W*Math.sign((d/W|0)-(s/W|0))]=r}
- if(c.k==='p'&&mpRel(B,g.pl[p].pos,d%W,d/W|0)>=7){c.k='q';c.pr=1}b[d]=c;return b}
-function mpLegal(g,B,p){if(!g.pl[p]||!g.pl[p].al)return[];const o=[],W=B.W,kq=mpKing(B,p),safe=b=>{const k=b.findIndex(c=>c&&c.o===p&&c.k==='k');return k<0||!mpAtt(g,{W:B.W,H:B.H,b},k,p)};
+ const c=Object.assign({},b[s]);c.m=1;b[s]=null;if(m[2]!=null){const r=Object.assign({},b[m[2]]);r.m=1;b[m[2]]=null;b[B.hx?s+Math.sign(d-s):s+Math.sign((d%W)-(s%W))+W*Math.sign((d/W|0)-(s/W|0))]=r}
+ if(c.k==='p'&&(B.hx?(d>>5)!==g.pl[p].pos&&((d>>3)&3)===0:mpRel(B,g.pl[p].pos,d%W,d/W|0)>=7)){c.k='q';c.pr=1}b[d]=c;return b}
+function mpLegal(g,B,p){if(!g.pl[p]||!g.pl[p].al)return[];const o=[],W=B.W,kq=mpKing(B,p),safe=b=>{const k=b.findIndex(c=>c&&c.o===p&&c.k==='k');return k<0||!mpAtt(g,mpT(B,b),k,p)};
  for(let s=0;s<B.b.length;s++){const c=B.b[s];if(!c||c.o!==p)continue;for(const d of mpPm(g,B,s))if(safe(mpApply(g,B,p,[s,d])))o.push([s,d])}
- if(kq>=0&&!B.b[kq].m&&!mpAtt(g,B,kq,p)){const[fx,fy]=MPF[g.pl[p].pos],x0=kq%W,y0=kq/W|0;
+ if(B.hx){if(kq>=0&&!B.b[kq].m&&!mpAtt(g,B,kq,p))o.push(...hxCastle(g,B,p,kq,safe))}
+ else if(kq>=0&&!B.b[kq].m&&!mpAtt(g,B,kq,p)){const[fx,fy]=MPF[g.pl[p].pos],x0=kq%W,y0=kq/W|0;
   for(const[ux,uy]of[[Math.abs(fy),Math.abs(fx)],[-Math.abs(fy),-Math.abs(fx)]]){let X=x0+ux,Y=y0+uy,n=0,rq=-1;while(mpOk(B,X,Y)){const q=Y*W+X;if(B.b[q]){if(B.b[q].o===p&&B.b[q].k==='r'&&!B.b[q].m)rq=q;break}n++;X+=ux;Y+=uy}
    if(rq<0||n<2)continue;const q1=(y0+uy)*W+x0+ux,q2=(y0+2*uy)*W+x0+2*ux;if(mpAtt(g,B,q1,p)||mpAtt(g,B,q2,p))continue;const m=[kq,q2,rq];if(safe(mpApply(g,B,p,m)))o.push(m)}}
  if(g.bh){const pk=[...new Set(g.pl[p].pk||[])];if(pk.length){const inCk=kq>=0&&mpAtt(g,B,kq,p),pos=g.pl[p].pos;for(const k of pk){for(let d=0;d<B.b.length;d++){if(B.b[d])continue;if(k==='p'){const r=mpRel(B,pos,d%W,d/W|0);if(r===0||r===7)continue}const m=[1000+'pnbrq'.indexOf(k),d];if(inCk&&!safe(mpApply(g,B,p,m)))continue;o.push(m)}}}}
@@ -3347,9 +3409,9 @@ function mpEndTurn(g,bi){if(g.over)return;const B=g.bd[bi];B.n++;
 /* ---- AI ---- */
 function mpAiMove(g,bi,p){const B=g.bd[bi],L=mpLegal(g,B,p);if(!L.length)return null;let bm=L[0],bs=-1e9;
  for(const m of L){const s=m[0],d=m[1],tg=s<1000?B.b[d]:null,pc=s<1000?B.b[s]:{k:'pnbrq'[s-1000],o:p};if(tg&&tg.k==='k')return m;let sc=Math.random()*.6;if(tg)sc+=MPV[tg.k]*.55-.3;
-  const nb=mpApply(g,B,p,m),T={W:B.W,H:B.H,b:nb},nc=nb[d];if(mpAtt(g,T,d,p))sc-=MPV[nc.k]*(tg?.35:.75);if(s<1000&&mpAtt(g,B,s,p))sc+=MPV[pc.k]*.5;if(pc.k==='p'&&nc.k==='q')sc+=6;
+  const nb=mpApply(g,B,p,m),T=mpT(B,nb),nc=nb[d];if(mpAtt(g,T,d,p))sc-=MPV[nc.k]*(tg?.35:.75);if(s<1000&&mpAtt(g,B,s,p))sc+=MPV[pc.k]*.5;if(pc.k==='p'&&nc.k==='q')sc+=6;
   for(const q of B.pi){if(q===p||!g.pl[q].al)continue;const k=nb.findIndex(c=>c&&c.o===q&&c.k==='k');if(k>=0&&mpPm(g,T,d,1).includes(k))sc+=.6}
-  const x=d%B.W,y=d/B.W|0,cx=(B.W-1)/2,cy=(B.H-1)/2,cen=B.W/2-Math.max(Math.abs(x-cx),Math.abs(y-cy));sc+=(pc.k==='k'?-.12:pc.k==='q'?.02:.07)*cen;if(s>=1000)sc+=.25;if(m[2]!=null)sc+=.5;
+  const cen=B.hx?((d>>3)&3)*1.6:(B.W/2-Math.max(Math.abs(d%B.W-(B.W-1)/2),Math.abs((d/B.W|0)-(B.H-1)/2)));sc+=(pc.k==='k'?-.12:pc.k==='q'?.02:.07)*cen;if(s>=1000)sc+=.25;if(m[2]!=null)sc+=.5;
   if(sc>bs){bs=sc;bm=m}}return bm}
 function mpAiPick(h,n){let b=h.slice(0,n),bs=-1;const go=(i,a)=>{if(a.length===n){const q=eq(a,[],h,2,40,0);if(q>bs){bs=q;b=a}return}for(;i<h.length;i++)go(i+1,[...a,h[i]])};go(0,[]);return b}
 function mpAiSd(g,bi,p){const B=g.bd[bi],P=B.pend,pl=g.pl[p];if(!P)return;
@@ -3368,26 +3430,26 @@ const mpMySeat=()=>{const M=MPS;if(!M||!M.S)return-1;return M.host?M.S.seats.fin
 const mpMe=()=>{const M=MPS,g=M&&M.S&&M.S.g;if(!g)return-1;const s=mpMySeat();return g.pl.findIndex(x=>x.s===s)};
 const mpBusy=()=>{const M=MPS;return!!(M&&M.S&&(M.S.ph==='order'||(M.S.ph==='play'&&M.S.g&&!M.S.g.over)))};
 const mpIsBot=(S,g,p)=>{const st=S.seats[g.pl[p].s];return!st||st.k==='ai'||(st.k==='h'&&!st.on)};
-function mpView(S,seat){const v=JSON.parse(JSON.stringify(S));v.seats.forEach(s=>{delete s.tok});if(v.g){const g=v.g;g.deck=[];const me=g.pl.findIndex(x=>x.s===seat);g.pl.forEach((pl,i)=>{if(i!==me)pl.h=pl.h.map(()=>-1)});
- g.bd.forEach(B=>{const P=B.pend;if(!P)return;if(P.a!==me)P.pa=P.pa.map(()=>-1);if(P.e!==me)P.pd=P.pd.map(()=>-1);if(P.ph==='pa'||P.ph==='pd'||P.ph==='pk'){const rk=me>=0&&((me===P.a&&B.b[P.s]&&B.b[P.s].k==='r')||(me===P.e&&B.b[P.d]&&B.b[P.d].k==='r'));P.cm=P.cm.map((x,i)=>rk&&i===0?x:-1)}})}return v}
+function mpView(S,seat,spec){const v=JSON.parse(JSON.stringify(S));v.seats.forEach(s=>{delete s.tok});if(v.g){const g=v.g;g.deck=[];const me=spec?-2:g.pl.findIndex(x=>x.s===seat);if(!spec)g.pl.forEach((pl,i)=>{if(i!==me)pl.h=pl.h.map(()=>-1)});
+ g.bd.forEach(B=>{const P=B.pend;if(!P)return;if(!spec){if(P.a!==me)P.pa=P.pa.map(()=>-1);if(P.e!==me)P.pd=P.pd.map(()=>-1)}if(P.ph==='pa'||P.ph==='pd'||P.ph==='pk'){const rk=me>=0&&((me===P.a&&B.b[P.s]&&B.b[P.s].k==='r')||(me===P.e&&B.b[P.d]&&B.b[P.d].k==='r'));P.cm=P.cm.map((x,i)=>rk&&i===0?x:-1)}})}return v}
 function mpSend1(c,m){try{if(c&&c.open)c.send(m)}catch(e){}}
-function mpSync(){const M=MPS;if(!M)return;if(M.host){const S=M.S;S.ver++;Object.keys(M.conns||{}).forEach(tok=>{const si=S.seats.findIndex(s=>s.tok===tok);mpSend1(M.conns[tok],{t:'vs',s:mpView(S,si),me:si})})}mpPaint()}
+function mpSync(){const M=MPS;if(!M)return;if(M.host){const S=M.S;S.ver++;Object.keys(M.conns||{}).forEach(tok=>{const si=S.seats.findIndex(s=>s.tok===tok);mpSend1(M.conns[tok],{t:'vs',s:mpView(S,si),me:si})});const sp=M.sp||{},ks=Object.keys(sp);if(ks.length){const vw=mpView(S,-1,1);ks.forEach(tok=>mpSend1(sp[tok].c,{t:'vs',s:vw,me:-1,spec:1}))}try{mpLive(M)}catch(e){}}mpPaint()}
 function mpSyncTo(tok){const M=MPS;if(!M||!M.host)return;const si=M.S.seats.findIndex(s=>s.tok===tok);mpSend1(M.conns[tok],{t:'vs',s:mpView(M.S,si),me:si})}
 const mpClean=x=>String(x||'').replace(/\s+/g,' ').trim().slice(0,200);
 function mpChatPush(m){const M=MPS;if(!M)return;M.chat.push(m);if(M.chat.length>100)M.chat.shift();mpChatDraw();if(!m.me&&!m.sys&&cv!=='mp')toast(m.n+': '+m.x.slice(0,40))}
-function mpSys(M,x){M.chat.push({sys:1,x});if(M.chat.length>100)M.chat.shift();if(M.host)Object.values(M.conns||{}).forEach(c=>mpSend1(c,{t:'vcx',sys:1,x}));mpChatDraw()}
-function mpChatSend(x){const M=MPS;x=mpClean(x);if(!M||!x)return false;const n=Date.now();if(n-(M.cs||0)<600){toast('메시지를 너무 빠르게 보내고 있습니다.');return false}M.cs=n;const si=mpMySeat();
- if(M.host){Object.values(M.conns||{}).forEach(c=>mpSend1(c,{t:'vcx',n:M.S.seats[si]?M.S.seats[si].n:'방장',s:si,x}));mpChatPush({me:1,n:'나',s:si,x});if(M.local)mpBotChat(x)}
+function mpSys(M,x){M.chat.push({sys:1,x});if(M.chat.length>100)M.chat.shift();if(M.host)mpAllC(M).forEach(c=>mpSend1(c,{t:'vcx',sys:1,x}));mpChatDraw()}
+function mpChatSend(x){const M=MPS;x=mpClean(x);if(!M||!x||M.local)return false;const n=Date.now();if(n-(M.cs||0)<600){toast('메시지를 너무 빠르게 보내고 있습니다.');return false}M.cs=n;const si=mpMySeat();
+ if(M.host){mpAllC(M).forEach(c=>mpSend1(c,{t:'vcx',n:M.S.seats[si]?M.S.seats[si].n:'방장',s:si,x}));mpChatPush({me:1,n:'나',s:si,x})}
  else{if(!M.conn||!M.conn.open){toast('방장과 연결되어 있지 않아 보낼 수 없습니다.');return false}mpSend1(M.conn,{t:'vc',x});mpChatPush({me:1,n:'나',s:si,x})}return true}
 function mpBotChat(x){const M=MPS,S=M.S;const bots=S.seats.map((s,i)=>s.k==='ai'?i:-1).filter(i=>i>=0);if(!bots.length||Math.random()<.35)return;const i=bots[Math.random()*bots.length|0],re=/안녕|하이|hi/i.test(x)?['안녕하세요! 🤖','반가워요 👋','잘 부탁해요!']:/gg|굿/i.test(x)?['GG 👍','좋은 게임이었어요!']:['좋아요 😊','오 그렇군요!','열심히 해 볼게요 🤖','ㅋㅋㅋ'];setTimeout(()=>{if(MPS===M)mpChatPush({n:S.seats[i].n,s:i,x:re[Math.random()*re.length|0]})},700+Math.random()*900)}
-function mpStartLoop(){clearInterval(MPIV);let k=0;MPIV=setInterval(()=>{const M=MPS;if(!M){clearInterval(MPIV);return}k++;try{if(M.host){mpLoop(M);if(!M.local&&k%8===0){Object.values(M.conns||{}).forEach(c=>mpSend1(c,{t:'vb'}));const n=Date.now();let ch=0;Object.keys(M.conns).forEach(tok=>{if(n-(M.seen[tok]||0)>20000){const si=M.S.seats.findIndex(s=>s.tok===tok);if(si>=0&&M.S.seats[si].on){mpSeatGone(M,si,0);ch=1}}});if(ch)mpSync()}if(!M.local&&k%20===0)mpSync()}
+function mpStartLoop(){clearInterval(MPIV);let k=0;MPIV=setInterval(()=>{const M=MPS;if(!M){clearInterval(MPIV);return}k++;try{if(M.host){mpLoop(M);if(!M.local&&k%8===0){mpAllC(M).forEach(c=>mpSend1(c,{t:'vb'}));const n=Date.now();let ch=0;Object.keys(M.conns).forEach(tok=>{if(n-(M.seen[tok]||0)>20000){const si=M.S.seats.findIndex(s=>s.tok===tok);if(si>=0&&M.S.seats[si].on){mpSeatGone(M,si,0);ch=1}}});Object.keys(M.sp||{}).forEach(tok=>{if(n-(M.seen[tok]||0)>30000)delete M.sp[tok]});if(ch)mpSync()}if(!M.local&&k%20===0)mpSync()}
  else{if(k%8===0)mpSend1(M.conn,{t:'vb'});if(M.S&&!M.gone&&Date.now()-(M.lastRx||0)>25000)mpHostGone(M)}}catch(e){console.error(e)}mpTimers()},500)}
 function mpLoop(M){const S=M.S;
  if(S.ph==='order'&&!S.ord.length)S.seats.forEach((st,i)=>{if(st.k==='ai'&&mpNeedRoll(S,i)&&!M.busy['r'+i]){M.busy['r'+i]=1;setTimeout(()=>{M.busy['r'+i]=0;if(MPS===M&&S.ph==='order'&&!S.ord.length&&mpNeedRoll(S,i)){mpRoll(S,i);mpSync()}},600+Math.random()*800)}});
  if(S.ph!=='play'||!S.g||S.g.over)return;const g=S.g,now=Date.now();
  g.bd.forEach((B,bi)=>{const P=B.pend,key='b'+bi;if(M.busy[key])return;
-  if(P){const ac=mpActor(B);if(ac<0)return;if(mpIsBot(S,g,ac)){M.busy[key]=1;setTimeout(()=>{M.busy[key]=0;if(MPS!==M||S.g!==g||B.pend!==P||g.over)return;try{mpAiSd(g,bi,ac)}catch(e){console.error(e)}mpSync()},600+Math.random()*500)}else if(!M.local&&P.dl&&now>P.dl){mpAutoSd(g,bi,ac);mpSync()}}
-  else{const p=B.t;if(!g.pl[p]||!g.pl[p].al)return;if(mpIsBot(S,g,p)){M.busy[key]=1;setTimeout(()=>{M.busy[key]=0;if(MPS!==M||S.g!==g||B.pend||B.t!==p||g.over)return;try{const m=mpAiMove(g,bi,p);if(m)mpMove(g,bi,p,m);else mpEndTurn(g,bi)}catch(e){console.error(e)}mpSync()},450+Math.random()*450)}
+  if(P){const ac=mpActor(B);if(ac<0)return;if(mpIsBot(S,g,ac)){M.busy[key]=1;setTimeout(()=>{M.busy[key]=0;if(MPS!==M||S.g!==g||B.pend!==P||g.over)return;try{mpAiSd(g,bi,ac)}catch(e){console.error(e)}mpSync()},(mpHum(S,g,B)?900+Math.random()*600:1800+Math.random()*1200))}else if(!M.local&&P.dl&&now>P.dl){mpAutoSd(g,bi,ac);mpSync()}}
+  else{const p=B.t;if(!g.pl[p]||!g.pl[p].al)return;if(mpIsBot(S,g,p)){M.busy[key]=1;setTimeout(()=>{M.busy[key]=0;if(MPS!==M||S.g!==g||B.pend||B.t!==p||g.over)return;try{const m=mpAiMove(g,bi,p);if(m)mpMove(g,bi,p,m);else mpEndTurn(g,bi)}catch(e){console.error(e)}mpSync()},(mpHum(S,g,B)?900+Math.random()*700:2800+Math.random()*1600))}
    else if(!M.local&&B.tl&&now>B.tl){const L=mpLegal(g,B,p);if(L.length){mpMove(g,bi,p,L[Math.random()*L.length|0]);B.log+=' (⏱ 시간 초과 · 자동)'}else mpEndTurn(g,bi);mpSync()}}})}
 function mpHostAct(S,si,a,d){const st=S.seats[si];if(!st)return 0;
  if(a==='seat'){const t=d[0];if(S.ph!=='lobby'||!Number.isInteger(t)||t<0||t>=S.seats.length||S.seats[t].k)return 0;S.seats[t]=st;S.seats[si]=mpEmpty();return 1}
@@ -3402,42 +3464,46 @@ function mpSeatGone(M,si,left){const S=M.S,st=S.seats[si];if(!st)return;if(st.to
  if(S.ph==='lobby'){S.seats[si]=mpEmpty();mpSys(M,(st.n||'플레이어')+'님이 나갔습니다.')}else{st.on=0;mpSys(M,(st.n||'플레이어')+'님의 연결이 끊겨 AI가 대신 둡니다.')}}
 function mpOnHost(M,c,m){if(MPS!==M||!m||!m.t)return;const S=M.S;
  if(m.t==='hello'){mpSend1(c,{t:'vmpgo',code:M.code});setTimeout(()=>{try{c.close()}catch(e){}},2500);return}
- if(m.t==='vh'){const tok=String(m.tok||'').slice(0,24);if(!tok)return;let si=S.seats.findIndex(s=>s.tok===tok);
-  if(si<0){if(S.ph!=='lobby'){mpSend1(c,{t:'vfull',why:'이미 게임이 시작된 방입니다.'});return}si=S.seats.findIndex(s=>!s.k);if(si<0){mpSend1(c,{t:'vfull',why:'방이 가득 찼습니다.'});return}S.seats[si]={n:String(m.n||'플레이어').slice(0,16),k:'h',tok,on:1,r:[],rd:[]};mpSys(M,S.seats[si].n+'님이 들어왔습니다.')}
-  else{S.seats[si].on=1;mpSys(M,S.seats[si].n+'님이 다시 연결되었습니다.')}
-  const oc=M.conns[tok];M.conns[tok]=c;if(oc&&oc!==c)try{oc.close()}catch(e){}c._tok=tok;M.seen[tok]=Date.now();mpSync();M.chat.slice(-30).forEach(x=>mpSend1(c,Object.assign({t:'vcx'},x.me?{n:S.seats[mpMySeat()].n,s:mpMySeat(),x:x.x}:x)));return}
- const tok=c._tok;if(!tok||M.conns[tok]!==c)return;M.seen[tok]=Date.now();const si=S.seats.findIndex(s=>s.tok===tok);if(si<0)return;if(!S.seats[si].on){S.seats[si].on=1;mpSys(M,S.seats[si].n+'님이 다시 연결되었습니다.');mpSync()}
- if(m.t==='vb')return;if(m.t==='vc'){const x=mpClean(m.x);if(!x)return;Object.keys(M.conns).forEach(t=>{if(t!==tok)mpSend1(M.conns[t],{t:'vcx',n:S.seats[si].n,s:si,x})});mpChatPush({n:S.seats[si].n,s:si,x});return}
+ if(m.t==='vh'){const tok=String(m.tok||'').slice(0,24),nm=String(m.n||'플레이어').slice(0,16);if(!tok)return;let si=S.seats.findIndex(s=>s.tok===tok);
+  if(si<0&&!m.spec&&S.ph==='lobby'){si=S.seats.findIndex(s=>!s.k);if(si>=0){S.seats[si]={n:nm,k:'h',tok,on:1,r:[],rd:[]};mpSys(M,nm+'님이 들어왔습니다.')}}
+  else if(si>=0){S.seats[si].on=1;mpSys(M,S.seats[si].n+'님이 다시 연결되었습니다.')}
+  if(si<0){M.sp=M.sp||{};const o=M.sp[tok];M.sp[tok]={c,n:nm};if(o&&o.c!==c)try{o.c.close()}catch(e){}c._tok=tok;c._sp=1;M.seen[tok]=Date.now();if(!o)mpSys(M,nm+'님이 관전을 시작했습니다.');mpSync();M.chat.slice(-30).forEach(x=>mpSend1(c,mpChatMsg(M,x)));return}
+  const oc=M.conns[tok];M.conns[tok]=c;if(oc&&oc!==c)try{oc.close()}catch(e){}c._tok=tok;M.seen[tok]=Date.now();mpSync();M.chat.slice(-30).forEach(x=>mpSend1(c,mpChatMsg(M,x)));return}
+ const tok=c._tok;if(!tok)return;
+ if(c._sp){const o=M.sp&&M.sp[tok];if(!o||o.c!==c)return;M.seen[tok]=Date.now();if(m.t==='vc'){const x=mpClean(m.x);if(!x)return;const n=o.n+' (관전)';mpAllC(M).forEach(k=>{if(k!==c)mpSend1(k,{t:'vcx',n,s:-1,x})});mpChatPush({n,s:-1,x})}else if(m.t==='vbye'){delete M.sp[tok];try{c.close()}catch(e){}}return}
+ if(M.conns[tok]!==c)return;M.seen[tok]=Date.now();const si=S.seats.findIndex(s=>s.tok===tok);if(si<0)return;if(!S.seats[si].on){S.seats[si].on=1;mpSys(M,S.seats[si].n+'님이 다시 연결되었습니다.');mpSync()}
+ if(m.t==='vb')return;if(m.t==='vc'){const x=mpClean(m.x);if(!x)return;mpAllC(M).forEach(k=>{if(k!==c)mpSend1(k,{t:'vcx',n:S.seats[si].n,s:si,x})});mpChatPush({n:S.seats[si].n,s:si,x});return}
  if(m.t==='vq'){if(mpHostAct(S,si,String(m.a||''),Array.isArray(m.d)?m.d:[]))mpSync();else mpSyncTo(tok);return}
  if(m.t==='vbye'){mpSeatGone(M,si,1);mpSync()}}
 async function mpHost(v){if(!VXI[v]||!VXI[v].mp)return;try{await loadPeer()}catch(e){return toast(e.message)}mpLeave(1);stopNet();mode='';G=null;
- const code=Math.random().toString(36).slice(2,8).toUpperCase(),M={v,host:1,local:0,code,conns:{},seen:{},busy:{},chat:[],myTok:rndHex(8)};MPS=M;M.S=mpNewLobby(v,code,M.myTok);
+ const code=Math.random().toString(36).slice(2,8).toUpperCase(),M={v,host:1,local:0,code,conns:{},sp:{},seen:{},busy:{},chat:[],myTok:rndHex(8),gid:rndHex(4)};MPS=M;M.S=mpNewLobby(v,code,M.myTok);
  const pr=mkPeer('choss-'+code);M.peer=pr;pr.on('open',()=>{if(MPS!==M)return;M.open=1;mpPaint()});
- pr.on('connection',c=>{c.on('data',m=>mpOnHost(M,c,m));c.on('close',()=>{if(MPS!==M||!c._tok||M.conns[c._tok]!==c)return;const si=M.S.seats.findIndex(s=>s.tok===c._tok);delete M.conns[c._tok];if(si>=0){mpSeatGone(M,si,0);mpSync()}});c.on('error',()=>{})});
+ pr.on('connection',c=>{c.on('data',m=>mpOnHost(M,c,m));c.on('close',()=>{if(MPS!==M||!c._tok)return;if(c._sp){if(M.sp[c._tok]&&M.sp[c._tok].c===c)delete M.sp[c._tok];return}if(M.conns[c._tok]!==c)return;const si=M.S.seats.findIndex(s=>s.tok===c._tok);delete M.conns[c._tok];if(si>=0){mpSeatGone(M,si,0);mpSync()}});c.on('error',()=>{})});
  pr.on('disconnected',()=>{try{pr.reconnect()}catch(e){}});pr.on('error',e=>{if(MPS!==M)return;if(e&&e.type==='unavailable-id')mpHost(v);else toast('연결 오류: '+((e&&(e.message||e.type))||''))});
- mpSys(M,'방을 만들었습니다. 방 코드를 친구에게 보내 주세요.');mpStartLoop();VXSEL=v;if(cv==='mp')mpRender();else view('mp')}
-async function mpJoin(code){code=String(code||'').trim().toUpperCase();if(!/^[A-Z0-9]{4,8}$/.test(code))return toast('방 코드는 영문 대문자와 숫자 4~8자입니다.');try{await loadPeer()}catch(e){return toast(e.message)}mpLeave(1);stopNet();mode='';G=null;
- const tk='choss_mptok_'+code;let t0='';try{t0=sessionStorage.getItem(tk)||''}catch(e){}if(!/^[0-9a-f]{16}$/.test(t0))t0=rndHex(8);try{sessionStorage.setItem(tk,t0)}catch(e){}const M={v:'',host:0,local:0,code,chat:[],busy:{},myTok:t0,me:-1};MPS=M;
- openM('<div class="spin"></div><div style="text-align:center">방에 연결하는 중입니다...</div><div style="margin-top:12px"><button class="dg" style="width:100%" data-a="mpcx">취소</button></div>');
- M.tmo=setTimeout(()=>{if(MPS===M&&!M.S){mpLeave(1);closeM();toast('방을 찾을 수 없거나 방장이 응답하지 않습니다.')}},15000);
+ mpSys(M,'방을 만들었습니다. 방 코드를 친구에게 보내 주세요.');mpStartLoop();VXSEL=v;if(cv==='mp')mpRender();else vxNav('mp')}
+async function mpJoin(code,spec){code=String(code||'').trim().toUpperCase();if(!/^[A-Z0-9]{4,8}$/.test(code))return toast('방 코드는 영문 대문자와 숫자 4~8자입니다.');try{await loadPeer()}catch(e){return toast(e.message)}mpLeave(1);stopNet();mode='';G=null;
+ const tk='choss_mptok_'+code;let t0='';try{t0=sessionStorage.getItem(tk)||''}catch(e){}if(!/^[0-9a-f]{16}$/.test(t0))t0=rndHex(8);try{sessionStorage.setItem(tk,t0)}catch(e){}const M={v:'',host:0,local:0,code,chat:[],busy:{},myTok:t0,me:-1,wantSpec:spec?1:0};MPS=M;
+ openM(`<div class="spin"></div><div style="text-align:center">${spec?'관전할 방에 연결하는 중입니다...':'방에 연결하는 중입니다...'}</div><div style="margin-top:12px"><button class="dg" style="width:100%" data-a="mpcx">취소</button></div>`);
+ M.tmo=setTimeout(()=>{if(MPS===M&&!M.S){mpLeave(1);closeM();toast(spec?'게임이 이미 끝났거나 방장이 응답하지 않습니다.':'방을 찾을 수 없거나 방장이 응답하지 않습니다.')}},15000);
  const pr=mkPeer();M.peer=pr;pr.on('error',e=>{if(MPS!==M||M.S)return;clearTimeout(M.tmo);mpLeave(1);closeM();toast(e&&e.type==='peer-unavailable'?'방을 찾을 수 없습니다. 코드를 확인해 주세요.':'연결 오류: '+((e&&(e.message||e.type))||''))});pr.on('disconnected',()=>{try{pr.reconnect()}catch(x){}});
- pr.on('open',()=>{if(MPS!==M)return;const c=pr.connect('choss-'+code,{reliable:true,serialization:'json'});M.conn=c;c.on('open',()=>mpSend1(c,{t:'vh',tok:M.myTok,n:myPI().name}));c.on('data',m=>mpOnGuest(M,m));c.on('close',()=>{if(MPS===M&&M.S)mpHostGone(M)});c.on('error',()=>{})});mpStartLoop()}
+ pr.on('open',()=>{if(MPS!==M)return;const c=pr.connect('choss-'+code,{reliable:true,serialization:'json'});M.conn=c;c.on('open',()=>mpSend1(c,{t:'vh',tok:M.myTok,n:myPI().name,spec:spec?1:0}));c.on('data',m=>mpOnGuest(M,m));c.on('close',()=>{if(MPS===M&&M.S)mpHostGone(M)});c.on('error',()=>{})});mpStartLoop()}
 function mpOnGuest(M,m){if(MPS!==M||!m||!m.t)return;M.lastRx=Date.now();
- if(m.t==='vs'&&m.s){const first=!M.S;M.S=m.s;M.me=Number.isInteger(m.me)?m.me:-1;M.v=m.s.v;M.gone=0;if(first){clearTimeout(M.tmo);closeM();VXSEL=M.v;if(cv==='mp')mpRender();else view('mp')}else mpPaint();return}
- if(m.t==='vcx'){const x=mpClean(m.x);if(!x)return;mpChatPush(m.sys?{sys:1,x}:{n:String(m.n||'').slice(0,16),s:m.s,x});return}
+ if(m.t==='vs'&&m.s){const first=!M.S;M.S=m.s;M.me=Number.isInteger(m.me)?m.me:-1;M.spec=m.spec?1:0;M.v=m.s.v;M.gone=0;if(first){clearTimeout(M.tmo);closeM();VXSEL=M.v;if(M.spec&&!M.wantSpec)toast('이미 시작했거나 자리가 없는 방이라 관전자로 들어왔습니다.');if(cv==='mp')mpRender();else vxNav('mp')}else mpPaint();return}
+ if(m.t==='vcx'){const x=mpClean(m.x);if(!x)return;mpChatPush(m.sys?{sys:1,x}:{n:String(m.n||'').slice(0,20),s:m.s,x});return}
  if(m.t==='vfull'){clearTimeout(M.tmo);mpLeave(1);closeM();toast(String(m.why||'들어갈 수 없는 방입니다.'));return}
  if(m.t==='vend'){M.gone=1;toast('방장이 방을 닫았습니다.');mpPaint();return}}
 function mpHostGone(M){if(M.gone)return;M.gone=1;toast('방장과의 연결이 끊겼습니다.');mpChatPush({sys:1,x:'방장과의 연결이 끊겼습니다. 나가기를 눌러 주세요.'});mpPaint()}
 function mpLeave(silent){const M=MPS;if(!M)return;MPS=null;clearInterval(MPIV);clearTimeout(M.tmo);MPSEL={b:0,s:-1,pk:[],ks:-1,kr:-1,key:''};
- try{if(M.host){Object.values(M.conns||{}).forEach(c=>{mpSend1(c,{t:'vend'});setTimeout(()=>{try{c.close()}catch(e){}},300)})}else if(M.conn){mpSend1(M.conn,{t:'vbye'});const c=M.conn;setTimeout(()=>{try{c.close()}catch(e){}},300)}}catch(e){}
- const pr=M.peer;if(pr)setTimeout(()=>{try{pr.destroy()}catch(e){}},600);if(!silent)toast('멀티 플레이 방에서 나왔습니다.')}
+ try{if(M.host){mpAllC(M).forEach(c=>{mpSend1(c,{t:'vend'});setTimeout(()=>{try{c.close()}catch(e){}},300)});if(M.lv&&fbDb){const r=fbDb.ref('live/'+M.gid);try{r.onDisconnect().cancel()}catch(e){}r.remove().catch(()=>{})}}else if(M.conn){mpSend1(M.conn,{t:'vbye'});const c=M.conn;setTimeout(()=>{try{c.close()}catch(e){}},300)}}catch(e){}
+ const pr=M.peer;if(pr)setTimeout(()=>{try{pr.destroy()}catch(e){}},600);if(!silent)toast(M.spec?'관전을 마쳤습니다.':'멀티 플레이 방에서 나왔습니다.')}
 function mpLocal(v){if(!VXI[v]||!VXI[v].mp)return;mpLeave(1);stopNet();mode='';G=null;const M={v,host:1,local:1,code:'',conns:{},seen:{},busy:{},chat:[],myTok:'me'};MPS=M;M.S=mpNewLobby(v,'',M.myTok);
- for(let i=1;i<M.S.seats.length;i++)M.S.seats[i]={n:'AI '+i,k:'ai',on:1,r:[],rd:[]};mpSys(M,'AI와 연습하는 방입니다. 채팅을 보내면 AI가 가끔 대답해요 🤖');mpStartLoop();VXSEL=v;if(cv==='mp')mpRender();else view('mp')}
+ for(let i=1;i<M.S.seats.length;i++)M.S.seats[i]={n:'AI '+i,k:'ai',on:1,r:[],rd:[]};mpStartLoop();VXSEL=v;if(cv==='mp')mpRender();else vxNav('mp')}
 /* 방장 전용 조작 */
 function mpCtl(a,i){const M=MPS;if(!M||!M.host)return;const S=M.S;
  if(a==='ai'&&S.ph==='lobby'){const st=S.seats[i];if(!st)return;if(!st.k)S.seats[i]={n:'AI '+i,k:'ai',on:1,r:[],rd:[]};else if(st.k==='ai')S.seats[i]=mpEmpty();else return}
  else if(a==='start'&&S.ph==='lobby'){S.seats.forEach((st,j)=>{if(!st.k)S.seats[j]={n:'AI '+j,k:'ai',on:1,r:[],rd:[]};S.seats[j].r=[];S.seats[j].rd=[]});S.ord=[];if(S.v==='bh'){S.g=mpNewGame(S);S.ph='play';mpSys(M,'게임을 시작합니다! A팀: '+S.seats[0].n+' · '+S.seats[3].n+' / B팀: '+S.seats[1].n+' · '+S.seats[2].n)}else{S.ph='order';mpSys(M,'주사위를 굴려 순서를 정합니다. 🎲')}}
  else if(a==='shuf'&&S.ph==='lobby'){S.seats=rnd(S.seats.slice())}
+ else if(a==='fill'&&S.ph==='lobby'){let n=0;S.seats.forEach((st,j)=>{if(!st.k){S.seats[j]={n:'AI '+j,k:'ai',on:1,r:[],rd:[]};n++}});if(!n)return toast('빈자리가 없습니다.');mpSys(M,'빈자리 '+n+'곳을 AI로 채웠습니다.')}
  else if(a==='go'&&S.ph==='order'&&S.ord.length){S.g=mpNewGame(S);S.ph='play';mpSys(M,'게임 시작! 순서: '+S.ord.map((s,i)=>(i+1)+'. '+S.seats[s].n).join(' → '))}
  else if(a==='lobby'&&S.g&&S.g.over){S.ph='lobby';S.g=null;S.ord=[];S.seats.forEach(st=>{st.r=[];st.rd=[]});mpSys(M,'로비로 돌아왔습니다. 다시 시작할 수 있어요.')}
  else return;MPSEL={b:0,s:-1,pk:[],ks:-1,kr:-1,key:''};mpSync()}
@@ -3445,7 +3511,7 @@ function mpCtl(a,i){const M=MPS;if(!M||!M.host)return;const S=M.S;
 function mpInv(pos,X,Y,W,H){return pos===0?[X,Y]:pos===2?[W-1-X,H-1-Y]:pos===1?[W-1-Y,X]:[Y,H-1-X]}
 const mpCd=(x,c,a)=>x>=0?cd(x,c||'').replace(/ data-id="\d+"/,a?` data-a="mpcard" data-v="${x}"`:''):bk(1);
 function mpPieceH(g,c){if(!c)return'';return g.bh?`<img draggable="false" alt="" src="${IM[(g.pl[c.o].col?'b':'w')+c.k]}">`:`<img draggable="false" alt="" class="mpp t${g.pl[c.o].col}" src="${IM['w'+c.k]}">`}
-function mpBoardH(g,bi,vp){const B=g.bd[bi],W=B.W,H=B.H,P=B.pend;let pos=0;if(g.bh){const mineB=vp>=0&&B.pi.includes(vp),ref=mineB?vp:vp>=0?3-vp:B.pi[0];pos=g.pl[ref]?g.pl[ref].pos:0}else pos=vp>=0?g.pl[vp].pos:0;
+function mpBoardH(g,bi,vp){if(g.bd[bi].hx)return hxBoardH(g,bi,vp);const B=g.bd[bi],W=B.W,H=B.H,P=B.pend;let pos=0;if(g.bh){const mineB=vp>=0&&B.pi.includes(vp),ref=mineB?vp:vp>=0?3-vp:B.pi[0];pos=g.pl[ref]?g.pl[ref].pos:0}else pos=vp>=0?g.pl[vp].pos:0;
  const my=vp>=0&&B.t===vp&&!B.pend&&!g.over&&g.pl[vp].al&&!(MPS&&MPS.gone),L=my?mpLegal(g,B,vp):[],sl=MPSEL.b===bi?MPSEL.s:-1,tg=new Set(sl!=null&&sl>=0?L.filter(m=>m[0]===sl).map(m=>m[1]):[]);
  const ck=new Set();B.pi.forEach(q=>{if(!g.pl[q].al)return;const k=mpKing(B,q);if(k>=0&&mpAtt(g,B,k,q))ck.add(k)});
  let h=`<div class="mpb${W===14?' x14':''}" style="--n:${W}">`;
@@ -3470,42 +3536,46 @@ function mpSdH(g,bi,vp){const B=g.bd[bi],P=B.pend;if(!P)return'';const nm=q=>esc
 function mpLastH(g,bi){const B=g.bd[bi],L=B.last;if(!L||B.pend)return'';const nm=q=>esc(mpNm(g,q));return`<div class="card mplast"><b>최근 쇼다운${g.bh?' · '+(bi+1)+'번 판':''}</b><div class="sdln">${nm(L.a)} ${PN[L.ak]} → ${nm(L.e)} ${PN[L.dk]}</div><div class="cards sm">${L.cm.map(x=>mpCd(x)).join('')}</div><div class="mplr"><span>${nm(L.a)} · ${esc(L.An)}</span><div class="cards sm">${L.pa.map(x=>mpCd(x)).join('')}</div></div><div class="mplr"><span>${nm(L.e)} · ${esc(L.Dn)}</span><div class="cards sm">${L.pd.map(x=>mpCd(x)).join('')}</div></div><div class="mu">${L.fold?'폴드 · ':''}${nm(L.win)} 승리 · ${L.aw?'잡기 성공':'공격 실패'} · 팟 ${L.pot}칩</div></div>`}
 function mpLobbyH(S,M){const mySi=mpMySeat(),v=S.v,col=i=>v==='bh'?(i&1?'#222':'#fff'):'var(--mu)';
  let h=`<div class="card mplob"><b>자리 ${S.seats.filter(s=>s.k).length}/${S.seats.length}</b><div class="mpseats">`;
- S.seats.forEach((st,i)=>{const me=i===mySi,btn=[];if(!st.k&&!M.host&&mySi>=0&&!M.local)btn.push(`<button data-a="mpseat" data-v="${i}">여기 앉기</button>`);if(M.host&&!M.local&&!st.k)btn.push(`<button data-a="mpai" data-v="${i}">AI 넣기</button>`);if(M.host&&!M.local&&st.k==='ai')btn.push(`<button data-a="mpai" data-v="${i}">AI 빼기</button>`);
+ S.seats.forEach((st,i)=>{const me=i===mySi,btn=[];if(!st.k&&mySi>=0&&!M.local)btn.push(`<button data-a="mpseat" data-v="${i}">여기 앉기</button>`);if(M.host&&!M.local&&!st.k)btn.push(`<button data-a="mpai" data-v="${i}">AI 넣기</button>`);if(M.host&&!M.local&&st.k==='ai')btn.push(`<button data-a="mpai" data-v="${i}">AI 빼기</button>`);
   h+=`<div class="mpseat${me?' me':''}${st.k?'':' empty'}"><i class="mpdot" style="background:${col(i)}"></i><div class="mpsn"><b>${st.k?esc(st.n)+(me?' (나)':''):'비어 있음'}</b><span class="mu">${mpSeatN(v,i)}${st.k==='ai'?' · AI':st.k==='h'&&!st.on?' · 연결 끊김':''}</span></div><div class="mpsa">${btn.join('')}</div></div>`});
  return h+'</div></div>'}
 function mpOrderH(S){const mySi=mpMySeat(),need=mySi>=0&&mpNeedRoll(S,mySi)&&!S.ord.length;let h=`<div class="card mpord"><b>🎲 순서 정하기</b><div class="mu">주사위 두 개를 굴려 합이 높은 사람부터 둡니다. 동점이면 그 사람들만 다시 굴려요.</div><div class="mpseats">`;
  S.seats.forEach((st,i)=>{if(!st.k)return;const r=st.rd||[],rk=S.ord.indexOf(i);h+=`<div class="mpseat${i===mySi?' me':''}">${rk>=0?`<i class="mprk" style="background:${MPCOL[rk][1]}">${rk+1}</i>`:'<i class="mprk">?</i>'}<div class="mpsn"><b>${esc(st.n)}${i===mySi?' (나)':''}</b><span class="mu">${r.length?r.map((x,j)=>'🎲 '+x+' = '+st.r[j]).join(' · '):'아직 굴리지 않음'}${!S.ord.length&&mpNeedRoll(S,i)&&r.length?' · 동점! 다시 굴려요':''}</span></div></div>`});
  h+='</div>';if(need)h+=`<button class="g mproll" data-a="mproll">🎲 주사위 굴리기</button>`;
- if(S.ord.length)h+=`<div class="mpordr"><b>정해진 순서</b>${S.ord.map((s,i)=>`<div><i class="mpdot" style="background:${MPCOL[i][1]}"></i>${i+1}. ${esc(S.seats[s].n)} <span class="mu">· ${MPCOL[i][0]} · ${MPPOS[i]}</span></div>`).join('')}</div>`;return h+'</div>'}
-function mpInfoLobbyH(S,M){const I=VXI[S.v],link=M.code?location.origin+ROOT+'#'+M.code:'';let h='';
+ if(S.ord.length)h+=`<div class="mpordr"><b>정해진 순서</b>${S.ord.map((s,i)=>`<div><i class="mpdot" style="background:${MPCOL[i][1]}"></i>${i+1}. ${esc(S.seats[s].n)} <span class="mu">· ${MPCOL[i][0]} · ${mpPosN(S.v,i)}</span></div>`).join('')}</div>`;return h+'</div>'}
+function mpInfoLobbyH(S,M){const I=VXI[S.v],link=M.code?location.origin+ROOT+'#'+M.code:'',emp=S.seats.filter(s=>!s.k).length;let h='';
  if(!M.local)h+=`<div class="card mproom"><b>방 정보</b>${M.host&&!M.open?'<div class="mu">서버에 방을 여는 중입니다...</div>':''}<div class="rcd"><span class="mu">방 코드</span><b>${esc(M.code)}</b></div><div class="rcb"><button class="g cbtn" data-a="cpy" data-k="방 코드" data-v="${esc(M.code)}">${IC.copy}<span class="cbl">코드 복사</span></button><button class="g cbtn" data-a="cpy" data-k="초대 링크" data-v="${esc(link)}">${IC.link}<span class="cbl">링크 복사</span></button></div><div class="mu">친구가 ${I.n} 페이지나 친선 게임에서 이 코드로 들어올 수 있어요.</div></div>`;
  h+=`<div class="card"><b>${S.ph==='order'?'순서 정하기':'대기실'}</b>`;
- if(S.ph==='lobby'){h+=`<div class="mu">${S.v==='bh'?'자리를 골라 팀을 정하세요. 1번 판 백 + 2번 판 흑이 A팀입니다.':'모두 모이면 방장이 시작합니다. 시작하면 주사위로 순서를 정해요.'} 빈자리는 AI가 채웁니다.</div>`;
-  h+=M.host?`<div class="row mpctl"><button class="g" data-a="mpstart">${S.v==='bh'?'게임 시작':'시작하기 (순서 정하기)'}</button>${S.v==='bh'&&!M.local?'<button data-a="mpshuf">자리 섞기</button>':''}</div>`:'<div class="mu">방장이 시작하기를 기다리는 중입니다...</div>'}
- else{h+=S.ord.length?(M.host?'<div class="mu">순서가 정해졌습니다! 게임을 시작하세요.</div><div class="row mpctl"><button class="g" data-a="mpgo">게임 시작</button></div>':'<div class="mu">순서가 정해졌습니다. 방장이 시작하기를 기다리는 중...</div>'):'<div class="mu">모두 주사위를 굴릴 때까지 기다려 주세요. 채팅으로 이야기할 수 있어요.</div>'}
- return h+`<div class="row mpctl"><button data-a="mpx">방 나가기</button></div></div>`}
-function mpGameInfoH(S,M,g,vp){let h='';const st=g.over?`<b>🏆 ${esc(g.over)}</b>`:g.bh?`<b>버그 하우스 진행 중</b>`:`<b>${esc(mpNm(g,g.bd[0].t))}의 차례${g.bd[0].t===vp?' (나)':''}</b>`;
- h+=`<div class="card mpst">${st}${!g.over&&!M.local&&!g.bh&&!g.bd[0].pend?`<span class="ptm" data-dl="${g.bd[0].tl}"></span>`:''}<div class="mu">${g.bd.map(B=>esc(B.log||'')).join('<br>')}</div>${M.gone?'<div class="er">방장과의 연결이 끊겼습니다.</div>':''}</div>`;
- if(!g.bh)h+=`<div class="card mppl"><b>플레이어</b>${g.pl.map((pl,p)=>{const B=g.bd[0],s2=S.seats[pl.s]||{};return`<div class="mpbar${B.t===p&&pl.al&&!g.over?' on':''}${pl.al?'':' out'}"><i class="mpdot" style="background:${MPCOL[pl.col][1]}"></i><div class="mpbn"><b>${p+1}. ${esc(mpNm(g,p))}${p===vp?' (나)':''}</b><span class="mu">${MPCOL[pl.col][0]} · ${MPPOS[pl.pos]}${s2.k==='ai'?' · AI':s2.k==='h'&&!s2.on?' · 연결 끊김(AI)':''}${pl.al?'':' · 탈락 ('+esc(pl.why)+')'}</span></div><span class="chp${pl.ch<=5?' lw':''}"><i></i>${pl.ch}</span></div>`}).join('')}</div>`;
+ if(M.spec)h+='<div class="mu">관전 중입니다. 게임이 시작되면 보드가 나타납니다.</div>';
+ else if(S.ph==='lobby'){h+=`<div class="mu">${S.v==='bh'?'자리를 골라 팀을 정하세요. 1번 판 백 + 2번 판 흑이 A팀입니다.':'모두 모이면 방장이 시작합니다. 시작하면 주사위로 순서를 정해요.'}${M.local?'':' 사람이 모자라면 빈자리를 AI로 채워서 시작할 수 있어요.'}</div>`;
+  if(M.host)h+=`${!M.local&&emp?`<div class="row mpctl"><button data-a="mpfill">빈자리 ${emp}곳 AI로 채우기</button>${S.v==='bh'?'<button data-a="mpshuf">자리 섞기</button>':''}</div>`:S.v==='bh'&&!M.local?'<div class="row mpctl"><button data-a="mpshuf">자리 섞기</button></div>':''}<div class="row mpctl"><button class="g" data-a="mpstart">${S.v==='bh'?'게임 시작':'시작하기 (순서 정하기)'}</button></div>${!M.local&&emp?'<div class="mu">빈자리가 남아 있으면 시작할 때 자동으로 AI가 앉습니다.</div>':''}`;
+  else h+='<div class="mu">방장이 시작하기를 기다리는 중입니다...</div>'}
+ else{h+=S.ord.length?(M.host?'<div class="mu">순서가 정해졌습니다! 게임을 시작하세요.</div><div class="row mpctl"><button class="g" data-a="mpgo">게임 시작</button></div>':'<div class="mu">순서가 정해졌습니다. 방장이 시작하기를 기다리는 중...</div>'):`<div class="mu">모두 주사위를 굴릴 때까지 기다려 주세요.${M.local?'':' 채팅으로 이야기할 수 있어요.'}</div>`}
+ return h+`<div class="row mpctl"><button data-a="mpx">${M.spec?'관전 종료':'방 나가기'}</button></div></div>`}
+function mpGameInfoH(S,M,g,vp){let h='';const B0=g.bd[0],st=g.over?`<b>🏆 ${esc(g.over)}</b>`:g.bh?`<b>버그 하우스 진행 중</b>`:`<b>${esc(mpNm(g,B0.t))}의 차례${B0.t===vp?' (나)':''}</b>`;
+ h+=`<div class="card mpst">${st}${!g.over&&!M.local&&!g.bh&&!B0.pend?`<span class="ptm" data-dl="${B0.tl}"></span>`:''}<div class="mu">${g.bd.map((B,bi)=>(g.bh?'<b>'+(bi+1)+'번 판</b> ':'')+esc(B.log||'')).join('<br>')}</div>${M.spec?'<div class="mu">👀 관전 중 · 모든 손패가 공개됩니다.</div>':''}${M.gone?'<div class="er">방장과의 연결이 끊겼습니다.</div>':''}</div>`;
+ const hand=pl=>M.spec&&pl.h.some(x=>x>=0)?`<div class="cards sm mph">${pl.h.map(x=>mpCd(x)).join('')}</div>`:'';
+ if(!g.bh)h+=`<div class="card mppl"><b>플레이어</b>${g.pl.map((pl,p)=>{const s2=S.seats[pl.s]||{};return`<div class="mpbar${B0.t===p&&pl.al&&!g.over?' on':''}${pl.al?'':' out'}"><i class="mpdot" style="background:${MPCOL[pl.col][1]}"></i><div class="mpbn"><b>${p+1}. ${esc(mpNm(g,p))}${p===vp?' (나)':''}</b><span class="mu">${MPCOL[pl.col][0]} · ${mpPosN(g.v,pl.pos)}${s2.k==='ai'?' · AI':s2.k==='h'&&!s2.on?' · 연결 끊김(AI)':''}${pl.al?'':' · 탈락 ('+esc(pl.why)+')'}</span></div><span class="chp${pl.ch<=5?' lw':''}"><i></i>${pl.ch}</span>${hand(pl)}</div>`}).join('')}</div>`;
+ else if(M.spec)h+=`<div class="card mppl"><b>손패</b>${g.pl.map((pl,p)=>`<div class="mpbar"><i class="mpdot" style="background:${pl.col?'#222':'#fff'}"></i><div class="mpbn"><b>${esc(mpNm(g,p))}</b><span class="mu">${mpTeam(p)?'B팀':'A팀'} · ${(p>>1)+1}번 판</span></div><span class="chp${pl.ch<=5?' lw':''}"><i></i>${pl.ch}</span>${hand(pl)}</div>`).join('')}</div>`;
  g.bd.forEach((B,bi)=>{h+=mpSdH(g,bi,vp)});
  if(vp>=0&&g.pl[vp].al&&!g.bd.some(B=>B.pend&&mpActor(B)===vp&&(B.pend.ph==='pa'||B.pend.ph==='pd')))h+=`<div class="card"><b>내 손패</b><div class="cards">${g.pl[vp].h.map(x=>mpCd(x)).join('')}</div></div>`;
  g.bd.forEach((B,bi)=>{h+=mpLastH(g,bi)});
- h+='<div class="card"><div class="row mpctl">';if(g.over){if(M.host)h+='<button class="g" data-a="mplobby">로비로 (다시 하기)</button>';h+='<button data-a="mpx">나가기</button>'}else{if(vp>=0&&g.pl[vp].al)h+=`<button data-a="mprs">${IC.flag}<span>기권</span></button>`;h+='<button data-a="mpx">나가기</button>'}return h+'</div></div>'}
+ h+='<div class="card"><div class="row mpctl">';if(M.spec)h+='<button data-a="mpx">관전 종료</button>';else if(g.over){if(M.host)h+='<button class="g" data-a="mplobby">로비로 (다시 하기)</button>';h+='<button data-a="mpx">나가기</button>'}else{if(vp>=0&&g.pl[vp].al)h+=`<button data-a="mprs">${IC.flag}<span>기권</span></button>`;h+='<button data-a="mpx">나가기</button>'}return h+'</div></div>'}
 function mpChatNode(){const d=document.createElement('div');d.className='card chat mpchat';d.innerHTML=`<div class="chh"><b>${IC.chat}채팅</b></div><div class="chl" id="mpchl" aria-live="polite"></div><div class="chq">${['안녕하세요 👋','잘 부탁해요','좋은 수네요!','잠시만요','GG','한 판 더?'].map(x=>`<button type="button" data-a="mpcq" data-v="${x}">${x}</button>`).join('')}</div><form class="chf" autocomplete="off"><input id="mpchi" maxlength="200" placeholder="메시지를 입력하세요" enterkeyhint="send" aria-label="채팅 메시지"><button class="g" type="submit" aria-label="보내기">${IC.send}</button></form>`;
  d.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const i=d.querySelector('#mpchi');if(mpChatSend(i.value))i.value=''});return d}
 function mpChatDraw(){const l=document.getElementById('mpchl'),M=MPS;if(!l||!M)return;const btm=l.scrollHeight-l.scrollTop-l.clientHeight<30,S=M.S,g=S&&S.g;
  const colOf=s=>{if(s==null||s<0||!S)return'';if(g){const p=g.pl.findIndex(x=>x.s===s);if(p>=0)return g.bh?'':MPCOL[g.pl[p].col][1]}if(S.ord&&S.ord.includes(s))return MPCOL[S.ord.indexOf(s)][1];return''};
  l.innerHTML=M.chat.length?M.chat.map(m=>m.sys?`<div class="cms">${esc(m.x)}</div>`:`<div class="cm${m.me?' me':''}"><span>${m.me?'':`<b class="mpcn"${colOf(m.s)?` style="color:${colOf(m.s)}"`:''}>${esc(m.n)}</b>`}${esc(m.x)}</span></div>`).join(''):'<div class="che">다른 플레이어에게 인사를 건네 보세요.</div>';if(btm||M.chat.length<=1)l.scrollTop=l.scrollHeight}
 function mpRender(){const M=MPS;document.title='Texas Chess · 멀티 플레이';
- if(!M||!M.S){$('#pg').innerHTML=`<div class="pgw vxpg"><div class="pgh"><button class="pgb" data-a="pgb" aria-label="뒤로" title="뒤로">${IC.back}</button><div class="pgt"><h2>멀티 플레이</h2></div></div>${M?spinH('방에 연결하는 중입니다...'):emptyH(IC.users,'진행 중인 멀티 게임이 없습니다.','변형 체스에서 버그 하우스 · 3인 · 4인 체스를 시작해 보세요.')+'<div class="pgr"><button class="g" data-a="go" data-v="vars">변형 체스 보기</button></div>'}</div>`;return}
+ if(!M||!M.S){$('#pg').innerHTML=`<div class="pgw vxpg"><div class="pgh"><button class="pgb" data-a="pgb" aria-label="뒤로" title="뒤로">${IC.back}</button><div class="pgt"><h2>멀티 플레이</h2></div></div>${spinH('방에 연결하는 중입니다...')}</div>`;return}
  const I=VXI[M.v||M.S.v];$('#pg').innerHTML=`<div class="pgw mpw"><div class="pgh"><button class="pgb" data-a="mpx" aria-label="나가기" title="나가기">${IC.back}</button><div class="pgt"><h2>${I.e} ${I.n}</h2><p class="mu" id="mpsub"></p></div></div><div class="mpg"><div id="mpm"></div><div class="mps"><div id="mpi"></div><div id="mpc"></div></div></div></div>`;
- $('#mpc').appendChild(mpChatNode());mpPaint();mpChatDraw()}
+ if(!M.local)$('#mpc').appendChild(mpChatNode());mpPaint();mpChatDraw()}
 function mpPaint(){const M=MPS;if(cv!=='mp')return;if(!M||!M.S||!$('#mpm'))return mpRender();const S=M.S,g=S.g,sub=$('#mpsub');
- if(sub)sub.textContent=(M.local?'AI와 연습':'방 코드 '+M.code)+' · '+(S.ph==='lobby'?'대기실':S.ph==='order'?'순서 정하기':g&&g.over?'게임 종료':'게임 중');
+ if(sub)sub.textContent=(M.local?'AI와 연습':(M.spec?'관전 중 · ':'')+'방 코드 '+M.code)+' · '+(S.ph==='lobby'?'대기실':S.ph==='order'?'순서 정하기':g&&g.over?'게임 종료':'게임 중');
  const m=$('#mpm'),inf=$('#mpi');let mh='',ih='';
  if(S.ph==='lobby'){mh=mpLobbyH(S,M);ih=mpInfoLobbyH(S,M)}
  else if(S.ph==='order'){mh=mpOrderH(S);ih=mpInfoLobbyH(S,M)}
- else if(g){const vp=mpMe();if(g.bh){const mine=vp>=0?g.pl[vp].s>>1:0,ord=[mine,1-mine];mh=`<div class="mpbh">${ord.map((bi,j)=>{const B=g.bd[bi],ref=j===0&&vp>=0?vp:(vp>=0?3-vp:B.pi[0]),top=B.pi.find(q=>q!==ref);return`<div class="mpbw${j?' sm':''}"><div class="mpbt">${bi+1}번 판${j===0&&vp>=0?' (내 판)':j===1&&vp>=0?' (동료 판)':''}${B.pend?' · ⚔ 쇼다운 중':''}</div>${mpBarH(g,top,bi,vp)}${mpBoardH(g,bi,vp)}${mpBarH(g,ref,bi,vp)}</div>`}).join('')}</div>`}
+ else if(g){const vp=mpMe();if(g.bh){const mine=vp>=0?g.pl[vp].s>>1:0,ord=[mine,1-mine];mh=`<div class="mpbh">${ord.map((bi,j)=>{const B=g.bd[bi],ref=j===0&&vp>=0?vp:(vp>=0?3-vp:B.pi[0]),top=B.pi.find(q=>q!==ref);return`<div class="mpbw ${j?'sm':'big'}"><div class="mpbt">${bi+1}번 판${j===0&&vp>=0?' (내 판)':j===1&&vp>=0?' (동료 판)':''}${B.pend?' · ⚔ 쇼다운 중':''}</div>${mpBarH(g,top,bi,vp)}${mpBoardH(g,bi,vp)}${mpBarH(g,ref,bi,vp)}</div>`}).join('')}</div>`}
   else{mh=`<div class="mpbw">${mpBoardH(g,0,vp)}</div>`}ih=mpGameInfoH(S,M,g,vp)}
  const sy=window.scrollY;m.innerHTML=mh;inf.innerHTML=ih;if(Math.abs(window.scrollY-sy)>2)window.scrollTo(0,sy);mpTimers()}
 function mpTimers(){if(cv!=='mp')return;const n=Date.now();document.querySelectorAll('#pg .ptm[data-dl]').forEach(e=>{const r=Math.max(0,+e.dataset.dl-n);e.textContent='남은 시간 '+Math.ceil(r/1000)+'초';e.classList.toggle('low',r<6000)})}
@@ -3524,10 +3594,95 @@ Object.assign(A,{
  mproll:()=>mpAct('roll',[]),mpseat:b=>mpAct('seat',[+b.dataset.v]),
  mpai:b=>mpCtl('ai',+b.dataset.v),mpstart:()=>mpCtl('start'),mpshuf:()=>mpCtl('shuf'),mpgo:()=>mpCtl('go'),mplobby:()=>mpCtl('lobby'),
  mprs:()=>{if(confirm('기권하시겠습니까? 기권하면 이 게임에서 탈락합니다.'))mpAct('rs',[])},
- mpx:()=>{const M=MPS;if(M&&mpBusy()&&!M.gone&&!confirm('진행 중인 멀티 게임에서 나가시겠습니까?'))return;const v=(M&&(M.v||(M.S&&M.S.v)))||VXSEL;mpLeave(0);VXSEL=VXI[v]?v:VXSEL;view('var')},
+ mpx:()=>{const M=MPS;if(M&&mpBusy()&&!M.gone&&!M.spec&&!confirm('진행 중인 멀티 게임에서 나가시겠습니까?'))return;const v=(M&&(M.v||(M.S&&M.S.v)))||VXSEL;mpLeave(0);VXSEL=VXI[v]?v:VXSEL;vxNav('var')},
  mpcx:()=>{mpLeave(1);closeM()},
  mpcq:b=>mpChatSend(b.dataset.v)
 });
+
+/* ================= v17: 변형 체스 다듬기 ================= */
+const VXGIFT='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#6d28d9"/></linearGradient><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ddd6fe"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient><linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fef3c7"/><stop offset=".5" stop-color="#fbbf24"/><stop offset="1" stop-color="#d97706"/></linearGradient></defs><ellipse cx="32" cy="58.5" rx="21" ry="3.4" fill="#000" opacity=".2"/><rect x="11" y="29" width="42" height="27" rx="3.5" fill="url(#a)" stroke="#4c1d95" stroke-width="1.4"/><rect x="8" y="21" width="48" height="11" rx="3" fill="url(#b)" stroke="#4c1d95" stroke-width="1.4"/><rect x="28" y="21" width="8" height="35" fill="url(#c)" stroke="#b45309" stroke-width="1"/><path d="M32 21c-4-9.5-16-12-16-4.5 0 5.5 10 5.6 16 4.5z" fill="url(#c)" stroke="#b45309" stroke-width="1.4"/><path d="M32 21c4-9.5 16-12 16-4.5 0 5.5-10 5.6-16 4.5z" fill="url(#c)" stroke="#b45309" stroke-width="1.4"/><circle cx="32" cy="21" r="3.8" fill="#f59e0b" stroke="#b45309" stroke-width="1.4"/><rect x="13" y="23" width="11" height="2.6" rx="1.3" fill="#fff" opacity=".55"/><rect x="14" y="33" width="3" height="18" rx="1.5" fill="#fff" opacity=".22"/></svg>');
+function vxUsedH(a){return a.map(k=>{const d=VXIT[k];return d?`<span class="vit vg${d[2]} used" data-it="${k}"><i>${d[0]}</i><span>${d[1]}</span></span>`:''}).join('')}
+/* ---- 크레이지 하우스: 주머니에서 보드로 날아가는 드롭 애니메이션 ---- */
+var VXDK='';
+function vxDropAnim(){if(G.vr!=='zh'||!Array.isArray(G.mv))return;const n=G.mv.length,e=G.mv[n-1],key=n+'|'+(G.lm||[]).join();if(VXDK===key)return;const first=!VXDK;VXDK=key;if(first||!e||!String(e.b||'').includes('@')||!G.lm||G.lm[0]!==G.lm[1])return;
+ const d=G.lm[1],sq=document.querySelector('#bd .sq[data-i="'+d+'"]'),im=sq&&sq.querySelector('img'),src=document.querySelector('#side .vxpks[data-s="'+e.s+'"]');if(!im||!src)return;
+ const a=src.getBoundingClientRect(),b=im.getBoundingClientRect();if(!a.width||!b.width)return;const dx=a.left+Math.min(a.width,44)/2-(b.left+b.width/2),dy=a.top+a.height/2-(b.top+b.height/2);sq.style.zIndex=6;
+ const an=im.animate([{transform:`translate(${dx}px,${dy}px) scale(.55)`,opacity:.5},{transform:'translate(0,0) scale(1.1)',opacity:1,offset:.82},{transform:'none',opacity:1}],{duration:560,easing:'cubic-bezier(.3,.7,.3,1)'});an.onfinish=an.oncancel=()=>{sq.style.zIndex=''}}
+/* ---- 아이템 · 효과 정보 말풍선 (마우스를 올리면 표시) ---- */
+var VXTE=null;
+function vxTipHtml(el){const k=el.dataset.it;if(k){const d=VXIT[k];if(!d)return'';const cn=(VXC.find(c=>c[0]===d[3])||['',''])[1];return`<div class="vxth"><span class="vxie sm vg${d[2]}">${d[0]}</span><div><b>${d[1]}</b><div class="vxtg"><i class="vxgb vg${d[2]}">${VXG[d[2]][0]}</i><span>${cn} 아이템</span></div></div></div><p>${d[5]}</p><div class="vxtw">사용 시점: ${VXW[d[4]]}</div>`}return el.dataset.tip?`<p>${esc(el.dataset.tip)}</p>`:''}
+function vxTipHide(){VXTE=null;const t=document.getElementById('vxtip');if(t)t.style.display='none'}
+function vxTipShow(el,h){let t=document.getElementById('vxtip');if(!t){t=document.createElement('div');t.id='vxtip';t.setAttribute('role','tooltip');document.body.appendChild(t)}t.innerHTML=h;t.style.display='block';const r=el.getBoundingClientRect(),w=t.offsetWidth,ht=t.offsetHeight;let x=r.left+r.width/2-w/2,y=r.top-ht-8;if(y<8)y=r.bottom+8;x=Math.max(8,Math.min(innerWidth-w-8,x));t.style.left=x+'px';t.style.top=y+'px'}
+document.addEventListener('mouseover',e=>{if(!(window.matchMedia&&matchMedia('(hover:hover)').matches))return;const el=e.target&&e.target.closest?e.target.closest('[data-it],[data-tip]'):null;if(el===VXTE&&el&&el.isConnected)return;if(!el)return vxTipHide();const h=vxTipHtml(el);if(!h)return vxTipHide();VXTE=el;vxTipShow(el,h)});
+document.addEventListener('scroll',()=>vxTipHide(),true);document.addEventListener('pointerdown',()=>vxTipHide(),true);
+/* ---- 변형 AI 게임 저장: 일반 AI 이어하기와 분리 ---- */
+function vxSaved(k){const s=LS.get('choss_vxsave_'+k,null);return s&&s.G&&s.G.vr===k&&!s.G.over&&typeof s.G.bd==='string'&&/^[A-Za-z.]{64}$/.test(s.G.bd)?s:null}
+function vxSvInfo(s){return(s.me==='b'?'흑':'백')+' · 난이도 '+((LV[s.aiLv]||LV.n).name)+' · '+Math.max(1,Math.ceil(((s.G.mv||[]).length+1)/2))+'수째'}
+{const f=aiSaveNow;aiSaveNow=function(){if(mode==='ai'&&G&&G.vr&&!TUTO){clearTimeout(AISV_T);const k='choss_vxsave_'+G.vr;if(G.over){LS.del(k);return}try{LS.set(k,{v:1,G,me,aiLv,PI,dis,t:Date.now()})}catch(e){}return}return f()}}
+{const f=aiSaved;aiSaved=function(){const s=LS.get('choss_aisave',null);if(s&&s.G&&s.G.vr){if(VXI[s.G.vr]&&!s.G.over&&!LS.get('choss_vxsave_'+s.G.vr,null))LS.set('choss_vxsave_'+s.G.vr,{v:1,G:s.G,me:s.me,aiLv:s.aiLv,PI:s.PI,dis:s.dis,t:s.t});LS.del('choss_aisave');return null}return f()}}
+function vxResume(k){const s=vxSaved(k);if(!s){LS.del('choss_vxsave_'+k);if(cv==='var')vxVarPg();return toast('이어서 할 게임이 없습니다.')}if(mode==='on'&&G&&!G.over&&!expired)return toast('온라인 게임 중에는 이어서 할 수 없습니다.');
+ stopNet();sfLoad().catch(()=>{});mode='ai';aiLv=['e','n','h'].includes(s.aiLv)?s.aiLv:'n';me=s.me==='b'?'b':'w';chipPrev={};aiGen++;aiBusy=0;G=s.G;G.cb=Date.now();
+ PI={gid:''};PI[me]=myPI();PI[oth(me)]=cleanP((s.PI&&s.PI[oth(me)])||aiPI());if(!PI[oth(me)].avatar)PI[oth(me)].avatar=IM.bn;REC={f:[],lid:0,over:'',saved:0};dis=s.dis||0;lmk=null;sel=null;pk=[];fl='';flr=0;phKey='';kS=kR=-1;pp=null;try{PRAC=false}catch(e){}
+ VXAI=k;VXT=null;VXDK='';view('game');render();setTimeout(ai,600)}
+/* ---- 화면 이동: 변형 게임에서 나가면 변형 체스 페이지로 ---- */
+function vxNav(v){const st=history.state||{};if(!st.v||st.v==='home'||!st.d){view(v);return}NAVPOP=true;try{view(v)}finally{NAVPOP=false}try{history.replaceState({v,d:st.d},'',ROOT+RT[v]+pgQ(v))}catch(e){}}
+function vxExit(){if(!(mode==='ai'&&G&&G.vr))return goHome(false);const k=G.vr,sv=!G.over;aiSaveNow();aiGen++;aiBusy=0;stopNet();mode='';G=null;VXT=null;VXSEL=k;vxNav('var');if(sv&&vxSaved(k))toast('게임을 저장했습니다. 여기서 이어서 할 수 있어요.')}
+{const f=gameBtns;gameBtns=function(){const h=f();return mode==='ai'&&G&&G.vr?h.replace(/data-a="home"/g,'data-a="vxexit"'):h}}
+{const f=sideExtra;sideExtra=function(){const h=f();return mode==='ai'&&G&&G.vr?h.replace('<button data-a="home">로비로</button>','<button data-a="vxexit">변형 체스로</button>').replace(/data-a="home"/g,'data-a="vxexit"'):h}}
+{const f=goHome;goHome=function(skip){if(mode==='ai'&&G&&G.vr&&!TUTO){const k=G.vr,sv=!G.over;aiSaveNow();aiGen++;aiBusy=0;stopNet();mode='';G=null;VXT=null;view('home');if(sv)toast('게임을 저장했습니다. 변형 체스 › '+VXI[k].n+'에서 이어서 할 수 있어요.');return}return f(skip)}}
+/* ---- 관전: 아이템 시간에는 아직 바닥패를 숨김 ---- */
+{const f=specView;specView=function(){const g=f();if(G&&G.vr&&g.pend&&g.pend.ph==='i1'&&Array.isArray(g.pend.cm))g.pend.cm=g.pend.cm.map(()=>-1);return g}}
+function vxLiveMpH(g){const x=g.x||{},I=VXI[x.v]||VXI['4p'],n=Array.isArray(x.n)?x.n.map(s=>String(s).slice(0,16)):[];return`<div class="card lvr vxlv"><div class="vxlvh"><span class="vxce">${I.e}</span><div><b>${I.n}</b><div class="mu">${n.map(esc).join(' · ')||'참가자 정보 없음'}</div></div></div><div class="lvm mu">친선 게임 · ${g.mv?g.mv+'수째 진행 중':'방금 시작'}</div><button class="g" data-a="mpw" data-c="${esc(String(x.code||''))}">${IC.eye}<span>관전하기</span></button></div>`}
+Object.assign(A,{vxexit:vxExit,vres:b=>vxResume(b.dataset.v),ntm:()=>notationM(),mpw:b=>{const c=b.dataset.c;if(/^[A-Z0-9]{4,8}$/.test(c||''))mpJoin(c,1)},mpfill:()=>mpCtl('fill')});
+
+/* ================= 멀티 플레이 도우미 ================= */
+const mpT=(B,b)=>({W:B.W,H:B.H,hx:B.hx,b});
+const mpHum=(S,g,B)=>B.pi.some(q=>g.pl[q]&&g.pl[q].al&&!mpIsBot(S,g,q));
+const mpAllC=M=>[...Object.values(M.conns||{}),...Object.values(M.sp||{}).map(x=>x.c)];
+const MPPOS3=['아래','오른쪽 위','왼쪽 위'];
+const mpPosN=(v,i)=>v==='3p'?MPPOS3[i]:MPPOS[i];
+function mpChatMsg(M,x){if(x.sys)return{t:'vcx',sys:1,x:x.x};if(x.me){const si=mpMySeat();return{t:'vcx',n:(M.S.seats[si]&&M.S.seats[si].n)||'방장',s:si,x:x.x}}return{t:'vcx',n:x.n,s:x.s,x:x.x}}
+/* 관전 목록에 멀티 게임 올리기 (방장만, '내 게임 관전 허용'을 켠 경우) */
+function mpLive(M,force){if(!M||!M.host||M.local||typeof fbDb==='undefined'||!fbDb||!fbUser)return;const S=M.S,g=S.g,on=S.ph==='play'&&g&&!g.over&&featOn('spec')&&PSPEC;const ref=fbDb.ref('live/'+M.gid);
+ if(!on){if(M.lv){M.lv=0;try{ref.onDisconnect().cancel()}catch(e){}ref.remove().catch(()=>{})}return}
+ const n=Date.now();if(!force&&n-(M.lw||0)<3000)return;M.lw=n;if(!M.lv){M.lv=1;try{ref.onDisconnect().remove()}catch(e){}}
+ const names=g.pl.map((_,i)=>mpNm(g,i).slice(0,16));
+ ref.set({s:JSON.stringify({mp:1,v:S.v}),p:JSON.stringify({gid:M.gid,mp:1,v:S.v,code:M.code,n:names}),v:S.ver,ts:fbNowS(),k:'friend',wn:VXI[S.v].n.slice(0,16),bn:names.join(', ').slice(0,16),wr:0,br:0,mv:g.bd.reduce((a,B)=>a+(B.n||0),0),o:0}).catch(()=>{})}
+/* ================= 육각형 3인 체스 (얄타식 96칸 보드) =================
+   칸 번호 = 구역(0~2)*32 + 랭크(0~3, 0이 자기 맨 뒷줄)*8 + 파일(0~7).
+   각 구역의 4번째 랭크(가운데 쪽)를 넘어가면, 파일 4~7은 다음 사람 구역의 파일 3~0으로, 파일 0~3은 이전 사람 구역의 파일 7~4로 이어지고 방향이 뒤집힙니다.
+   가운데 점을 지나는 대각선은 같은 색 칸 두 갈래로 갈라집니다. */
+const HXN=p=>(p+1)%3,HXP=p=>(p+2)%3;
+function hxStep(i,df,dr){const p=i>>5,r=(i>>3)&3,f=i&7,F=f+df,R=r+dr;if(F<0||F>7||R<0)return[];if(R<=3)return[[p*32+R*8+F,0]];
+ if(df&&((f===3&&df===1)||(f===4&&df===-1)))return f===3?[[HXN(p)*32+27,1],[HXP(p)*32+27,1]]:[[HXP(p)*32+28,1],[HXN(p)*32+28,1]];
+ return[[(F>=4?HXN(p):HXP(p))*32+24+(7-F),1]]}
+function hxPm(g,B,s,ao){const b=B.b,c=b[s];if(!c)return[];const me=c.o,p=c.k,out=new Set(),en=q=>b[q]&&b[q].o!==me,home=g.pl[me].pos;
+ const OR=[[1,0],[-1,0],[0,1],[0,-1]],DI=[[1,1],[1,-1],[-1,1],[-1,-1]];
+ if(p==='p'){const own=(s>>5)===home,fwd=own?1:-1;for(const df of[-1,1])for(const[j]of hxStep(s,df,fwd))if(ao||en(j))out.add(j);if(ao)return[...out];
+  const f1=hxStep(s,0,fwd);if(f1.length&&!b[f1[0][0]]){const j=f1[0][0];out.add(j);if(own&&((s>>3)&3)===1){const f2=hxStep(j,0,fwd);if(f2.length&&!b[f2[0][0]])out.add(f2[0][0])}}return[...out]}
+ if(p==='n'){for(const d1 of OR){for(const d2 of(d1[0]?[[0,1],[0,-1]]:[[1,0],[-1,0]]))for(const seq of[[d1,d1,d2],[d2,d1,d1]]){let cur=[[s,1]];for(const d of seq){const nx=[];for(const[c2,sg]of cur)for(const[j,fl]of hxStep(c2,sg*d[0],sg*d[1]))nx.push([j,fl?-sg:sg]);cur=nx}for(const[j]of cur)if(j!==s&&(ao||!b[j]||en(j)))out.add(j)}}return[...out]}
+ if(p==='k'){for(const d of OR.concat(DI))for(const[j]of hxStep(s,d[0],d[1]))if(ao||!b[j]||en(j))out.add(j);return[...out]}
+ for(const d of p==='r'?OR:p==='b'?DI:OR.concat(DI)){const fr=[[s,d[0],d[1]]],seen=new Set();while(fr.length){const[c2,a,bb]=fr.pop();for(const[j,fl]of hxStep(c2,a,bb)){const na=fl?-a:a,nb=fl?-bb:bb,key=j*16+(na+1)*4+(nb+1);if(seen.has(key))continue;seen.add(key);if(!b[j]){out.add(j);fr.push([j,na,nb])}else if(ao||en(j))out.add(j)}}}
+ return[...out]}
+function hxCastle(g,B,p,kq,safe){const o=[],base=g.pl[p].pos*32;if(kq<base||kq>base+7)return o;
+ for(const[dir,rf]of[[1,7],[-1,0]]){const rq=base+rf,r=B.b[rq];if(!r||r.o!==p||r.k!=='r'||r.m)continue;let ok=true;for(let f=(kq&7)+dir;f!==rf;f+=dir)if(B.b[base+f]){ok=false;break}if(!ok)continue;const q1=kq+dir,q2=kq+2*dir;if(mpAtt(g,B,q1,p)||mpAtt(g,B,q2,p))continue;const m=[kq,q2,rq];if(safe(mpApply(g,B,p,m)))o.push(m)}return o}
+function hxPlace(B,p,pos){const base=pos*32;for(let f=0;f<8;f++){B.b[base+f]={o:p,k:MPBACK[f],m:0};B.b[base+8+f]={o:p,k:'p',m:0}}}
+const HXG={};
+function hxGeo(rot){if(HXG[rot])return HXG[rot];const R=100,P=a=>{const t=(a-120*rot)*Math.PI/180;return[R*Math.cos(t),-R*Math.sin(t)]},mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2],O=[0,0],bil=(a,b,c,d,s,t)=>[0,1].map(k=>a[k]*(1-s)*(1-t)+b[k]*s*(1-t)+c[k]*(1-s)*t+d[k]*s*t),cells=[],edges=[];
+ for(let p=0;p<3;p++){const Va=P(240+120*p),Vb=P(300+120*p),Vp=P(180+120*p),Vn=P(360+120*p),Mb=mid(Va,Vb),Mp=mid(Vp,Va),Mn=mid(Vb,Vn),pt=(u,v)=>u<=4?bil(Va,Mb,Mp,O,u/4,v/4):bil(Mb,Vb,O,Mn,(u-4)/4,v/4);edges[p]=[Va,Vb];
+  for(let r=0;r<4;r++)for(let f=0;f<8;f++){const q=[pt(f,r),pt(f+1,r),pt(f+1,r+1),pt(f,r+1)];let A=0;for(let i=0;i<4;i++){const[x1,y1]=q[i],[x2,y2]=q[(i+1)%4];A+=x1*y2-x2*y1}const cx=q.reduce((a,z)=>a+z[0],0)/4,cy=q.reduce((a,z)=>a+z[1],0)/4;cells[p*32+r*8+f]={pts:q.map(z=>z[0].toFixed(2)+','+z[1].toFixed(2)).join(' '),cx,cy,sz:Math.min(18,Math.sqrt(Math.abs(A)/2)*.92)}}}
+ return HXG[rot]={cells,edges}}
+function hxBoardH(g,bi,vp){const B=g.bd[bi],P=B.pend,rot=vp>=0?g.pl[vp].pos:0,{cells,edges}=hxGeo(rot);
+ const my=vp>=0&&B.t===vp&&!B.pend&&!g.over&&g.pl[vp].al&&!(MPS&&MPS.gone),L=my?mpLegal(g,B,vp):[],sl=MPSEL.b===bi?MPSEL.s:-1,tg=new Set(sl!=null&&sl>=0?L.filter(m=>m[0]===sl).map(m=>m[1]):[]);
+ const ck=new Set();B.pi.forEach(q=>{if(!g.pl[q].al)return;const k=mpKing(B,q);if(k>=0&&mpAtt(g,B,k,q))ck.add(k)});
+ let h=`<svg class="hxb" viewBox="-104 -92 208 184" role="img" aria-label="육각형 3인 체스 보드">`;
+ g.pl.forEach(pl=>{const[a,b2]=edges[pl.pos];h+=`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b2[0].toFixed(1)}" y2="${b2[1].toFixed(1)}" stroke="${MPCOL[pl.col][1]}" stroke-width="3.2" stroke-linecap="round" opacity="${pl.al?1:.3}"/>`});
+ for(let q=0;q<96;q++){const C=cells[q],c=B.b[q],r=(q>>3)&3,f=q&7,cl=['hq',(f+r)%2?'l':'d'];if(sl===q)cl.push('sel');if(B.lm&&B.lm.includes(q))cl.push('lm');if(ck.has(q))cl.push('kchk');if(P&&(P.s===q||P.d===q))cl.push('sdq');
+  h+=`<g class="${cl.join(' ')}" data-a="mpq" data-b="${bi}" data-i="${q}"><polygon points="${C.pts}"/>`;
+  if(c)h+=`<image href="${IM['w'+c.k]}" class="mpp t${g.pl[c.o].col}" x="${(C.cx-C.sz/2).toFixed(2)}" y="${(C.cy-C.sz/2).toFixed(2)}" width="${C.sz.toFixed(2)}" height="${C.sz.toFixed(2)}"/>`;
+  if(tg.has(q))h+=c?`<circle class="hcp" cx="${C.cx.toFixed(2)}" cy="${C.cy.toFixed(2)}" r="${(C.sz*.5).toFixed(2)}"/>`:`<circle class="hmv" cx="${C.cx.toFixed(2)}" cy="${C.cy.toFixed(2)}" r="${(C.sz*.16).toFixed(2)}"/>`;
+  h+='</g>'}
+ return h+'</svg>'}
 
 /* 주소로 바로 들어온 경우 (/variants, /variant?v=..., /multiplay) */
 try{const mm=INIT_PATH.match(/(variants|variant|multiplay)\/?$/);if(mm){if(mm[1]==='variant'){const q=new URLSearchParams(INIT_Q).get('v');if(q&&VXI[q])VXSEL=q;pgOpen('var')}else pgOpen('vars')}}catch(e){}
