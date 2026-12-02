@@ -3244,6 +3244,8 @@ function vxSideDeco(X){const s=$('#side');if(!s)return;s.querySelectorAll('.vxs'
 function vxPost(){if(!G||!G.vr)return;const X=vxN();vxBoardDeco(X);vxSideDeco(X);vxSdDeco();try{vxDropAnim()}catch(e){}}
 function vxStillOk(){if(!VXT||!G||G.vr!=='item'||!me)return false;const X=G.vx,it=(X.it[me]||[]).find(x=>x&&x.u===VXT.u);return!!it&&!vxCan(me,VXT.k)}
 {const f=render;render=function(){if(!G||!G.vr){VXT=null;return f.apply(this,arguments)}vxN();const P=G.pend;let tmp=0;if(P&&P.ph==='i2'){P.ph='ra';tmp=1}
+ /* 아이템 시간으로 시작해도 쇼다운 직전 장면(공격 화살표)을 먼저 보여 줌 */
+ if(P&&P.ph==='i1'){const k=[P.s,P.d,(G.mv||[]).length,P.kg?1:0,P.a].join();if(SDI.k!==k){SDI.k=k;clearTimeout(SDI.t);SDI.u=Date.now()+1800;SDI.t=setTimeout(()=>{if(G&&G.pend)render()},1830);if(!(me&&P.a===me))setTimeout(()=>{const bd=$('#bd');if(!bd||cv!=='game')return;const r=bd.getBoundingClientRect(),hh=(document.querySelector('header')||{offsetHeight:0}).offsetHeight;if(r.top<hh||r.bottom>innerHeight)bd.scrollIntoView({block:'center',behavior:'smooth'})},0)}}
  if(VXT&&!vxStillOk())VXT=null;
  let m0=null;if(G.vr==='fog'&&!G.over&&me&&mode!=='spec'&&Array.isArray(G.mv)){m0=G.mv;G.mv=m0.map(e=>e&&e.s!==me&&!e.sd?Object.assign({},e,{t:'??',b:'??',x:''}):e)}
  let r;try{r=f.apply(this,arguments)}finally{if(tmp)P.ph='i2';if(m0)G.mv=m0}
