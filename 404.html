@@ -3960,17 +3960,22 @@ Object.assign(A,{mpntm:()=>mpNtM()});
 /* ================= v19: 아이템전 기보 · 아이템 표시 다듬기 ================= */
 /* ---- 기보에 아이템을 버튼 모양으로 표시 ---- */
 function vxChipH(k,who){const d=VXIT[k];if(!d)return'';return`<span class="vit vg${d[2]} used ntit" data-it="${k}">${who?`<em>${esc(who)}</em>`:''}<i>${d[0]}</i><span>${d[1]}</span></span>`}
-function vxNtChips(e){const a=Array.isArray(e&&e.ik)?e.ik:[];return a.length?`<span class="ntits">${a.map(u=>vxChipH(u.k,u.s!==e.s?NM[u.s]:'')).join('')}</span>`:''}
+/* 예전 방식으로 기록된 수 (글씨 [🎁훔치기] 형태)도 아이템 버튼으로 바꿔서 보여 줌 */
+const VXBR=/ \[([^\]]*)\]$/;
+function vxIkOf(e){if(!e)return[];if(Array.isArray(e.ik))return e.ik;let l=Array.isArray(e.it)&&e.it.length?e.it:null;if(!l){const m=VXBR.exec(String(e.t||''));if(!m)return[];l=m[1].split(', ')}
+ const o=[];for(const raw of l){let s=e.s==='b'?'b':'w',t=String(raw).trim();const w=/^(백|흑):(.*)$/.exec(t);if(w){s=w[1]==='백'?'w':'b';t=w[2]}const k=Object.keys(VXIT).find(x=>VXIT[x][0]+VXIT[x][1]===t||VXIT[x][1]===t);if(!k)return[];o.push({s,k})}return o}
+function vxNtT(e){const t=String((e&&e.t)||'');return!Array.isArray(e&&e.ik)&&vxIkOf(e).length?t.replace(VXBR,''):t}
+function vxNtChips(e){const a=vxIkOf(e);return a.length?`<span class="ntits">${a.map(u=>vxChipH(u.k,u.s!==e.s?NM[u.s]:'')).join('')}</span>`:''}
 /* 아직 수와 함께 기록되지 않은 아이템 (방금 쓴 아이템) */
 function vxNtPend(){const X=G&&G.vx,a=X&&Array.isArray(X.ul)?X.ul.filter(u=>u&&VXIT[u.k]):[];return a.length?`<span class="ntits">${a.map(u=>vxChipH(u.k,NM[u.s])).join('')}</span>`:''}
 /* 두 번 이동처럼 같은 사람이 연달아 둔 수도 한 칸에 묶어서 백·흑 줄을 맞춤 */
 function vxNtRows(){const R=[];let r=null;(G.mv||[]).forEach((e,i)=>{const s=e&&e.s==='b'?'b':'w';if(!r||(s==='w'&&r.b.length)){r={w:[],b:[]};R.push(r)}r[s].push(i)});return R}
-function vxMvH(i){const e=G.mv[i];if(!e)return'';const q=sdI(e);return`<span class="mvt${e.ik&&e.ik.length?' vxmi':''}">${esc(e.t)}${e.sd?`<i class="sdb ${q.c}" data-a="sdv" data-m="${i}" title="${esc(q.tip)}">${q.t}</i>`:''}${vxNtChips(e)}</span>`}
+function vxMvH(i){const e=G.mv[i];if(!e)return'';const q=sdI(e);return`<span class="mvt${vxIkOf(e).length?' vxmi':''}">${esc(vxNtT(e))}${e.sd?`<i class="sdb ${q.c}" data-a="sdv" data-m="${i}" title="${esc(q.tip)}">${q.t}</i>`:''}${vxNtChips(e)}</span>`}
 {const f=notationHTML;notationHTML=function(){if(!G||G.vr!=='item'||!NOTE||!Array.isArray(G.mv))return f.apply(this,arguments);
  let h='';vxNtRows().forEach((r,n)=>{h+=`<span class="mvn">${n+1}.</span>`+r.w.concat(r.b).map(vxMvH).join('')});const pd=vxNtPend();if(pd)h+=`<span class="mvt vxmi vxnp"><span class="mu">방금</span>${pd}</span>`;
  return`<div class="card nt"><b data-a="ntm" style="cursor:pointer">기보${mode==='spec'?' <i class="nwb">쇼다운 결과: 백 기준</i>':''} <span class="mu">(눌러서 전체 보기)</span></b><div class="mvl" id="mvl">${h||'<span class="mu">아직 둔 수가 없습니다.</span>'}</div></div>`}}
 {const f=notationM;notationM=function(){if(!G||G.vr!=='item'||!Array.isArray(G.mv))return f.apply(this,arguments);
- const cell=a=>{if(!a.length)return'<td></td>';return'<td>'+a.map(i=>{const e=G.mv[i],q=sdI(e);return`<div class="ntc">${esc(e.t)}${e.sd?`<i class="sdb ${q.c}" data-a="sdv" data-m="${i}" title="${esc(q.tip)}">${q.fold?'폴드 '+q.res:'쇼다운 '+q.res}</i>`:''}${e.sd?`<div class="mu" style="font-size:11px">${NM[e.s]} ${esc(e.sd.a||'')} vs ${NM[oth(e.s)]} ${esc(e.sd.d||'')}${q.fold?' (방어자 폴드)':''}</div>`:''}${vxNtChips(e)}</div>`}).join('')+'</td>'};
+ const cell=a=>{if(!a.length)return'<td></td>';return'<td>'+a.map(i=>{const e=G.mv[i],q=sdI(e);return`<div class="ntc">${esc(vxNtT(e))}${e.sd?`<i class="sdb ${q.c}" data-a="sdv" data-m="${i}" title="${esc(q.tip)}">${q.fold?'폴드 '+q.res:'쇼다운 '+q.res}</i>`:''}${e.sd?`<div class="mu" style="font-size:11px">${NM[e.s]} ${esc(e.sd.a||'')} vs ${NM[oth(e.s)]} ${esc(e.sd.d||'')}${q.fold?' (방어자 폴드)':''}</div>`:''}${vxNtChips(e)}</div>`}).join('')+'</td>'};
  const R=vxNtRows(),pd=vxNtPend();
  openM(`<h3 style="margin:0 0 6px;color:var(--gr)">기보${mode==='spec'?' <i class="nwb">쇼다운 결과: 백 기준</i>':''}</h3><div id="ntsc" style="max-height:calc(var(--vh1,100vh)*.6);overflow-y:auto;overflow-x:hidden"><table class="gtb ntt vxntt"><tr><td class="mu" style="width:34px">#</td><td class="mu">백</td><td class="mu">흑</td></tr>${R.map((r,n)=>`<tr><td class="mu">${n+1}</td>${cell(r.w)}${cell(r.b)}</tr>`).join('')||'<tr><td colspan="3" class="mu">아직 둔 수가 없습니다.</td></tr>'}${pd?`<tr><td class="mu">방금</td><td colspan="2">${pd}</td></tr>`:''}</table></div><div class="mu" style="margin:6px 0">${mode==='spec'?'관전 중에는 쇼다운 승·패를 <b>백 기준</b>으로 적습니다. ':'쇼다운 승·패는 <b>내 기준</b>입니다. '}초록 = 승, 빨강 = 패. 아이템은 그 수와 함께 쓴 것이고, 상대가 쓴 아이템에는 이름(백·흑)이 붙습니다. 아이템을 누르면 설명을 볼 수 있어요.</div><button class="dg" data-a="cm">닫기</button>`);
  if(ntBack!=null){const sc=$('#ntsc');if(sc)sc.scrollTop=ntBack;ntBack=null}}}
