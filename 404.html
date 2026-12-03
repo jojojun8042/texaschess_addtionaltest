@@ -1351,6 +1351,60 @@ table.hrk td:first-child{width:34%;white-space:normal}table.hrk td:first-child b
 .vxlv>button{width:100%;justify-content:center}
 .vxlvh{justify-content:center}
 .vxlv .lvm{text-align:center}
+/* ===== v18 ===== */
+.vxstart{position:relative}
+.vxstart>.vxrsm{position:absolute;top:clamp(10px,1.6vw,14px);right:clamp(10px,1.6vw,14px);margin:0}
+.vxstart>.vxrsm small{display:inline!important}
+@media(max-width:520px){.vxstart>.vxrsm small{display:none!important}}
+/* 멀티 화면 맞춤 */
+body.mpfit main{padding:10px 14px!important;max-width:none!important}
+body.mpfit #pg .mpw{padding-left:0!important;padding-right:0!important}
+body.mpfit #pg .mpw{padding-top:0!important;padding-bottom:0!important;max-width:none!important}
+body.mpfit #pg .mpw>.pgh{margin-bottom:8px!important}
+body.mpfit .mpb,body.mpfit .hxb{width:var(--mbs,100%)!important;max-width:none!important;margin:0 auto}
+body.mpfit .mpbw.big{width:var(--mbs,100%)!important;max-width:none!important}
+body.mpfit .mpbw.sm .mpb{width:100%!important}
+@media(min-width:881px){
+ body.mpfit .mpg{grid-template-columns:var(--mbs) minmax(300px,380px);justify-content:center;gap:18px}
+ body.mpfit .mps{max-height:var(--mph);overflow:auto;overscroll-behavior:contain;padding-right:2px}
+ body.mpfit.mp3c .mpg{grid-template-columns:230px var(--mbs) minmax(300px,380px)}
+ body.mpfit.mp3c #mpm,body.mpfit.mp3c .mpbh{display:contents!important}
+ body.mpfit.mp3c .mpbw.big{grid-column:2;grid-row:1}
+ body.mpfit.mp3c .mpbw.sm{grid-column:1;grid-row:1;align-self:end;width:230px!important}
+ body.mpfit.mp3c .mps{grid-column:3;grid-row:1}
+}
+.mpbw{position:relative}
+.mpb{position:relative}
+.mparw{z-index:3}
+.mpsdin{z-index:5}
+.mparwh{pointer-events:none}
+.mparwh line{stroke:rgba(235,64,52,.88);stroke-linecap:round}
+.mparwh polygon{fill:rgba(235,64,52,.92)}
+/* 내 쇼다운 창 */
+#mpsdo{z-index:30;backdrop-filter:blur(5px);padding-bottom:64px}
+#mpsdo>.mpsdbox{width:min(100%,560px);max-height:calc(var(--vh1,100dvh) - 90px);overflow:auto;padding:14px;border:1px solid var(--line);border-radius:18px;background:var(--pn);box-shadow:0 24px 70px rgba(0,0,0,.35)}
+#mpsdo .mpsd{margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;background:none!important}
+.mpsdf{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:45;display:none;padding:9px 18px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.35);white-space:nowrap}
+/* 3인 행마법 */
+.mphr{margin-top:8px}
+.mphb{width:100%;font-weight:700}
+.hxhg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:10px}
+.hxhi{border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--surface-2,transparent)}
+.hxhn{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.hxhn img{width:26px;height:26px}
+.hxhi p{margin:6px 0 0;font-size:13px;line-height:1.5}
+.hxd{display:block;width:100%;height:auto;overflow:visible}
+.hxd .hq polygon{cursor:default}.hxd .hdt.l polygon{fill:#f3edb0}.hxd .hdt.d polygon{fill:#a9bf6e}
+body.mpfit #sft{display:none!important}
+body.mpfit #pg .mpw>.pgh{display:none!important}
+body.mpfit .mpbw.big .mpbt{display:none}
+body.mpfit .mpbw.big .mpbar{flex-wrap:nowrap;padding:3px 8px;margin:3px 0}
+body.mpfit .mpbw.big .mppk{order:1;width:auto;flex-wrap:nowrap;overflow-x:auto;margin-left:10px;min-width:0}
+body.mpfit .mpbw.big .mpbar .chp{order:2}
+body.mpfit .mpbw.big .mppk .vxpk{width:34px;height:34px;flex:none}
+body.mpfit .mpbw.big .mppk .vxpk img{width:27px;height:27px}
+@media(max-width:880px){body.mpfit .mpbw.sm{width:min(62%,240px)!important}}
+.hdpc{fill:rgba(255,255,255,.82);stroke:rgba(229,72,77,.9);stroke-width:1.2}
 </style>
 </head><body class="fit">
 <header><span class="logo" data-a="home"><img id="lg" src="data:image/png;base64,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" alt=""><span class="lgw">Texas Chess</span></span><span class="mu hm">체스 × 포커</span><span id="hauth" style="margin-left:auto;display:flex;gap:6px;align-items:center"></span><button class="mnb" data-a="menu" title="메뉴" aria-label="메뉴"><span class="lgt"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.1"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></g></svg>메뉴</span><span class="sht"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.1"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></g></svg></span></button><button data-a="rules"><span class="lgt">규칙·족보</span><span class="sht">규칙</span></button><button data-a="set" title="설정" aria-label="설정"><span class="lgt">설정</span><span class="sht"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="16" cy="7" r="2.4" fill="currentColor"/><circle cx="8" cy="17" r="2.4" fill="currentColor"/></svg></span></button><img id="hav" class="av" data-a="prof" alt="프로필" title="프로필"></header>
@@ -3279,7 +3333,7 @@ var VXNEW='';
 {const f=saveAIGame;saveAIGame=function(){if(G&&G.vr){if(REC)REC.saved=1;return}return f()}}
 {const f=mmStart;mmStart=function(){VXPEND='';return f.apply(this,arguments)}}
 {const f=chal;chal=function(){VXPEND='';return f.apply(this,arguments)}}
-{const f=goHome;goHome=function(skip){if(cv==='mp'&&MPS&&mpBusy()&&!skip&&!confirm('진행 중인 멀티 게임에서 나가시겠습니까?'))return;return f(skip)}}
+{const f=goHome;goHome=function(skip){if(cv==='mp'&&MPS&&mpBusy()&&!(MPS.local&&MPS.S&&MPS.S.ph==='play')&&!skip&&!confirm('진행 중인 멀티 게임에서 나가시겠습니까?'))return;return f(skip)}}
 {const f=pgOpen;pgOpen=function(v,u){if(cv==='mp'&&v!=='mp'&&MPS&&mpBusy()&&!confirm('진행 중인 멀티 게임에서 나가시겠습니까?'))return;return f(v,u)}}
 {const f=gData;gData=function(m){if(m&&m.t==='vmpgo'&&/^[A-Z0-9]{4,8}$/.test(String(m.code||''))){const c=String(m.code);stopNet();mode='';G=null;closeM();mpJoin(c);return}if(m&&m.t==='vfull'){stopNet();mode='';G=null;closeM();view('home');toast(String(m.why||'들어갈 수 없는 방입니다.'));return}return f(m)}}
 /* ================= 메뉴 · 페이지 ================= */
@@ -3304,10 +3358,10 @@ const VXR={
 function vxCatalogH(){return VXC.map(([c,n])=>{const ks=Object.keys(VXIT).filter(k=>VXIT[k][3]===c);return`<div class="vxcg"><h4>${n} 아이템 <span>${ks.length}종</span></h4><div class="vxcl">${ks.map(k=>{const d=VXIT[k];return`<div class="vxci"><span class="vxie sm vg${d[2]}">${d[0]}</span><div><div class="vxcn2"><b>${d[1]}</b><i class="vxgb vg${d[2]}">${VXG[d[2]][0]}</i></div><div class="mu">${d[5]}</div><div class="vxcw">${VXW[d[4]]}</div></div></div>`}).join('')}</div></div>`}).join('')}
 function vxRulesH(k){const R=(VXR[k]||[]).concat(VXBASE);return R.map(([t,a])=>`<div class="vxrs"><h4>${t}</h4><ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')+(k==='item'?`<div class="vxrs"><h4>아이템 목록</h4>${vxCatalogH()}</div>`:'')}
 function vxRulesM(k){const I=VXI[k];if(!I)return;openM(`<div class="vxrm2"><h3 class="mxh" style="margin:0 0 6px;color:var(--gr)">${I.e} ${I.n} 규칙</h3><div class="vxrmb">${vxRulesH(k)}</div><button class="dg" style="width:100%;margin-top:10px" data-a="cm">닫기</button></div>`);$('#mxc').style.maxWidth='640px'}
-function vxVarsPg(){document.title='Texas Chess · 변형 체스';const card=k=>{const I=VXI[k],sv=!I.mp&&vxSaved(k);return`<button class="vxcard${k==='item'?' feat':''}" data-a="vgo" data-v="${k}"><span class="vxce">${I.e}</span><span class="vxcb"><span class="vxct2"><b>${I.n}</b><i>${I.np}</i>${sv?'<i class="vxsv">이어서 하기</i>':''}</span><span class="vxtag">${I.tag}</span><span class="vxcd">${I.d[0]} ${I.d[1]}</span><span class="vxgo">규칙 보기 · 시작하기 →</span></span></button>`};
+function vxVarsPg(){document.title='Texas Chess · 변형 체스';const card=k=>{const I=VXI[k],sv=vxAnySaved(k);return`<button class="vxcard${k==='item'?' feat':''}" data-a="vgo" data-v="${k}"><span class="vxce">${I.e}</span><span class="vxcb"><span class="vxct2"><b>${I.n}</b><i>${I.np}</i>${sv?'<i class="vxsv">이어서 하기</i>':''}</span><span class="vxtag">${I.tag}</span><span class="vxcd">${I.d[0]} ${I.d[1]}</span><span class="vxgo">규칙 보기 · 시작하기 →</span></span></button>`};
  $('#pg').innerHTML=`<div class="pgw vxpg"><div class="pgh"><button class="pgb" data-a="pgb" aria-label="뒤로" title="뒤로">${IC.back}</button><div class="pgt"><h2>변형 체스</h2><p class="mu">텍사스 체스에 7가지 변형 규칙을 더했어요. 모드를 골라 규칙을 보고 시작하세요.</p></div></div><div class="vxgrid">${VXK.map(card).join('')}</div></div>`}
-function vxVarPg(){const k=VXI[VXSEL]?VXSEL:'zh',I=VXI[k];VXSEL=k;document.title='Texas Chess · '+I.n;const sv=!I.mp&&vxSaved(k);
- const st=(sv?`<button class="vxres" data-a="vres" data-v="${k}"><b>AI와 이어서 하기</b><span>${vxSvInfo(sv)}</span></button>`:'')+`<div class="vxsb"><button class="g" data-a="vst" data-m="${I.mp?'mpai':'ai'}">AI와 대결</button><button class="g" data-a="vst" data-m="${I.mp?'mp':'host'}">친선 대결</button></div>`;
+function vxVarPg(){const k=VXI[VXSEL]?VXSEL:'zh',I=VXI[k];VXSEL=k;document.title='Texas Chess · '+I.n;const sv=vxAnySaved(k);
+ const st=(sv?`<button class="g rsm vxrsm" data-a="vres" data-v="${k}" title="전에 하던 AI 게임을 이어서 합니다 (${esc(vxAnyInfo(k,sv))})">${IC.refresh}<span>이어서 하기</span><small>${esc(vxAnyInfo(k,sv))}</small></button>`:'')+`<div class="vxsb"><button class="g" data-a="vst" data-m="${I.mp?'mpai':'ai'}">AI와 대결</button><button class="g" data-a="vst" data-m="${I.mp?'mp':'host'}">친선 대결</button></div>`;
  $('#pg').innerHTML=`<div class="pgw vxpg"><div class="pgh"><button class="pgb" data-a="pgb" aria-label="뒤로" title="뒤로">${IC.back}</button><div class="pgt"><h2>${I.e} ${I.n}</h2><p class="mu">${I.np} · ${I.tag}</p></div></div>
  <div class="card vxbrief"><b>한눈에 보기</b><ol>${I.d.map(x=>`<li>${x}</li>`).join('')}</ol></div>
  <div class="card vxstart"><b>게임 시작</b>${st}<div class="fm vxjoin"><div class="row"><input id="vxcode" placeholder="방 코드" maxlength="8" style="text-transform:uppercase" aria-label="방 코드"><button data-a="vjn">코드로 입장</button></div></div><div class="mu">${I.mp?'친선 대결은 로그인 후 방을 만들어 친구를 초대합니다. 모자란 자리는 AI로 채울 수 있어요.':'친선 대결은 로그인 후 방을 만들어 친구와 겨룹니다. 변형 체스는 레이팅에 반영되지 않습니다.'}</div></div>
@@ -3315,7 +3369,7 @@ function vxVarPg(){const k=VXI[VXSEL]?VXSEL:'zh',I=VXI[k];VXSEL=k;document.title
 var VXSC='w',VXSL='n';
 function vxStartM(k,m){const I=VXI[k];if(!I)return;VXSC='w';VXSL='n';let h=`<div class="vxpre"><div class="vxph"><span>${I.e}</span><div><b>${I.n}</b><div class="mu">${I.np} · ${I.tag}</div></div></div><div class="vxpt">시작하기 전에 알아 두세요</div><ol>${I.d.map(x=>`<li>${x}</li>`).join('')}</ol>`;
  if(m==='ai')h+=`<div class="vxpt">내 색</div><div class="vxseg" data-g="c">${[['w','백'],['b','흑'],['r','랜덤']].map(([v,l])=>`<button data-a="vsg" data-g="c" data-v="${v}" class="${v===VXSC?'on':''}">${l}</button>`).join('')}</div><div class="vxpt">AI 난이도</div><div class="vxseg" data-g="l">${[['e','쉬움'],['n','보통'],['h','어려움']].map(([v,l])=>`<button data-a="vsg" data-g="l" data-v="${v}" class="${v===VXSL?'on':''}">${l}</button>`).join('')}</div>`;
- if(m==='ai'&&vxSaved(k))h+='<div class="mu vxpn">새로 시작하면 이어서 하던 AI 게임 기록은 사라집니다.</div>';
+ if((m==='ai'||m==='mpai')&&vxAnySaved(k))h+='<div class="mu vxpn">새로 시작하면 이어서 하던 AI 게임 기록은 사라집니다.</div>';
  if(m==='mpai')h+=`<div class="mu vxpn">나를 뺀 나머지 자리는 모두 AI가 맡습니다.${k!=='bh'?' 주사위로 순서를 정한 뒤 시작해요.':''}</div>`;
  if(m==='mp')h+='<div class="mu vxpn">방을 만든 뒤 친구에게 방 코드를 보내 주세요. 모자란 자리는 대기실에서 AI로 채울 수 있어요.</div>';
  const go={ai:'AI와 시작하기',host:'방 만들기',mp:'방 만들기',mpai:'AI와 시작하기'}[m];
@@ -3688,6 +3742,89 @@ function hxBoardH(g,bi,vp){const B=g.bd[bi],P=B.pend,rot=vp>=0?g.pl[vp].pos:0,{c
   if(tg.has(q))h+=c?`<circle class="hcp" cx="${C.cx.toFixed(2)}" cy="${C.cy.toFixed(2)}" r="${(C.sz*.5).toFixed(2)}"/>`:`<circle class="hmv" cx="${C.cx.toFixed(2)}" cy="${C.cy.toFixed(2)}" r="${(C.sz*.16).toFixed(2)}"/>`;
   h+='</g>'}
  return h+'</svg>'}
+
+/* ================= v18: 멀티(버그하우스·3인·4인) 화면 맞춤 · 쇼다운 창과 화살표 · 3인 행마법 · 이어서 하기 ================= */
+var MPI={k:'',u:0,hide:0,t:0},MPSKIP=null;
+const MPSDH0=mpSdH,MPLAST0=mpLastH;
+mpSdH=function(g,bi){if(MPSKIP&&MPSKIP.has(bi))return'';return MPSDH0.apply(this,arguments)};
+mpLastH=function(g,bi){if(MPSKIP&&MPSKIP.has('L'+bi))return'';return MPLAST0.apply(this,arguments)};
+/* 내가 공격자나 방어자인 쇼다운이 걸린 판 */
+function mpMine(g,vp){if(vp<0)return-1;return g.bd.findIndex(B=>B.pend&&(B.pend.a===vp||B.pend.e===vp))}
+function mpSdoEl(){let o=document.getElementById('mpsdo');if(o)return o;o=document.createElement('div');o.id='mpsdo';o.className='modal';o.setAttribute('role','dialog');o.setAttribute('aria-label','쇼다운');document.body.appendChild(o);
+ [['mpsdv','mpsdf','체스보드 보기'],['mpsdr','g mpsdf','쇼다운으로 돌아가기']].forEach(([id,cl,t])=>{const b=document.createElement('button');b.id=id;b.className=cl;b.dataset.a=id;b.type='button';b.textContent=t;document.body.appendChild(b)});return o}
+function mpSdoHide(){['mpsdo','mpsdv','mpsdr'].forEach(i=>{const e=document.getElementById(i);if(e)e.style.display='none'})}
+/* 보드 위 공격 화살표 (일반 텍사스 체스와 같은 모양) */
+function mpArrow(bi,B,g,intro){const P=B.pend,q=i=>document.querySelector(`#mpm [data-a="mpq"][data-b="${bi}"][data-i="${i}"]`),c1=q(P.s),c2=q(P.d);if(!c1||!c2)return;
+ const nm=p=>esc(mpNm(g,p)),A=B.b[P.s],D=B.b[P.d],badge=bt=>`<div class="sdin mpsdin${bt?' bt':''}"><b>⚔ 쇼다운!</b><span>${nm(P.a)} ${PN[A?A.k:'p']} → ${nm(P.e)} ${PN[D?D.k:'p']}</span></div>`;
+ const head=(x1,y1,x2,y2,u)=>{const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,hl=5.5*u,hw=3.6*u,bx=x2-ux*hl,by=y2-uy*hl;return`<line x1="${(x1+ux*2.5*u).toFixed(2)}" y1="${(y1+uy*2.5*u).toFixed(2)}" x2="${bx.toFixed(2)}" y2="${by.toFixed(2)}" stroke-width="${(2.3*u).toFixed(2)}"/><polygon points="${x2.toFixed(2)},${y2.toFixed(2)} ${(bx-uy*hw).toFixed(2)},${(by+ux*hw).toFixed(2)} ${(bx+uy*hw).toFixed(2)},${(by-ux*hw).toFixed(2)}"/>`};
+ if(B.hx){const sv=c1.closest('svg');if(!sv)return;const p1=c1.querySelector('polygon').getBBox(),p2=c2.querySelector('polygon').getBBox(),x1=p1.x+p1.width/2,y1=p1.y+p1.height/2,x2=p2.x+p2.width/2,y2=p2.y+p2.height/2;
+  sv.insertAdjacentHTML('beforeend',`<g class="mparwh${intro?' arin':''}">${head(x1,y1,x2,y2,1.05)}</g>`);if(intro&&sv.parentElement)sv.parentElement.insertAdjacentHTML('beforeend',badge((y1+y2)/2<0));return}
+ const bd=c1.closest('.mpb');if(!bd)return;const r=bd.getBoundingClientRect(),W=bd.clientWidth,H=bd.clientHeight,ox=r.left+bd.clientLeft,oy=r.top+bd.clientTop,ce=e=>{const k=e.getBoundingClientRect();return[k.left+k.width/2-ox,k.top+k.height/2-oy]},[x1,y1]=ce(c1),[x2,y2]=ce(c2);
+ bd.insertAdjacentHTML('beforeend',`<svg class="arw mparw${intro?' arin':''}" viewBox="0 0 ${W} ${H}">${head(x1,y1,x2,y2,W/100*(8/B.W))}</svg>`);if(intro)bd.insertAdjacentHTML('beforeend',badge((y1+y2)/2<H/2))}
+function mpDeco(V,my,intro){const g=V.g,M=MPS;if(!g||V.ph!=='play'){mpSdoHide();return}
+ g.bd.forEach((B,bi)=>{if(B.pend)try{mpArrow(bi,B,g,intro&&bi===my)}catch(e){console.error(e)}});
+ const vp=mpMe(),o=mpSdoEl(),fv=document.getElementById('mpsdv'),fr=document.getElementById('mpsdr');
+ if(my<0||intro||g.over){o.style.display='none';fv.style.display='none';fr.style.display='none';return}
+ if(MPI.hide){o.style.display='none';fv.style.display='none';fr.style.display='block';return}
+ const h='<div class="mpsdbox">'+MPSDH0(g,my,vp)+'</div>';if(o._h!==h){const bx=o.firstElementChild,sk=MPI.k,keep=o._k===sk&&bx?bx.scrollTop:0;o.innerHTML=h;o._h=h;o._k=sk;if(keep&&o.firstElementChild)o.firstElementChild.scrollTop=keep}
+ o.style.display='flex';fv.style.display='block';fr.style.display='none';mpTimersSd()}
+function mpTimersSd(){const n=Date.now();document.querySelectorAll('#mpsdo .ptm[data-dl]').forEach(e=>{const r=Math.max(0,+e.dataset.dl-n);e.textContent='남은 시간 '+Math.ceil(r/1000)+'초';e.classList.toggle('low',r<6000)})}
+/* 화면 한 번에 보드가 다 보이도록 크기 계산 (일반 게임과 같은 방식) */
+function mpFit(V){const g=V&&V.g,on=cv==='mp'&&V&&V.ph==='play'&&!!g,b=document.body;b.classList.toggle('mpfit',on);const three=on&&!!g.bh&&innerWidth>=1120;b.classList.toggle('mp3c',three);const w=document.querySelector('#pg .mpw');if(!on||!w)return;
+ const grid=w.querySelector('.mpg'),main=w.querySelector(g.bh?'.mpbw.big':'.mpbw'),bd=main&&main.querySelector('.mpb,.hxb');if(!grid||!bd)return;
+ const wide=innerWidth>880,top=grid.getBoundingClientRect().top+scrollY,extra=Math.max(0,main.offsetHeight-bd.getBoundingClientRect().height),ar=g.bd[0].hx?184/208:1;
+ const availH=innerHeight-top-14-extra,availW=wide?innerWidth-28-18-380-(three?230+18:0):innerWidth-24,bs=Math.floor(Math.max(220,Math.min(availH/ar,availW)));
+ w.style.setProperty('--mbs',bs+'px');w.style.setProperty('--mph',Math.max(280,innerHeight-top-14)+'px');if(wide){let L=1e9,R=-1e9;[...grid.querySelectorAll('.mpbw,.mps')].forEach(e=>{const r=e.getBoundingClientRect();if(r.width){L=Math.min(L,r.left);R=Math.max(R,r.right)}});if(R>L)w.style.setProperty('--mgw',Math.round(R-L)+'px')}}
+{const f=mpPaint;mpPaint=function(){const M=MPS;if(cv!=='mp'||!M||!M.S){mpSdoHide();return f.apply(this,arguments)}
+ const real=M.S;let V=real;const si=mpMySeat();
+ /* 방장(AI 연습 포함)도 손님과 똑같이, 자기가 볼 수 있는 카드만 보이게 */
+ if(M.host&&!M.spec&&real.g){try{V=mpView(real,si);V.seats.forEach((s,i)=>{if(real.seats[i]&&real.seats[i].tok)s.tok=real.seats[i].tok})}catch(e){V=real}}
+ const g=V.g;let my=-1,intro=false;MPSKIP=new Set();
+ if(V.ph==='play'&&g){const vp=g.pl.findIndex(x=>x.s===si);if(g.bh){const mine=vp>=0?g.pl[vp].s>>1:0;MPSKIP.add(1-mine);MPSKIP.add('L'+(1-mine))}
+  my=g.over?-1:mpMine(g,vp);if(my>=0){const B=g.bd[my],P=B.pend,k=[my,P.s,P.d,B.n||0,P.a].join('|');if(MPI.k!==k){MPI.k=k;MPI.hide=0;MPI.u=Date.now()+1800;clearTimeout(MPI.t);MPI.t=setTimeout(()=>{if(cv==='mp'&&MPS)mpPaint()},1830)}intro=Date.now()<MPI.u;MPSKIP.add(my)}else{MPI.k='';MPI.hide=0}
+  if(M.local&&real.g&&real.g.over)LS.del('choss_vxsave_'+(M.v||real.v))}
+ M.S=V;try{f.apply(this,arguments)}finally{M.S=real;MPSKIP=null}
+ if(!document.getElementById('mpm'))return;
+ try{mpFit(V)}catch(e){console.error(e)}
+ try{if(g&&g.v==='3p'&&V.ph==='play'){const c=document.querySelector('#mpi .mpst');if(c&&!c.querySelector('.mphb'))c.insertAdjacentHTML('beforeend','<div class="row mphr"><button class="mphb" data-a="hxhelp">♞ 기물 행마법 보기</button></div>')}}catch(e){}
+ try{mpDeco(V,my,intro)}catch(e){console.error(e)}}}
+{const f=mpTimers;mpTimers=function(){if(cv!=='mp'||!MPS)mpSdoHide();else mpTimersSd();return f.apply(this,arguments)}}
+{const f=mpLeave;mpLeave=function(){MPI={k:'',u:0,hide:0,t:0};mpSdoHide();document.body.classList.remove('mpfit','mp3c');return f.apply(this,arguments)}}
+addEventListener('resize',()=>{if(cv==='mp'&&MPS&&MPS.S&&MPS.S.ph==='play'){clearTimeout(MPI.rt);MPI.rt=setTimeout(()=>mpPaint(),120)}});
+/* ================= 3인 체스 기물 행마법 (그림 포함) ================= */
+function hxDiag(pcs,cap){const g={pl:[{pos:0,col:0},{pos:1,col:1},{pos:2,col:2}]},B={hx:1,b:Array(96).fill(null)};pcs.forEach(([q,k,o])=>B.b[q]={o:o||0,k,m:0});
+ const tg=new Set();pcs.forEach(([q,k,o])=>{if((o||0)===0)hxPm(g,B,q).forEach(j=>tg.add(j))});const{cells,edges}=hxGeo(0);
+ let h='<svg class="hxd" viewBox="-104 -92 208 184" role="img" aria-label="'+esc(cap)+'">';[0,1,2].forEach(p=>{const[a,b]=edges[p];h+=`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${b[0].toFixed(1)}" y2="${b[1].toFixed(1)}" stroke="${MPCOL[p][1]}" stroke-width="3.2" stroke-linecap="round"/>`});
+ for(let q=0;q<96;q++){const C=cells[q],r=(q>>3)&3,f=q&7,c=B.b[q],t=tg.has(q);h+=`<g class="hq ${(f+r)%2?'l':'d'}${t?' hdt':''}"><polygon points="${C.pts}"/>`;
+  if(t)h+=c?`<circle class="hcp" cx="${C.cx.toFixed(2)}" cy="${C.cy.toFixed(2)}" r="${(C.sz*.5).toFixed(2)}"/>`:`<circle class="hmv" cx="${C.cx.toFixed(2)}" cy="${C.cy.toFixed(2)}" r="${(C.sz*.2).toFixed(2)}"/>`;h+='</g>'}
+ pcs.forEach(([q,k,o])=>{const C=cells[q],z=Math.max(C.sz*1.4,16);h+=`<circle class="hdpc" cx="${C.cx.toFixed(2)}" cy="${C.cy.toFixed(2)}" r="${(z*.52).toFixed(2)}"/><image href="${IM['w'+k]}" class="mpp t${o||0}" x="${(C.cx-z/2).toFixed(2)}" y="${(C.cy-z/2).toFixed(2)}" width="${z.toFixed(2)}" height="${z.toFixed(2)}"/>`});
+ return h+'</svg>'}
+const HXHELP=[
+ ['r','룩',[[13,'r']],'앞뒤·좌우로 원하는 만큼 갑니다. 내 진영의 가운데 줄을 넘으면 그 파일이 오른쪽 위(또는 왼쪽 위) 사람 진영으로 이어져서, 그 사람의 맨 뒷줄까지 계속 갈 수 있어요.'],
+ ['b','비숍',[[18,'b']],'대각선으로 원하는 만큼 갑니다. 가운데 점을 대각선으로 지나가면 <b>같은 색 칸 두 갈래</b>로 갈라져서 둘 다 갈 수 있어요.'],
+ ['q','퀸',[[27,'q']],'룩 + 비숍. 가운데 근처에서는 여러 진영으로 한 번에 뻗어 나가는 아주 강한 기물이에요.'],
+ ['n','나이트',[[20,'n']],'두 칸 + 한 칸의 L자로 뛰어넘습니다. 진영 경계를 지날 때는 길을 따라 세기 때문에, 가운데 근처에서는 갈 수 있는 칸이 더 많아질 수 있어요.'],
+ ['k','킹',[[27,'k']],'모든 방향으로 한 칸. 가운데 점 옆에서는 대각선이 갈라져서 갈 수 있는 칸이 하나 더 생겨요. 캐슬링도 보통 체스처럼 할 수 있어요.'],
+ ['p','폰',[[10,'p'],[29,'p'],[59,'p',1]],'내 진영에서는 가운데 쪽으로, 다른 사람 진영에 들어가면 그 사람의 맨 뒷줄 쪽으로 한 칸씩 갑니다. 첫 이동은 2칸까지 가능하고, 잡을 때는 대각선 앞으로. 상대의 맨 뒷줄에 닿으면 퀸으로 승급해요.']];
+function hxHelpH(){return`<div class="hxhelp"><div class="mu">그림은 빨강(아래) 기준입니다. <b>점</b>은 갈 수 있는 칸, <b>원</b>은 잡을 수 있는 칸이에요. 실제 게임에서는 항상 내 진영이 아래쪽에 보이도록 보드가 돌아갑니다.</div><div class="hxhg">${HXHELP.map(([k,n,pcs,t])=>`<div class="hxhi"><div class="hxhn"><img src="${IM['w'+k]}" alt=""><b>${n}</b></div>${hxDiag(pcs,n+' 이동')}<p>${t}</p></div>`).join('')}</div></div>`}
+function hxHelpM(){openM(`<div class="vxrm2"><h3 class="mxh" style="margin:0 0 6px;color:var(--gr)">♞ 3인 체스 기물 행마법</h3><div class="vxrmb">${hxHelpH()}</div><button class="g" data-a="cm" style="width:100%;margin-top:10px">닫기</button></div>`);const c=$('#mxc');if(c)c.style.maxWidth='860px'}
+{const f=vxRulesH;vxRulesH=function(k){const h=f.apply(this,arguments);return k==='3p'?h+`<div class="vxrs"><h4>기물 행마법 (그림)</h4>${hxHelpH()}</div>`:h}}
+/* ================= 멀티 변형(버그하우스·3인·4인) AI 게임 이어서 하기 ================= */
+function vxMpSaved(k){const s=LS.get('choss_vxsave_'+k,null);return s&&s.mp&&s.S&&s.S.v===k&&s.S.ph==='play'&&s.S.g&&!s.S.g.over&&Array.isArray(s.S.g.bd)&&Array.isArray(s.S.seats)?s:null}
+function vxAnySaved(k){return VXI[k]&&VXI[k].mp?vxMpSaved(k):vxSaved(k)}
+function vxMpInfo(s){const g=s.S.g,si=s.S.seats.findIndex(x=>x&&x.tok==='me'),p=g.pl.findIndex(x=>x.s===si),n=g.bd.reduce((a,B)=>a+(B.n||0),0);return(p>=0?(g.pl[p].al?'내 칩 '+g.pl[p].ch:'탈락 · 관전'):'')+' · '+(n?n+'수 진행':'시작 직후')}
+function vxAnyInfo(k,s){return VXI[k]&&VXI[k].mp?vxMpInfo(s):vxSvInfo(s)}
+function vxMpSave(M){try{if(!M||!M.local||!M.S||M.S.ph!=='play'||!M.S.g||M.S.g.over)return 0;LS.set('choss_vxsave_'+(M.v||M.S.v),{mp:1,v:M.v||M.S.v,S:M.S,t:Date.now()});return 1}catch(e){return 0}}
+function vxMpResume(k){const s=vxMpSaved(k);if(!s){LS.del('choss_vxsave_'+k);if(cv==='var')vxVarPg();return toast('이어서 할 게임이 없습니다.')}
+ if(mode==='on'&&G&&!G.over&&!expired)return toast('온라인 게임 중에는 이어서 할 수 없습니다.');
+ if(MPS&&MPS.local&&(MPS.v||MPS.S.v)===k&&MPS.S&&MPS.S.ph==='play'){VXSEL=k;vxNav('mp');return}
+ mpLeave(1);stopNet();mode='';G=null;const M={v:k,host:1,local:1,code:'',conns:{},seen:{},busy:{},chat:[],myTok:'me'};M.S=s.S;M.S.g.bd.forEach(B=>{B.tl=0;if(B.pend)B.pend.dl=0});MPS=M;mpStartLoop();VXSEL=k;if(cv==='mp')mpRender();else vxNav('mp');toast(VXI[k].n+' 게임을 이어서 합니다.')}
+{const f=A.vres;A.vres=b=>{const k=b.dataset.v;return VXI[k]&&VXI[k].mp?vxMpResume(k):f(b)}}
+{const f=A.mpx;A.mpx=function(b){const M=MPS;if(M&&M.local&&!M.spec&&vxMpSave(M)){const v=M.v||M.S.v;mpLeave(1);VXSEL=v;vxNav('var');toast('게임을 저장했습니다. 여기서 이어서 할 수 있어요.');return}return f(b)}}
+{const f=mpLocal;mpLocal=function(v){LS.del('choss_vxsave_'+v);return f.apply(this,arguments)}}
+{const f=view;view=function(v){const M=MPS;if(v!=='mp'&&cv==='mp'&&M&&M.local&&vxMpSave(M)){const k=M.v||M.S.v;mpLeave(1);setTimeout(()=>toast('게임을 저장했습니다. 변형 체스 › '+VXI[k].n+'에서 이어서 할 수 있어요.'),0)}if(v!=='mp'){mpSdoHide();document.body.classList.remove('mpfit','mp3c')}return f.apply(this,arguments)}}
+addEventListener('pagehide',()=>{if(MPS&&MPS.local)vxMpSave(MPS)});
+Object.assign(A,{mpsdv:()=>{MPI.hide=1;mpPaint()},mpsdr:()=>{MPI.hide=0;mpPaint()},hxhelp:()=>hxHelpM()});
 
 /* 주소로 바로 들어온 경우 (/variants, /variant?v=..., /multiplay) */
 try{const mm=INIT_PATH.match(/(variants|variant|multiplay)\/?$/);if(mm){if(mm[1]==='variant'){const q=new URLSearchParams(INIT_Q).get('v');if(q&&VXI[q])VXSEL=q;pgOpen('var')}else pgOpen('vars')}}catch(e){}
