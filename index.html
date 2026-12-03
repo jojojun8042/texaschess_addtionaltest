@@ -3872,7 +3872,7 @@ function mpDeco(V,sh,intro){const g=V.g;if(!g||V.ph!=='play'){mpSdoHide();return
  o.dataset.mp='1';
  if(sh.k==='res'){if(fv)fv.style.display='none';if(fr)fr.style.display='none'}
  else if(MPI.hide){o.style.display='none';if(fv)fv.style.display='none';if(fr)fr.style.display='block';return}
- const h='<div>'+(sh.k==='res'?mpResH(g,sh.bi,vp,sh.spec):sh.k==='sp'?mpSdSpecH(g,sh.bi,vp):mpSdBigH(g,sh.bi,vp))+'</div>';if(o._h!==h){const bx=o.firstElementChild,sk=MPI.k,keep=o._k===sk&&bx?bx.scrollTop:0;o.innerHTML=h;o._h=h;o._k=sk;if(keep&&o.firstElementChild)o.firstElementChild.scrollTop=keep;try{mpFlip(o,g,sh)}catch(e){}}
+ const h='<div>'+(sh.k==='res'?mpResH(g,sh.bi,vp,sh.spec):sh.k==='sp'?mpSdSpecH(g,sh.bi,vp):mpSdBigH(g,sh.bi,vp))+'</div>';if(o._h!==h){const bx=o.firstElementChild,sk=MPI.k,keep=o._k===sk&&bx?bx.scrollTop:0;o.innerHTML=h;o._h=h;o._k=sk;o._st=keep;if(keep&&o.firstElementChild)o.firstElementChild.scrollTop=keep;try{mpFlip(o,g,sh)}catch(e){}}
  o.style.display='flex';if(sh.k!=='res'){if(fv)fv.style.display='block';if(fr)fr.style.display='none'}mpTimersSd()}
 function mpTimersSd(){const o=document.getElementById('sd');if(!o||o.dataset.mp!=='1')return;const n=Date.now();o.querySelectorAll('.ptm[data-dl]').forEach(e=>{const r=Math.max(0,+e.dataset.dl-n);e.textContent='남은 시간 '+Math.ceil(r/1000)+'초';e.classList.toggle('low',r<6000)})}
 /* 화면 한 번에 보드가 다 보이도록 크기 계산 (일반 게임과 같은 방식) */
@@ -4208,7 +4208,8 @@ function vtuH(){const T=VTU,st=vtuSt(),I=VXI[T.k],N=T.S.length,pct=Math.round((T
  return`<div class="cch"><span class="ctg">${IC.book}${I.e} ${I.n} 튜토리얼</span><span class="mu">${T.i+1} / ${N}</span>${st.end?'':'<button class="cx2" data-a="vtur">처음부터</button><button class="cx2 cx3" data-a="vtuq">그만하기</button>'}</div><div class="cpb"><i style="width:${pct}%"></i></div><b class="cht">${st.t}</b><p>${st.x}</p>${b}`}
 function vtuMount(){const T=VTU,c=vtuNode();if(!T){if(c.parentNode)c.remove();return}const h=vtuH();if(c._h!==h){const fst=!c._h;c.innerHTML=h;c._h=h;if(!fst){c.classList.remove('cpop');void c.offsetWidth;c.classList.add('cpop');clearTimeout(c._t);c._t=setTimeout(()=>c.classList.remove('cpop'),450)}}
  const sd=$('#sd'),open=sd&&sd.style.display!=='none'&&sd.firstElementChild;let box;if(T.mp)box=open&&sd.dataset.mp==='1'?sd.firstElementChild:document.getElementById('mpi');else box=open?sd.firstElementChild:$('#side');
- if(box&&box.firstChild!==c)box.insertBefore(c,box.firstChild);vtuHl()}
+ /* 쇼다운 창을 새로 그린 뒤 안내 카드를 맨 위에 넣으면 스크롤이 맨 위로 튀므로, 창이 기억해 둔 스크롤 위치로 되돌림 */
+ if(box&&box.firstChild!==c){box.insertBefore(c,box.firstChild);if(open&&box===sd.firstElementChild&&sd._st)box.scrollTop=sd._st}vtuHl()}
 /* 반짝이는 곳 */
 function vtuSels(){const T=VTU,st=vtuSt();if(!st)return[];const o=[];
  if(!T.mp){if(st.mv){o.push('#bd .sq[data-i="'+(sel===st.mv[0]?st.mv[1]:st.mv[0])+'"]')}
