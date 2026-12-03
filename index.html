@@ -2749,7 +2749,7 @@ document.addEventListener('keydown',e=>{const t=e.target;if(!t||e.isComposing)re
   coachMount();achCheck();specAutoOk();if(mode==='ai'&&G&&!TUTO){clearTimeout(AISV_T);AISV_T=setTimeout(aiSaveNow,300)}if(mode==='ai'&&G&&TUTO){clearTimeout(TUSV_T);TUSV_T=setTimeout(tutSave,300)}presGame(mode==='on'&&G&&!G.over&&!expired);wSync()}catch(e){console.error(e)}return r}}
 var DROS='',DRDS='',SPOKT=0,SPOKID=null;
 /* 관전자는 쇼다운 결과 창을 4초 뒤 자동으로 넘김 */
-function specAutoOk(){const id=mode==='spec'&&G&&!G.pend&&G.last&&G.last.id&&G.last.id!==dis?G.last.id:null;if(id===null){if(SPOKID!=null){clearTimeout(SPOKT);SPOKID=null}return}if(SPOKID===id)return;clearTimeout(SPOKT);SPOKID=id;const t0=Date.now(),D=4000;
+function specAutoOk(){const id=mode==='spec'&&G&&!G.pend&&G.last&&G.last.id&&G.last.id!==dis?G.last.id:null;if(id===null){if(SPOKID!=null){clearTimeout(SPOKT);SPOKID=null}return}if(SPOKID===id)return;clearTimeout(SPOKT);SPOKID=id;const t0=Date.now(),D=2500;
  const tk=()=>{if(mode!=='spec'||!G||!G.last||G.last.id!==id||dis===id){SPOKID=null;return}const r=D-(Date.now()-t0),e=document.getElementById('spok');if(r<=0){SPOKID=null;dis=id;render();return}if(e)e.textContent=Math.ceil(r/1000)+'초 뒤 자동으로 넘어갑니다';SPOKT=setTimeout(tk,250)};tk()}
 {const _s=sideExtra;sideExtra=function(){if(mode==='spec')return specExtra();if(TUTO&&mode==='ai')return'';return _s.apply(this,arguments)}}
 {const _n=netInfo;netInfo=function(){const h=_n.apply(this,arguments);if(mode!=='on'||!h)return h;return h.replace(/<\/div>/,`<span class="wct">${WCNT?' · 관전 '+WCNT+'명':''}</span></div>`)}}
@@ -3915,7 +3915,7 @@ function mpFit(V){const g=V&&V.g,on=cv==='mp'&&V&&V.ph==='play'&&!!g,b=document.
  if(V.ph==='play'&&g){const vp=g.pl.findIndex(x=>x.s===si);if(g.bh){const mine=vp>=0?g.pl[vp].s>>1:0;MPSKIP.add(1-mine);MPSKIP.add('L'+(1-mine))}
   my=g.over?-1:mpMine(g,vp);let sb=my;if(sb<0&&!g.bh&&!g.over&&g.bd[0]&&g.bd[0].pend)sb=0;
   if(sb>=0){const B=g.bd[sb],P=B.pend,k=[sb,P.s,P.d,B.n||0,P.a].join('|');if(MPI.k!==k){MPI.k=k;MPI.hide=0;MPI.u=Date.now()+1800;clearTimeout(MPI.t);MPI.t=setTimeout(()=>{if(cv==='mp'&&MPS)mpPaint()},1830)}intro=Date.now()<MPI.u;MPSKIP.add(sb);MPI.w[sb]=1;sh={bi:sb,k:my>=0?'sd':'sp'}}else{MPI.k='';MPI.hide=0}
-  if(!sh){const cand=g.bh?(vp>=0?[g.pl[vp].s>>1]:[]):[0];for(const bi of cand){const B=g.bd[bi],L=B&&B.last;if(B&&!B.pend&&L&&L.id&&MPI.w[bi]&&MPI.rd[bi]!==L.id){const sp=!(L.a===vp||L.e===vp);sh={bi,k:'res',spec:sp};if(sp&&MPI.rtid!==L.id){MPI.rtid=L.id;clearTimeout(MPI.rtt);MPI.rtt=setTimeout(()=>{MPI.rd[bi]=L.id;MPI.w[bi]=0;if(cv==='mp'&&MPS)mpPaint()},5000)}break}}}
+  if(!sh){const cand=g.bh?(vp>=0?[g.pl[vp].s>>1]:[]):[0];for(const bi of cand){const B=g.bd[bi],L=B&&B.last;if(B&&!B.pend&&L&&L.id&&MPI.w[bi]&&MPI.rd[bi]!==L.id){const sp=!(L.a===vp||L.e===vp);sh={bi,k:'res',spec:sp};if(sp&&MPI.rtid!==L.id){MPI.rtid=L.id;clearTimeout(MPI.rtt);MPI.rtt=setTimeout(()=>{MPI.rd[bi]=L.id;MPI.w[bi]=0;if(cv==='mp'&&MPS)mpPaint()},2500)}break}}}
   if(M.local&&real.g&&real.g.over)LS.del('choss_vxsave_'+(M.v||real.v))}
  M.S=V;try{f.apply(this,arguments)}finally{M.S=real;MPSKIP=null}
  if(!document.getElementById('mpm'))return;
