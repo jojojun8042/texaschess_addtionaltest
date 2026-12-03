@@ -2989,7 +2989,7 @@ const VXI={
  zh:{n:'크레이지 하우스',e:'🎒',mp:0,np:'1:1',tag:'잡은 기물을 내 편으로 드롭',d:['쇼다운에서 이겨서 잡은 상대 기물이 내 주머니로 들어옵니다.','내 차례에 기물을 움직이는 대신, 주머니의 기물을 빈칸에 내려놓을(드롭) 수 있어요.','폰은 1·8랭크에 드롭할 수 없고, 승급했던 기물은 잡히면 폰으로 돌아갑니다.']},
  bh:{n:'버그 하우스',e:'🤝',mp:1,np:'2:2 팀',seats:4,tag:'체스판 두 개 · 2:2 팀전',d:['네 명이 두 팀으로 나뉘어 체스판 두 개에서 동시에 대결합니다.','쇼다운에서 이겨 잡은 기물은 같은 팀 동료의 주머니로 가고, 동료는 그 기물을 자기 판에 드롭할 수 있어요.','두 판 중 한 판이라도 이기면 그 팀이 승리합니다.']},
  fog:{n:'포그 오브 워',e:'🌫️',mp:0,np:'1:1',tag:'보이지 않는 전장',d:['내 기물이 움직일 수 있는 칸까지만 보이고, 나머지는 안개로 가려집니다.','체크 개념이 없어서 킹이 위험한 칸으로 가도 경고가 없어요.','상대 킹을 쇼다운으로 잡거나 상대 칩을 모두 없애면 승리합니다.']},
- '3p':{n:'3인 체스',e:'🔺',mp:1,np:'3인',seats:3,tag:'육각형 보드 · 세 명 개인전',d:['세 명이 얄타식 육각형 보드(96칸)에서 각자 싸우는 개인전입니다.','시작 전에 주사위로 순서를 정하고, 정해진 순서대로 돌아가며 둡니다. (순서를 정할 때도 채팅 가능)','킹이 잡히거나 체크메이트 · 칩 소진이면 탈락, 마지막까지 살아남는 사람이 승리!']},
+ '3p':{n:'3인 체스',e:'🔺',mp:1,np:'3인',seats:3,tag:'육각형 보드 · 세 명 개인전',d:['세 명이 얄타식 육각형 보드(96칸)에서 각자 싸우는 개인전입니다.','시작 전에 주사위로 순서를 정하고, 정해진 순서대로 <b>시계 방향</b>으로 돌아가며 둡니다. (순서를 정할 때도 채팅 가능)','킹이 잡히거나 체크메이트 · 칩 소진이면 탈락, 마지막까지 살아남는 사람이 승리!']},
  '4p':{n:'4인 체스',e:'➕',mp:1,np:'4인',seats:4,tag:'십자형 보드 · 4명 개인전',d:['네 명이 십자형 보드에서 각자 싸우는 개인전입니다.','시작 전에 주사위로 순서를 정하고, 시계 방향으로 돌아가며 둡니다. (순서를 정할 때도 채팅 가능)','킹이 잡히거나 체크메이트 · 칩 소진이면 탈락, 마지막까지 살아남는 사람이 승리!']},
  '3c':{n:'쓰리 체크',e:'✅',mp:0,np:'1:1',tag:'체크 3번이면 승리',d:['상대 킹에게 체크를 3번 먼저 걸면 바로 승리합니다.','체크메이트 · 킹 포획 · 상대 칩 소진으로도 이길 수 있어요.','지금까지 건 체크 수는 화면 오른쪽에 표시됩니다.']},
  item:{n:'아이템전',e:'🎁',mp:0,np:'1:1',tag:'아이템 44종으로 판을 뒤집기',d:['시작할 때 아이템 3개를 받고, 쇼다운에서 지면 1개, 보드의 상자 칸(🎁)을 밟으면 1개를 더 얻습니다.','쇼다운 · 체스 · 칩 · 특수 아이템이 있고, 모든 아이템은 한 번 쓰면 사라집니다.','쇼다운 직전과 바닥패 공개 직후에 아이템을 고르는 시간이 있어요.']}
@@ -3512,7 +3512,7 @@ function mpPlace(B,p,pos){const W=B.W,H=B.H,big=W===14,o=big?3:0;for(let i=0;i<8
  B.b[by*W+bx]={o:p,k:MPBACK[i],m:0};B.b[py*W+px]={o:p,k:'p',m:0}}}
 function mpNewGame(S){const g={v:S.v,bh:S.v==='bh'?1:0,pl:[],bd:[],deck:rnd([...Array(52).keys()]),over:'',win:-1,log:'게임 시작!'};
  if(g.bh){for(let s=0;s<4;s++)g.pl.push({s,col:s&1,pos:(s&1)?2:0,ch:CHIPS,h:[],al:1,why:'',pk:[]});for(let b=0;b<2;b++){const B={W:8,H:8,b:Array(64).fill(null),pi:[2*b,2*b+1],t:2*b,pend:null,last:null,lm:[],log:'백이 먼저 둡니다.',tl:0,n:0};mpPlace(B,2*b,0);mpPlace(B,2*b+1,2);g.bd.push(B)}}
- else{const ord=S.ord.length?S.ord:S.seats.map((_,i)=>i);ord.forEach((s,i)=>g.pl.push({s,col:i,pos:i,ch:CHIPS,h:[],al:1,why:''}));const hx=S.v==='3p',B={W:hx?0:14,H:hx?0:14,hx:hx?1:0,b:Array(hx?96:196).fill(null),pi:g.pl.map((_,i)=>i),t:0,pend:null,last:null,lm:[],log:'',tl:0,n:0};g.pl.forEach((pl,i)=>hx?hxPlace(B,i,pl.pos):mpPlace(B,i,pl.pos));g.bd.push(B);B.log=mpNm(g,0)+'부터 시작합니다.'}
+ else{const ord=S.ord.length?S.ord:S.seats.map((_,i)=>i);ord.forEach((s,i)=>g.pl.push({s,col:i,pos:mpPosOf(S.v,i),ch:CHIPS,h:[],al:1,why:''}));const hx=S.v==='3p',B={W:hx?0:14,H:hx?0:14,hx:hx?1:0,b:Array(hx?96:196).fill(null),pi:g.pl.map((_,i)=>i),t:0,pend:null,last:null,lm:[],log:'',tl:0,n:0};g.pl.forEach((pl,i)=>hx?hxPlace(B,i,pl.pos):mpPlace(B,i,pl.pos));g.bd.push(B);B.log=mpNm(g,0)+'부터 시작합니다.'}
  g.pl.forEach(pl=>{for(let i=0;i<4;i++)pl.h.push(g.deck.pop())});g.bd.forEach(B=>B.tl=Date.now()+MPTL);return g}
 const mpNm=(g,p)=>{const pl=g.pl[p],S=MPS&&MPS.S,st=S&&S.seats[pl.s];return(st&&st.n)||('플레이어 '+(p+1))};
 /* ---- 이동 규칙 ---- */
@@ -3706,7 +3706,7 @@ function mpLobbyH(S,M){const mySi=mpMySeat(),v=S.v,col=i=>v==='bh'?(i&1?'#222':'
 function mpOrderH(S){const mySi=mpMySeat(),need=mySi>=0&&mpNeedRoll(S,mySi)&&!S.ord.length;let h=`<div class="card mpord"><b>🎲 순서 정하기</b><div class="mu">주사위 두 개를 굴려 합이 높은 사람부터 둡니다. 동점이면 그 사람들만 다시 굴려요.</div><div class="mpseats">`;
  S.seats.forEach((st,i)=>{if(!st.k)return;const r=st.rd||[],rk=S.ord.indexOf(i);h+=`<div class="mpseat${i===mySi?' me':''}">${rk>=0?`<i class="mprk" style="background:${MPCOL[rk][1]}">${rk+1}</i>`:'<i class="mprk">?</i>'}<div class="mpsn"><b>${esc(st.n)}${i===mySi?' (나)':''}</b><span class="mu">${r.length?r.map((x,j)=>'🎲 '+x+' = '+st.r[j]).join(' · '):'아직 굴리지 않음'}${!S.ord.length&&mpNeedRoll(S,i)&&r.length?' · 동점! 다시 굴려요':''}</span></div></div>`});
  h+='</div>';if(need)h+=`<button class="g mproll" data-a="mproll">🎲 주사위 굴리기</button>`;
- if(S.ord.length)h+=`<div class="mpordr"><b>정해진 순서</b>${S.ord.map((s,i)=>`<div><i class="mpdot" style="background:${MPCOL[i][1]}"></i>${i+1}. ${esc(S.seats[s].n)} <span class="mu">· ${MPCOL[i][0]} · ${mpPosN(S.v,i,S.ord.indexOf(mpMySeat()))}</span></div>`).join('')}</div>`;return h+'</div>'}
+ if(S.ord.length)h+=`<div class="mpordr"><b>정해진 순서</b>${S.ord.map((s,i)=>`<div><i class="mpdot" style="background:${MPCOL[i][1]}"></i>${i+1}. ${esc(S.seats[s].n)} <span class="mu">· ${MPCOL[i][0]} · ${mpPosN(S.v,mpPosOf(S.v,i),mpPosOf(S.v,Math.max(0,S.ord.indexOf(mpMySeat()))))}</span></div>`).join('')}</div>`;return h+'</div>'}
 function mpInfoLobbyH(S,M){const I=VXI[S.v],link=M.code?location.origin+ROOT+'#'+M.code:'',emp=S.seats.filter(s=>!s.k).length;let h='';
  if(!M.local)h+=`<div class="card mproom"><b>방 정보</b>${M.host&&!M.open?'<div class="mu">서버에 방을 여는 중입니다...</div>':''}<div class="rcd"><span class="mu">방 코드</span><b>${esc(M.code)}</b></div><div class="rcb"><button class="g cbtn" data-a="cpy" data-k="방 코드" data-v="${esc(M.code)}">${IC.copy}<span class="cbl">코드 복사</span></button><button class="g cbtn" data-a="cpy" data-k="초대 링크" data-v="${esc(link)}">${IC.link}<span class="cbl">링크 복사</span></button></div><div class="mu">친구가 ${I.n} 페이지나 친선 게임에서 이 코드로 들어올 수 있어요.</div></div>`;
  h+=`<div class="card"><b>${S.ph==='order'?'순서 정하기':'대기실'}</b>`;
@@ -3806,6 +3806,8 @@ const mpHum=(S,g,B)=>B.pi.some(q=>g.pl[q]&&g.pl[q].al&&!mpIsBot(S,g,q));
 const mpAllC=M=>[...Object.values(M.conns||{}),...Object.values(M.sp||{}).map(x=>x.c)];
 const MPPOS3=['아래','오른쪽 위','왼쪽 위'];
 /* 위치 이름은 내가 보는 화면 기준 (보드는 항상 내 진영이 아래로 오도록 돌아가므로) */
+/* 순서(i)번째 사람의 진영: 3인은 아래 -> 왼쪽 위 -> 오른쪽 위로 시계 방향 */
+const mpPosOf=(v,i)=>v==='3p'?(3-i)%3:i;
 const mpPosN=(v,i,m)=>{const n=v==='3p'?3:4,r=(((i-(m>0?m:0))%n)+n)%n;return v==='3p'?MPPOS3[r]:MPPOS[r]};
 function mpChatMsg(M,x){if(x.sys)return{t:'vcx',sys:1,x:x.x};if(x.me){const si=mpMySeat();return{t:'vcx',n:(M.S.seats[si]&&M.S.seats[si].n)||'방장',s:si,x:x.x}}return{t:'vcx',n:x.n,s:x.s,x:x.x}}
 /* 관전 목록에 멀티 게임 올리기 (방장만, '내 게임 관전 허용'을 켠 경우) */
@@ -4212,15 +4214,15 @@ const VTD={
   {t:'탈락과 승리',x:'킹이 잡히거나, 체크메이트를 당하거나, 칩이 0이 되면 <b>탈락</b>하고 그 사람의 기물은 사라져요. 폰은 <b>8번째 줄</b>(보드 가운데를 넘은 줄)에 닿으면 퀸이 돼요. <b>마지막까지 살아남은 한 명</b>이 승리!',go:1},
   {t:'4인 체스 익히기 완료! 🎉',x:'다른 사람끼리 쇼다운을 하면 구경 창으로 볼 수 있어요. 이제 AI 3명과 직접 겨뤄 보세요!',end:1}]},
  '3p':{mp:1,setup:g=>{const B=g.bd[0],P=(q,o,k)=>{B.b[q]={o,k,m:k==='k'||k==='p'?0:1}};B.b=B.b.map(()=>null);
-   P(4,0,'k');P(27,0,'q');P(11,0,'p');P(12,0,'p');P(13,0,'p');P(36,1,'k');P(44,1,'p');P(68,2,'k');P(76,2,'p');P(75,2,'p');
-   let t=-1;for(const c of [41,32,59,50]){if(B.b[c])continue;B.b[c]={o:1,k:'n',m:1};if(mpLegal(g,B,0).some(m=>m[0]===27&&m[1]===c)){const q0=B.b[27],n0=B.b[c];B.b[c]=q0;B.b[27]=null;const ck=mpAtt(g,B,36,1);B.b[27]=q0;B.b[c]=n0;if(!ck){t=c;break}}B.b[c]=null}if(t<0){t=50;B.b[50]={o:1,k:'n',m:1}}
+   P(4,0,'k');P(27,0,'q');P(11,0,'p');P(12,0,'p');P(13,0,'p');P(68,1,'k');P(76,1,'p');P(36,2,'k');P(44,2,'p');P(43,2,'p');
+   let t=-1;for(const c of [73,82,64,91]){if(B.b[c])continue;B.b[c]={o:1,k:'n',m:1};if(mpLegal(g,B,0).some(m=>m[0]===27&&m[1]===c)){const q0=B.b[27],n0=B.b[c];B.b[c]=q0;B.b[27]=null;const ck=mpAtt(g,B,68,1);B.b[27]=q0;B.b[c]=n0;if(!ck){t=c;break}}B.b[c]=null}if(t<0){t=73;B.b[73]={o:1,k:'n',m:1}}
    VTU.x={t};vtHands(g,[[12,25,38,44],[24,36,42,1],[3,4,5,6]],[50,20,2,29],[])},
   S:()=>[
-  {t:'3인 체스에 오신 것을 환영해요',x:'육각형 보드(96칸)에서 세 명이 각자 싸우는 개인전이에요. 나는 <b>빨강</b>(아래)이고, 진영 바깥 테두리 색이 그 사람의 색이에요. (튜토리얼에서는 기물을 조금만 놓았어요)',go:1},
+  {t:'3인 체스에 오신 것을 환영해요',x:'육각형 보드(96칸)에서 세 명이 각자 싸우는 개인전이에요. 나는 <b>빨강</b>(아래)이고, 진영 바깥 테두리 색이 그 사람의 색이에요. 순서는 <b>빨강 → 파랑 → 노랑</b>, 시계 방향이에요. (튜토리얼에서는 기물을 조금만 놓았어요)',go:1},
   {t:'행마법 보기',x:'보드 왼쪽 위의 <b>행마법</b> 버튼을 누르면 기물이 어떻게 움직이는지 그림으로 볼 수 있어요. 내 진영 가운데 줄을 넘으면 길이 <b>다른 사람의 진영</b>으로 이어져요.',go:1,hl:()=>['#mpm .mphb']},
   {t:'내 차례',x:'가운데 쪽으로 <b>폰</b>을 한 칸 움직여 보세요.',mv:[0,13,21],done:()=>(vtB().n||0)>=1},
-  {t:'파랑의 차례',x:'파랑 AI가 수를 고르고 있어요...',ai:()=>vtMM(0,1,44,52),done:()=>vtB().t!==1},
-  {t:'노랑의 차례',x:'노랑 AI가 수를 고르고 있어요...',ai:()=>vtMM(0,2,76,84),done:()=>vtB().t===0},
+  {t:'파랑의 차례',x:'파랑 AI가 수를 고르고 있어요...',ai:()=>vtMM(0,1,76,84),done:()=>vtB().t!==1},
+  {t:'노랑의 차례',x:'노랑 AI가 수를 고르고 있어요...',ai:()=>vtMM(0,2,44,52),done:()=>vtB().t===0},
   {t:'다른 진영으로',x:'<b>퀸</b>으로 <b>파랑 진영의 나이트</b>를 잡아 보세요. 가운데를 지나면 길이 다른 사람 진영으로 이어져요.',mvf:()=>[0,27,VTU.x.t],done:()=>!!vtB().pend},
   {t:'손패 3장 고르기',x:'쇼다운은 공격자와 방어자 두 사람만 해요. <b>퀸</b>은 손패를 3장 골라요. <b>A 세 장</b>을 고른 뒤 <b>선택 확정</b>을 눌러 보세요.',cards:[12,25,38],btn:['mpok'],done:()=>vtMPh('pa')},
   {t:'AI가 카드를 고르는 중',x:'파랑 AI가 손패 2장을 고르고 있어요...',ai:()=>mpPick(vtG(),0,1,[24,36]),done:()=>vtMPh('pd')},
