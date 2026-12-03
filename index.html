@@ -1481,6 +1481,18 @@ body.mpfit .mpbw.big .mppk{padding:3px 7px 7px 3px;margin:-3px -7px -7px 7px;ove
 .mpbw.sm .mpwbn{padding:8px 0}
 .mpbw.sm .mpwbn b{font-size:clamp(20px,4vw,30px)}
 .mpbw.sm .mpwbn span{font-size:11px}
+.vit.vxgot{animation:vxgot 1.1s ease-in-out 3}
+@keyframes vxgot{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--g) 0%,transparent)}50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--g) 55%,transparent)}}
+@media(prefers-reduced-motion:reduce){.vit.vxgot{animation:none;outline:2px solid var(--g)}}
+/* 쇼다운 창·모달: 실제로 보이는 화면 높이에 맞춤 (휴대폰 주소창이 나와도 위·아래가 잘리지 않게) */
+.modal{align-items:safe center!important}
+#sd>div{max-height:100%!important}
+.modal>div{max-height:min(100%,900px)!important}
+/* ===== 사이트 전체 줄바꿈: 한글은 낱말 단위로 줄바꿈하고, 마지막 줄에 한두 글자만 남지 않게 ===== */
+body{word-break:keep-all;overflow-wrap:break-word;text-wrap:pretty}
+button,h1,h2,h3,h4,.cht,.sdln,.vxtag,.pgt h2,.mxh,th{text-wrap:balance}
+td,code,.c,.fc,input,textarea,.mvl,.mvt,.ntt td{word-break:normal}
+a[href]{overflow-wrap:anywhere}
 </style>
 </head><body class="fit">
 <header><span class="logo" data-a="home"><img id="lg" src="data:image/png;base64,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" alt=""><span class="lgw">Texas Chess</span></span><span class="mu hm">체스 × 포커</span><span id="hauth" style="margin-left:auto;display:flex;gap:6px;align-items:center"></span><button class="mnb" data-a="menu" title="메뉴" aria-label="메뉴"><span class="lgt"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.1"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></g></svg>메뉴</span><span class="sht"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.1"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></g></svg></span></button><button data-a="rules"><span class="lgt">규칙·족보</span><span class="sht">규칙</span></button><button data-a="set" title="설정" aria-label="설정"><span class="lgt">설정</span><span class="sht"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="16" cy="7" r="2.4" fill="currentColor"/><circle cx="8" cy="17" r="2.4" fill="currentColor"/></svg></span></button><img id="hav" class="av" data-a="prof" alt="프로필" title="프로필"></header>
@@ -2983,42 +2995,42 @@ const VXIT={
  steal:['🧲','카드 뺏기',1,'sd','i1','상대 손패 중 무작위 1장을, 내가 고른 내 손패 1장과 맞바꿉니다.'],
  cm5:['🔢','바닥패 +1',2,'sd','i1','이번 쇼다운에서 나만 바닥패를 5장 씁니다. (나만 쓰는 바닥패 1장 추가)'],
  bonus:['👑','족보 보너스',0,'sd','i1','이번 쇼다운에서 플러시 이상을 만들면 팟에 7칩이 추가됩니다.'],
- peek2:['👁','바닥패 엿보기',1,'sd','i1','공개되기 전에 바닥패 2장을 미리 봅니다.'],
+ peek2:['👁️','바닥패 엿보기',1,'sd','i1','공개되기 전에 바닥패 2장을 미리 봅니다.'],
  redraw:['🔄','손패 교체',1,'sd','i1','내 손패 1장을 골라 버리고 새로 뽑습니다.'],
  joker:['🃏','조커',4,'sd','i1','이번 쇼다운에서 아무 카드나 될 수 있는 와일드카드 1장을 추가로 씁니다. (자동으로 가장 좋은 카드가 됨)'],
- tpress:['⏱','시간 압박',0,'sd','i1','상대의 쇼다운 제한 시간을 15초에서 5초로 줄입니다. (온라인 전용)'],
+ tpress:['⏱️','시간 압박',0,'sd','i1','상대의 쇼다운 제한 시간을 15초에서 5초로 줄입니다. (온라인 전용)'],
  seal:['🔒','봉인',1,'sd','i12','이번 쇼다운에서 상대는 더 이상 아이템을 쓸 수 없습니다.'],
- spy:['🕵','상대 카드 엿보기',1,'sd','i12','상대 카드 1장을 봅니다. (공개 전: 상대 손패 중 1장, 공개 후: 상대가 낸 카드 중 1장)'],
- reroll:['🌀','바닥패 바꾸기',0,'sd','i12','바닥패 1장을 덱에서 새로 뽑은 카드로 바꿉니다. 공개 전에 쓰면 뒷면인 채로 골라서 바꿉니다. (양쪽 모두 영향)'],
- suit:['♠','무늬 바꾸기',3,'sd','i12','내 카드 1장의 무늬를 원하는 무늬로 바꿉니다. (공개 전: 내 손패, 공개 후: 내가 낸 카드)'],
+ spy:['🕵️','상대 카드 엿보기',1,'sd','i12','상대 카드 1장을 봅니다. (공개 전: 상대 손패 중 1장, 공개 후: 상대가 낸 카드 중 1장)'],
+ reroll:['🔃','바닥패 바꾸기',0,'sd','i12','바닥패 1장을 덱에서 새로 뽑은 카드로 바꿉니다. 공개 전에 쓰면 뒷면인 채로 골라서 바꿉니다. (양쪽 모두 영향)'],
+ suit:['♠️','무늬 바꾸기',3,'sd','i12','내 카드 1장의 무늬를 원하는 무늬로 바꿉니다. (공개 전: 내 손패, 공개 후: 내가 낸 카드)'],
  num:['➕','숫자 ±1',2,'sd','i12','내 카드 1장의 숫자를 1 올리거나 내립니다. (공개 전: 내 손패, 공개 후: 내가 낸 카드)'],
  wall:['🧱','벽 세우기',0,'ch','t','빈칸 하나를 3턴 동안 막아서 아무도 지나가거나 들어갈 수 없게 합니다.'],
  swap:['🏃','변경',1,'ch','t','상대에게 공격받고 있는 내 기물 하나를 나의 다른 기물과 자리를 바꿉니다.'],
- promo:['🎖','진급',3,'ch','t','내 폰 하나를 즉시 나이트나 비숍으로 바꿉니다.'],
- taunt:['🧭','도발',2,'ch','t','내 기물 하나를 지정하면, 상대는 다음 턴에 그 기물을 잡을 수 있을 때 반드시 그 기물을 공격해야 합니다.'],
+ promo:['🎖️','진급',3,'ch','t','내 폰 하나를 즉시 나이트나 비숍으로 바꿉니다.'],
+ taunt:['😤','도발',2,'ch','t','내 기물 하나를 지정하면, 상대는 다음 턴에 그 기물을 잡을 수 있을 때 반드시 그 기물을 공격해야 합니다.'],
  mine:['💣','지뢰',4,'ch','t','빈칸에 몰래 설치합니다. 상대 기물이 밟으면 쇼다운 없이 그 기물이 제거됩니다. (킹 제외, 상대에게 안 보임)'],
- portal:['🌉','포털',1,'ch','t','빈칸 두 개를 연결합니다. 내 기물이 한쪽에 들어가면 반대쪽으로 나옵니다. (5턴 유지, 내 기물만)'],
+ portal:['🌀','포털',1,'ch','t','빈칸 두 개를 연결합니다. 내 기물이 한쪽에 들어가면 반대쪽으로 나옵니다. (5턴 유지, 내 기물만)'],
  clone:['👥','분신',0,'ch','t','내 폰 하나를 골라, 바로 옆 빈칸에 폰을 하나 더 만듭니다.'],
- trap:['🕳','함정 칸',0,'ch','t','지정한 빈칸에 들어온 상대 기물은 2턴 동안 움직일 수 없습니다. (킹 제외)'],
- shield:['🛡','방패',2,'ch','t','내 기물 하나에 씌우면, 그 기물이 걸린 쇼다운에서 져도 1번은 잡히지 않습니다.'],
- freeze:['❄','얼리기',0,'ch','t','상대 기물 하나(킹 제외)를 1턴 동안 움직이지 못하게 합니다.'],
+ trap:['🕳️','함정 칸',0,'ch','t','지정한 빈칸에 들어온 상대 기물은 2턴 동안 움직일 수 없습니다. (킹 제외, 상대에게 안 보임)'],
+ shield:['🛡️','방패',2,'ch','t','내 기물 하나에 씌우면, 그 기물이 걸린 쇼다운에서 져도 1번은 잡히지 않습니다.'],
+ freeze:['❄️','얼리기',0,'ch','t','상대 기물 하나(킹 제외)를 1턴 동안 움직이지 못하게 합니다.'],
  double:['⚡','두 번 이동',3,'ch','t','이번 턴에 두 번 움직입니다. 두 번째 이동으로는 포획과 체크를 할 수 없습니다.'],
  swap2:['🔁','자리 바꾸기',1,'ch','t','내 기물 두 개(킹 제외)의 위치를 서로 바꿉니다.'],
  revive:['✨','부활',3,'ch','t','잡힌 내 기물 하나를 원래 시작 칸에 되살립니다. (그 칸이 비어 있을 때만, 퀸 제외)'],
  jump:['🐴','점프',0,'ch','t','내 기물 하나가 이번 턴에만 다른 기물을 뛰어넘어 움직일 수 있습니다.'],
- fogx:['🌫','안개',1,'ch','t','2턴 동안 상대 화면에서 내 기물 하나의 위치를 숨깁니다.'],
- peace:['🏦','평화 선물',0,'cp','t','지금부터 3턴 동안 아무 기물도 잡히지 않으면 내 칩이 5개 늘어납니다.'],
- allin:['💸','올인 방어',1,'cp','i12','이번 쇼다운에서 상대가 올릴 수 있는 칩 상한을 5로 제한합니다. (내가 방어자일 때)'],
+ fogx:['🌫️','안개',1,'ch','t','2턴 동안 상대 화면에서 내 기물 하나의 위치를 숨깁니다.'],
+ peace:['🕊️','평화 선물',0,'cp','t','지금부터 3턴 동안 아무 기물도 잡히지 않으면 내 칩이 5개 늘어납니다.'],
+ allin:['🛑','올인 방어',1,'cp','i12','이번 쇼다운에서 상대가 올릴 수 있는 칩 상한을 5로 제한합니다. (내가 방어자일 때)'],
  coin:['🪙','동전 던지기',0,'cp','t','50% 확률로 칩 +4, 50% 확률로 칩 -2.'],
- tax:['🤝','세금',0,'cp','t','다음 쇼다운 3번 동안, 상대가 이길 때마다 상대 칩 1개가 나에게 옵니다.'],
- insure:['🧯','보험',1,'cp','i12','이번 쇼다운에서 지면 잃는 칩의 절반만 잃습니다. (홀수면 1을 빼고 나눔)'],
+ tax:['🧾','세금',0,'cp','t','다음 쇼다운 3번 동안, 상대가 이길 때마다 상대 칩 1개가 나에게 옵니다.'],
+ insure:['☂️','보험',1,'cp','i12','이번 쇼다운에서 지면 잃는 칩의 절반만 잃습니다. (홀수면 1을 빼고 나눔)'],
  dbl:['💰','더블',2,'cp','i12','이번 쇼다운의 팟이 2배가 됩니다.'],
  ante:['🎫','앤티 면제',0,'cp','i12','이번 쇼다운에서 앤티를 내지 않습니다. (이미 낸 앤티를 돌려받음)'],
- pick:['🤏','소매치기',0,'cp','t','상대 칩 2개를 가져옵니다.'],
- chaos:['🌪','혼돈',0,'sp','t','양쪽 모두 무작위 아이템을 1개씩 받습니다.'],
- dmz:['🔄','비무장 지대',1,'sp','t','다음 3턴 동안 양쪽 모두 아이템을 쓸 수 없습니다.'],
+ pick:['👛','소매치기',0,'cp','t','상대 칩 2개를 가져옵니다.'],
+ chaos:['🌪️','혼돈',0,'sp','t','양쪽 모두 무작위 아이템을 1개씩 받습니다.'],
+ dmz:['⛔','비무장 지대',1,'sp','t','다음 3턴 동안 양쪽 모두 아이템을 쓸 수 없습니다.'],
  ipeek:['👁‍🗨','아이템 엿보기',0,'sp','t','상대가 가진 아이템 목록을 봅니다.'],
- istl:['🎁','훔치기',2,'sp','t','상대 아이템 1개를 무작위로 가져옵니다.'],
+ istl:['🥷','훔치기',2,'sp','t','상대 아이템 1개를 무작위로 가져옵니다.'],
  tthief:['⏳','시간 도둑',1,'sp','t','상대 체스 시계에서 1분을 내 시계로 옮깁니다. (온라인 전용)']
 };
 const VXW={i1:'쇼다운 시작 직후 (바닥패 공개 전)',i2:'바닥패 공개 직후 (레이즈 전)',i12:'쇼다운 아이템 시간 (공개 전·후 모두)',t:'내 차례 (기물을 움직이기 전)'};
@@ -3042,7 +3054,7 @@ function vxSetup(g,v){const G0=G;G=g;g.vr=v;g.vx={};
 const vxAt=(a,q)=>(a||[]).some(e=>e.q===q);
 const vxWallAt=q=>!!(G&&G.vx&&vxAt(G.vx.wall,q));
 const vxPortalAt=q=>!!(G&&G.vx&&(G.vx.portal||[]).some(p=>p.a===q||p.b===q));
-function vxEmpty(q,s){const X=G.vx;return q>=0&&q<64&&G.bd[q]==='.'&&!vxAt(X.wall,q)&&!(X.box||[]).includes(q)&&!vxPortalAt(q)&&!vxAt(X.trap,q)&&!(X.mine||[]).some(m=>m.q===q&&m.o===s)}
+function vxEmpty(q,s){const X=G.vx;return q>=0&&q<64&&G.bd[q]==='.'&&!vxAt(X.wall,q)&&!(X.box||[]).includes(q)&&!vxPortalAt(q)&&!(X.trap||[]).some(t=>t.q===q&&(!s||t.o===s))&&!(X.mine||[]).some(m=>m.q===q&&m.o===s)}
 /* 이 수와 함께 쓴 아이템을 기보에 기록 (기보에서는 아이템 버튼 모양으로 보여 줌) */
 function vxNote(e){const X=G&&G.vx;if(!e||!X||!Array.isArray(X.ul)||!X.ul.length)return;const l=X.ul.filter(u=>u&&VXIT[u.k]).map(u=>({s:u.s==='b'?'b':'w',k:u.k}));X.ul=[];if(l.length)e.ik=l}
 function vxEv(s,x){const X=G.vx;if(!X)return;vxArr(X,'ev').push({s,x,id:rndHex(3)});if(X.ev.length>8)X.ev.splice(0,X.ev.length-8);G.log=x}
@@ -3104,17 +3116,17 @@ function vxResolve(fold){const P=G.pend,X=vxN()||{},it=G.vr==='item',I=(it&&P.ix
   if(!fold)[[P.a,A],[P.e,D]].forEach(([s,h])=>{if((I.bon||'').includes(s)&&h&&h[0]>=5){P.pot+=7;vn.push('👑 족보 보너스: '+NM[s]+' '+CN[h[0]]+' → 팟 +7칩')}});
   if(I.dbl){const m=Math.pow(2,I.dbl);vn.push('💰 더블: 팟 '+P.pot+' → '+P.pot*m+'칩');P.pot*=m}}
  let pot=P.pot;
- if(it&&(I.ins||'').includes(los)){const put=Math.max(0,P.c0[los]-G.chips[los]),lose=Math.floor(put/2),back=Math.min(pot,put-lose);if(back>0){G.chips[los]+=back;pot-=back;vn.push('🧯 보험: '+NM[los]+'이 '+back+'칩을 돌려받았습니다')}}
+ if(it&&(I.ins||'').includes(los)){const put=Math.max(0,P.c0[los]-G.chips[los]),lose=Math.floor(put/2),back=Math.min(pot,put-lose);if(back>0){G.chips[los]+=back;pot-=back;vn.push('☂️ 보험: '+NM[los]+'이 '+back+'칩을 돌려받았습니다')}}
  G.chips[win]+=pot;
  let aw=aw0;if(it&&aw0){const si=X.shd.findIndex(z=>z.q===dsq&&z.o===P.e);if(si>=0){X.shd.splice(si,1);aw=false;vn.push('🛡 방패: '+NM[P.e]+' '+vxPn(G.bd[dsq])+'이(가) 잡히지 않고 버텼습니다')}}
- if(it){X.tax=X.tax.filter(e=>{e.n--;if(win!==e.o&&G.chips[win]>0){G.chips[win]--;G.chips[e.o]++;vn.push('🤝 세금: '+NM[win]+' → '+NM[e.o]+' 1칩')}return e.n>0});
+ if(it){X.tax=X.tax.filter(e=>{e.n--;if(win!==e.o&&G.chips[win]>0){G.chips[win]--;G.chips[e.o]++;vn.push('🧾 세금: '+NM[win]+' → '+NM[e.o]+' 1칩')}return e.n>0});
   const ni=vxRand();if(ni){X.it[los].push(ni);vn.push('🎁 '+NM[los]+'이 쇼다운에서 져서 아이템 1개를 얻었습니다')}}
  G.h[P.a]=G.h[P.a].filter(x=>!P.pa.includes(x));G.h[P.e]=G.h[P.e].filter(x=>!P.pd.includes(x));
  const dp=ep?(P.a=='w'?'p':'P'):G.bd[P.d];
  G.last={s:P.s,d:P.d,pa:ea.show,pd:ed.show,cm:P.cm,a:P.a,e:P.e,ap:G.bd[P.s],dp,aw,tie:0,tb:tb?1:0,fold:fold?1:0,An:hName(A),Dn:hName(D),mt:P.mv&&P.mv.b?String(P.mv.b).slice(0,12):'',pot:P.pot,win,net:{w:G.chips.w-P.c0.w,b:G.chips.b-P.c0.b},id:Math.random(),vn};
  G.log=(fold?'방어자 폴드':NM[P.a]+' '+hName(A)+' vs '+NM[P.e]+' '+hName(D)+(tb?' (무늬로 결정)':''))+' → '+(aw?'기물 포획 성공':'공격 실패, 기물 복귀')+' (팟 '+P.pot+' → '+NM[win]+')';
  if(aw){const cp=dp.toLowerCase();if(G.vr==='zh'){const prm=X.pr.includes(dsq);X.pk[P.a].push(prm||kcap?'p':cp)}
-  G.cap[P.a].push(cp);vxTrackMove(P.s,P.d);upd(P.s,P.d);G.bd=mk(G.bd,P.s,P.d,P.pr);if(it&&X.pg.length){X.pg=[];vn.push('🏦 기물이 잡혀서 평화 선물이 사라졌습니다')}}
+  G.cap[P.a].push(cp);vxTrackMove(P.s,P.d);upd(P.s,P.d);G.bd=mk(G.bd,P.s,P.d,P.pr);if(it&&X.pg.length){X.pg=[];vn.push('🕊️ 기물이 잡혀서 평화 선물이 사라졌습니다')}}
  else{G.ep=-1;G.lm=[]}
  {const e2=P.mv;if(e2){e2.t=aw?(kcap?e2.b+'#':e2.b+e2.x):e2.b;e2.sd={r:fold?'폴드':aw0?'승':'패',a:hName(A),d:hName(D),L:JSON.parse(JSON.stringify(G.last))};vxNote(e2);G.mv.push(e2)}}
  G.pend=null;if(aw&&kcap){G.lm=[P.s,P.d];['w','b'].forEach(q=>{while(G.h[q].length<4)G.h[q].push(draw())});fin(P.a,NM[P.a]+' 승리! (킹 포획)')}else vxEndTurn()}
@@ -3134,19 +3146,19 @@ function vxEndTurn(){const X=vxN()||{},pv=G.t,it=G.vr==='item';
 /* 도착한 칸의 효과: 포털 → 상자 → 지뢰 → 함정 */
 function vxArrive(){const X=G.vx;if(!G.lm||G.lm.length<2)return;let d=G.lm[1];const c=G.bd[d];if(!c||c==='.')return;const t=own(c,'w')?'w':'b',k=c.toLowerCase();
  const pt=X.portal.find(p=>p.o===t&&(p.a===d||p.b===d));
- if(pt){const q=pt.a===d?pt.b:pt.a;if(G.bd[q]==='.'&&!vxAt(X.wall,q)&&!(k==='p'&&(q<8||q>55))){const b=G.bd.split('');b[q]=b[d];b[d]='.';G.bd=b.join('');vxMoveTrack(d,q);G.lm=[G.lm[0],q];G.ep=-1;vxEv(t,'🌉 포털: '+NM[t]+' '+vxPn(c)+' '+vxSq(d)+' → '+vxSq(q));d=q}}
+ if(pt){const q=pt.a===d?pt.b:pt.a;if(G.bd[q]==='.'&&!vxAt(X.wall,q)&&!(k==='p'&&(q<8||q>55))){const b=G.bd.split('');b[q]=b[d];b[d]='.';G.bd=b.join('');vxMoveTrack(d,q);G.lm=[G.lm[0],q];G.ep=-1;vxEv(t,'🌀 포털: '+NM[t]+' '+vxPn(c)+' '+vxSq(d)+' → '+vxSq(q));d=q}}
  const bi=X.box.indexOf(d);if(bi>=0){X.box.splice(bi,1);const ni=vxRand();if(ni)X.it[t].push(ni);vxEv(t,'🎁 '+NM[t]+'이 상자에서 아이템을 얻었습니다')}
  const mi=X.mine.findIndex(m=>m.q===d&&m.o!==t);if(mi>=0&&k!=='k'){const mo=X.mine[mi].o;X.mine.splice(mi,1);vxRemoveAt(d);G.bd=G.bd.slice(0,d)+'.'+G.bd.slice(d+1);G.cap[mo].push(k);if(X.pg.length)X.pg=[];vxEv(mo,'💣 지뢰 폭발! '+NM[t]+' '+vxPn(c)+'이(가) '+vxSq(d)+'에서 제거되었습니다');return}
  const ti=X.trap.findIndex(p=>p.q===d&&p.o!==t);if(ti>=0&&k!=='k'){X.trap.splice(ti,1);X.frz.push({q:d,t:5});vxEv(oth(t),'🕳 함정! '+NM[t]+' '+vxPn(c)+'이(가) 2턴 동안 움직일 수 없습니다')}}
 /* 한 수가 끝날 때마다: 효과 시간 줄이기 · 평화 선물 · 상자 생성 (10수마다) */
 function vxTick(pv){const X=G.vx;X.ply=(X.ply||0)+1;if(X.ur&&typeof X.ur==='object')X.ur[oth(pv)]=[];const dec=a=>a.filter(e=>--e.t>0);
  X.wall=dec(X.wall);X.portal=dec(X.portal);X.frz=dec(X.frz);X.fog=dec(X.fog);if(X.tt&&--X.tt.t<=0)X.tt=null;if(X.jp&&X.jp.o===pv)X.jp=null;if(X.dmz>0)X.dmz--;
- X.pg=X.pg.filter(e=>{if(--e.t<=0){G.chips[e.o]+=5;vxEv(e.o,'🏦 평화 선물: 3턴 동안 아무것도 잡히지 않아 '+NM[e.o]+' 칩 +5');return false}return true});
+ X.pg=X.pg.filter(e=>{if(--e.t<=0){G.chips[e.o]+=5;vxEv(e.o,'🕊️ 평화 선물: 3턴 동안 아무것도 잡히지 않아 '+NM[e.o]+' 칩 +5');return false}return true});
  ['w','b'].forEach(s=>{const v=X.pv&&X.pv[s];if(v&&--v.t<=0)X.pv[s]=null});
  if(--X.nb<=0){X.nb=10;if(X.box.length<3){const c=[];for(let q=16;q<48;q++)if(vxEmpty(q,'')&&!X.mine.some(m=>m.q===q))c.push(q);if(c.length){const q=c[Math.random()*c.length|0];X.box.push(q);vxEv('','🎁 '+vxSq(q)+'에 아이템 상자가 나타났습니다!')}}}}
 /* ================= 아이템 사용 ================= */
 function vxCan(s,k){const X=vxN(),d=VXIT[k];if(!X||!d||G.vr!=='item')return'사용할 수 없습니다.';if(G.over)return'게임이 끝났습니다.';
- if(X.dmz>0)return'🔄 비무장 지대: '+Math.ceil(X.dmz/2)+'턴 동안 아이템을 쓸 수 없습니다.';
+ if(X.dmz>0)return'⛔ 비무장 지대: '+Math.ceil(X.dmz/2)+'턴 동안 아이템을 쓸 수 없습니다.';
  if((k==='tpress'||k==='tthief')&&!G.clk)return'온라인 대전에서만 쓸 수 있는 아이템입니다.';
  const P=G.pend,w=d[4];
  if(w==='t'){if(P)return'쇼다운 중에는 쓸 수 없습니다. ('+VXW.t+')';if(G.t!==s)return'내 차례에만 쓸 수 있습니다.';return''}
@@ -3205,7 +3217,7 @@ function vxUse(s,u,a){const X=vxN();if(!X)return'아이템전이 아닙니다.';
   case'mine':X.mine.push({q:a[0],o:s});msg=NM[s]+' 💣 지뢰를 어딘가에 몰래 묻었습니다';break;
   case'portal':X.portal.push({a:a[0],b:a[1],o:s,t:10});msg+=' ('+vxSq(a[0])+' ⇄ '+vxSq(a[1])+')';break;
   case'clone':G.bd=G.bd.slice(0,a[1])+(s=='w'?'P':'p')+G.bd.slice(a[1]+1);msg+=' ('+vxSq(a[1])+')';break;
-  case'trap':X.trap.push({q:a[0],o:s});msg+=' ('+vxSq(a[0])+')';break;
+  case'trap':X.trap.push({q:a[0],o:s});msg=NM[s]+' 🕳 함정을 어딘가에 몰래 설치했습니다';break;
   case'shield':X.shd.push({q:a[0],o:s});msg+=' ('+vxSq(a[0])+' '+vxPn(G.bd[a[0]])+')';break;
   case'freeze':X.frz.push({q:a[0],t:2});msg+=' ('+vxSq(a[0])+' '+vxPn(G.bd[a[0]])+')';break;
   case'double':if(X.dm)return'이미 두 번 이동 중입니다.';X.dm={o:s,st:1};break;
@@ -3258,7 +3270,7 @@ function vxUse(s,u,a){const X=vxN();if(!X)return'아이템전이 아닙니다.';
 {const f=phT;phT=function(P){f(P);if(G&&G.vr==='item'&&P&&P.ix&&P.ix.tp&&P.dl!=null){const ac=P.ph==='pa'||P.ph==='ra'?P.a:P.ph==='pd'||P.ph==='pk'||P.ph==='ca'?P.e:'';if(ac&&P.ix.tp.includes(ac))P.dl=5000}}}
 {const f=autoAct;autoAct=function(P){if(G&&G.vr==='item'&&P&&(P.ph==='i1'||P.ph==='i2')){P.rdy=P.a+P.e;vxAdvance();G.log='아이템 시간이 끝났습니다.';push();return}return f(P)}}
 {const f=gview;gview=function(){const g=f();if(!G||!G.vr||!g.vx)return g;const hs=G.hs,gs=oth(hs);
- if(G.vr==='item'){vxN();const X=g.vx;X.it[hs]=(G.vx.it[hs]||[]).map(()=>({k:'?',u:''}));X.mine=(G.vx.mine||[]).filter(m=>m.o===gs).map(m=>({q:m.q,o:m.o}));
+ if(G.vr==='item'){vxN();const X=g.vx;X.it[hs]=(G.vx.it[hs]||[]).map(()=>({k:'?',u:''}));X.mine=(G.vx.mine||[]).filter(m=>m.o===gs).map(m=>({q:m.q,o:m.o}));X.trap=(G.vx.trap||[]).filter(t=>t.o===gs).map(t=>({q:t.q,o:t.o}));
   const RP=G.pend,P2=g.pend;if(RP&&P2){const I=RP.ix||{},open=RP.ph==='ra'||RP.ph==='ca'||RP.ph==='i2';
    if(RP.ph==='i1'){const bp=(gs==RP.a?G.bd[RP.s]:G.bd[RP.d]).toLowerCase()=='r',p2=(I.pk2||'').includes(gs);P2.cm=RP.cm.map((x,i)=>(bp&&i==0)||(p2&&i<2)?x:-1)}
    else if(RP.ph==='pa'||RP.ph==='pd'||RP.ph==='pk'){if((I.pk2||'').includes(gs))[0,1].forEach(i=>{if(i<RP.cm.length)P2.cm[i]=RP.cm[i]})}
@@ -3314,13 +3326,13 @@ function vxAiPick(B,L,deep){const st={cr:G.cr,ep:G.ep};const kc=L.find(m=>m[0]<6
 /* ================= 변형 체스: 게임 화면 ================= */
 function vxItemBtn(x,v,spec){const d=VXIT[x.k];if(!d)return'';const ok=!spec&&!vxCan(v,x.k);return`<button class="vit vg${d[2]}${ok?'':' off'}" data-a="vit" data-u="${esc(x.u)}" data-it="${x.k}"><i>${d[0]}</i><span>${d[1]}</span></button>`}
 function vxFxList(X,v){const o=[];
- if(X.dm)o.push('⚡ '+NM[X.dm.o]+' 두 번 이동'+(X.dm.st===2?' (두 번째)':''));if(X.tt)o.push('🧭 도발: '+NM[oth(X.tt.o)]+'은 '+vxSq(X.tt.q)+' 공격 필수');if(X.jp)o.push('🐴 점프 '+vxSq(X.jp.q));
- X.wall.forEach(w=>o.push('🧱 '+vxSq(w.q)+' · '+Math.ceil(w.t/2)+'턴'));X.portal.forEach(p=>o.push('🌉 '+(p.o===v?'내':'상대')+' 포털 '+vxSq(p.a)+'⇄'+vxSq(p.b)+' · '+Math.ceil(p.t/2)+'턴'));
- X.trap.forEach(p=>o.push('🕳 '+(p.o===v?'내':'상대')+' 함정 '+vxSq(p.q)));X.mine.filter(m=>m.o===v).forEach(m=>o.push('💣 내 지뢰 '+vxSq(m.q)));
+ if(X.dm)o.push('⚡ '+NM[X.dm.o]+' 두 번 이동'+(X.dm.st===2?' (두 번째)':''));if(X.tt)o.push('😤 도발: '+NM[oth(X.tt.o)]+'은 '+vxSq(X.tt.q)+' 공격 필수');if(X.jp)o.push('🐴 점프 '+vxSq(X.jp.q));
+ X.wall.forEach(w=>o.push('🧱 '+vxSq(w.q)+' · '+Math.ceil(w.t/2)+'턴'));X.portal.forEach(p=>o.push('🌀 '+(p.o===v?'내':'상대')+' 포털 '+vxSq(p.a)+'⇄'+vxSq(p.b)+' · '+Math.ceil(p.t/2)+'턴'));
+ X.trap.filter(p=>p.o===v||!me||mode==='spec').forEach(p=>o.push('🕳 '+(p.o===v?'내':NM[p.o])+' 함정 '+vxSq(p.q)));X.mine.filter(m=>m.o===v).forEach(m=>o.push('💣 내 지뢰 '+vxSq(m.q)));
  X.frz.forEach(f=>o.push('❄ '+vxSq(f.q)+' 얼음'));X.shd.forEach(z=>o.push('🛡 '+NM[z.o]+' '+vxSq(z.q)));X.fog.filter(f=>f.o===v).forEach(f=>o.push('🌫 숨김 '+vxSq(f.q)+' · '+Math.ceil(f.t/2)+'턴'));
- X.pg.forEach(p=>o.push('🏦 '+NM[p.o]+' 평화 선물 · '+Math.ceil(p.t/2)+'턴'));X.tax.forEach(t=>o.push('🤝 '+NM[t.o]+' 세금 · '+t.n+'번'));return o}
+ X.pg.forEach(p=>o.push('🕊️ '+NM[p.o]+' 평화 선물 · '+Math.ceil(p.t/2)+'턴'));X.tax.forEach(t=>o.push('🧾 '+NM[t.o]+' 세금 · '+t.n+'번'));return o}
 function vxItemsH(X,v,e){const spec=!me||mode==='spec';let h='';
- if(X.dmz>0)h+=`<div class="vxwarn">🔄 비무장 지대 · ${Math.ceil(X.dmz/2)}턴 동안 아이템을 쓸 수 없습니다</div>`;
+ if(X.dmz>0)h+=`<div class="vxwarn">⛔ 비무장 지대 · ${Math.ceil(X.dmz/2)}턴 동안 아이템을 쓸 수 없습니다</div>`;
  const cats=(side,live)=>{const a0=X.it[side]||[];return'<div class="vxcats">'+VXC.map(([c,n])=>{const a=a0.filter(x=>x&&VXIT[x.k]&&VXIT[x.k][3]===c);return`<div class="vxcat"><div class="vxct"><b>${n}</b><span>${a.length}</span></div><div class="vxil">${a.length?a.map(x=>vxItemBtn(x,side,!live)).join(''):'<span class="vxno">없음</span>'}</div></div>`}).join('')+'</div>'};
  if(spec)h+=`<div class="vxsub">백 아이템</div>${cats('w',0)}<div class="vxsub">흑 아이템</div>${cats('b',0)}`;else h+=cats(v,1);
  const fx=vxFxList(X,v);if(fx.length)h+=`<div class="vxfx">${fx.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`;
@@ -3350,10 +3362,10 @@ function vxBoardDeco(X){const bd=$('#bd');if(!bd)return;const v=me||'w',spec=!me
   if(it){let c='';const k=[];
    if(vxAt(X.wall,i)){el.classList.add('vwall');const w=X.wall.find(z=>z.q===i);c=`<i class="vxb vxbc" data-tip="🧱 벽: 아무도 지나가거나 들어올 수 없는 칸입니다. (${Math.ceil(w.t/2)}턴 남음)">🧱</i>`}
    else if(X.box.includes(i)&&G.bd[i]==='.')c=`<i class="vxb vxbc vxbox" data-tip="🎁 아이템 상자: 기물을 이 칸에 도착시키면 그 기물의 주인이 아이템 1개를 얻습니다."><img src="${VXGIFT}" alt="아이템 상자" draggable="false"></i>`;
-   const pt=X.portal.find(p=>p.a===i||p.b===i);if(pt)k.push(['🌉',`🌉 ${spec?NM[pt.o]:pt.o===v?'내':'상대'} 포털: ${vxSq(pt.a)} ⇄ ${vxSq(pt.b)} · 포털 주인의 기물만 반대쪽으로 나옵니다. (${Math.ceil(pt.t/2)}턴 남음)`]);
-   const tp=X.trap.find(p=>p.q===i);if(tp)k.push(['🕳',`🕳 ${spec?NM[tp.o]:tp.o===v?'내':'상대'} 함정: 상대 기물이 들어오면 2턴 동안 움직이지 못합니다. (킹 제외)`]);
+   const pt=X.portal.find(p=>p.a===i||p.b===i);if(pt)k.push(['🌀',`🌀 ${spec?NM[pt.o]:pt.o===v?'내':'상대'} 포털: ${vxSq(pt.a)} ⇄ ${vxSq(pt.b)} · 포털 주인의 기물만 반대쪽으로 나옵니다. (${Math.ceil(pt.t/2)}턴 남음)`]);
+   const tp=X.trap.find(p=>p.q===i&&(spec||p.o===v));if(tp)k.push(['🕳',`🕳 ${spec?NM[tp.o]:'내'} 함정: 상대 기물이 들어오면 2턴 동안 움직이지 못합니다. (킹 제외) 상대에게는 보이지 않아요.`]);
    const mn=X.mine.find(m=>m.q===i&&(spec||m.o===v));if(mn)k.push(['💣',`💣 ${spec?NM[mn.o]:'내'} 지뢰: 상대 기물(킹 제외)이 밟으면 쇼다운 없이 제거됩니다. 상대에게는 보이지 않아요.`]);
-   if(G.bd[i]!=='.'&&!hid.has(i)){const fz=X.frz.find(f=>f.q===i);if(fz)k.push(['❄',`❄ 얼음: 이 기물은 지금 움직일 수 없습니다. (${Math.ceil(fz.t/2)}턴 남음)`]);const sh=X.shd.find(z=>z.q===i);if(sh)k.push(['🛡',`🛡 방패 (${NM[sh.o]}이 씌움): 이 기물이 걸린 쇼다운에서 져도 1번은 잡히지 않습니다.`]);const fg=X.fog.find(f=>f.q===i&&(spec||f.o===v));if(fg)k.push(['🌫',`🌫 안개: 상대 화면에서 이 기물이 숨겨져 있습니다. (${Math.ceil(fg.t/2)}턴 남음)`]);if(X.tt&&X.tt.q===i)k.push(['🧭',`🧭 도발: ${NM[oth(X.tt.o)]}은 이번 턴에 이 기물을 잡을 수 있으면 반드시 공격해야 합니다.`]);if(X.jp&&X.jp.q===i)k.push(['🐴','🐴 점프: 이번 턴에 다른 기물을 뛰어넘어 움직일 수 있습니다.'])}
+   if(G.bd[i]!=='.'&&!hid.has(i)){const fz=X.frz.find(f=>f.q===i);if(fz)k.push(['❄',`❄ 얼음: 이 기물은 지금 움직일 수 없습니다. (${Math.ceil(fz.t/2)}턴 남음)`]);const sh=X.shd.find(z=>z.q===i);if(sh)k.push(['🛡',`🛡 방패 (${NM[sh.o]}이 씌움): 이 기물이 걸린 쇼다운에서 져도 1번은 잡히지 않습니다.`]);const fg=X.fog.find(f=>f.q===i&&(spec||f.o===v));if(fg)k.push(['🌫',`🌫 안개: 상대 화면에서 이 기물이 숨겨져 있습니다. (${Math.ceil(fg.t/2)}턴 남음)`]);if(X.tt&&X.tt.q===i)k.push(['😤',`😤 도발: ${NM[oth(X.tt.o)]}은 이번 턴에 이 기물을 잡을 수 있으면 반드시 공격해야 합니다.`]);if(X.jp&&X.jp.q===i)k.push(['🐴','🐴 점프: 이번 턴에 다른 기물을 뛰어넘어 움직일 수 있습니다.'])}
    if(c)el.insertAdjacentHTML('beforeend',c);if(k.length)el.insertAdjacentHTML('beforeend',`<i class="vxb vxbk">${k.map(([e,t])=>`<span data-tip="${esc(t)}">${e}</span>`).join('')}</i>`)}
   if(tg)el.classList.add(tg.has(i)?'vtg':'vtd')})}
 function vxWinH(P){const v=me,I=P.ix||{},part=v&&mode!=='spec'&&(v===P.a||v===P.e),o=part?oth(v):P.e,t=P.ph==='i1'?'바닥패 공개 전':'바닥패 공개 후';
@@ -3368,12 +3380,12 @@ function vxSdInfoH(P){const I=P.ix||{},v=me,spec=!v||mode==='spec',o=[],open=P.p
  if(!spec&&(I.pk2||'').includes(v)&&!open)o.push(`<div class="vxl2"><b>👁 미리 본 바닥패 2장</b><div class="cards sm">${cs(P.cm.slice(0,2))}</div></div>`);
  ['w','b'].forEach(s=>{const x=I.xc&&I.xc[s];if(x==null)return;if(s===v||open||spec)o.push(`<div class="vxl2"><b>🔢 ${s===v?'내':NM[s]} 전용 바닥패</b><div class="cards sm">${cs([x])}</div></div>`);else o.push(`<div class="vxl2"><b>🔢 ${NM[s]}이 바닥패 +1을 썼습니다</b></div>`)});
  if(!spec){const sp=(I.spy&&I.spy[v])||[],e=oth(v),op=e===P.a?P.pa:P.pd;if(sp.length)o.push(`<div class="vxl2"><b>🕵 엿본 상대 카드</b><div class="cards sm">${cs(sp.map(i=>op[i]))}</div></div>`);const sh=(I.sph&&I.sph[v])||[];if(sh.length)o.push(`<div class="vxl2"><b>🕵 엿본 상대 손패</b><div class="cards sm">${cs(sh)}</div></div>`)}
- const tg=[];if(I.jk)tg.push('🃏 조커: '+ns(I.jk));if(I.seal)tg.push('🔒 봉인됨: '+ns(I.seal));if(I.dbl)tg.push('💰 팟 ×'+Math.pow(2,I.dbl));if(I.ins)tg.push('🧯 보험: '+ns(I.ins));if(I.ad)tg.push('💸 올인 방어 (상한 5칩)');if(I.bon)tg.push('👑 족보 보너스: '+ns(I.bon));if(I.ante)tg.push('🎫 앤티 면제: '+ns(I.ante));if(I.tp)tg.push('⏱ 시간 압박: '+ns(I.tp));if(I.fo)tg.push('📢 강제 공개: '+ns(I.fo.split('').map(oth).join('')));
+ const tg=[];if(I.jk)tg.push('🃏 조커: '+ns(I.jk));if(I.seal)tg.push('🔒 봉인됨: '+ns(I.seal));if(I.dbl)tg.push('💰 팟 ×'+Math.pow(2,I.dbl));if(I.ins)tg.push('☂️ 보험: '+ns(I.ins));if(I.ad)tg.push('🛑 올인 방어 (상한 5칩)');if(I.bon)tg.push('👑 족보 보너스: '+ns(I.bon));if(I.ante)tg.push('🎫 앤티 면제: '+ns(I.ante));if(I.tp)tg.push('⏱ 시간 압박: '+ns(I.tp));if(I.fo)tg.push('📢 강제 공개: '+ns(I.fo.split('').map(oth).join('')));
  if(tg.length)o.push(`<div class="vxtags">${tg.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`);return o.join('')}
 function vxSdDeco(){const o2=$('#sd');if(!o2||o2.style.display==='none'||G.vr!=='item')return;const box=o2.firstElementChild;if(!box)return;box.querySelectorAll('.vxsd').forEach(n=>n.remove());const P=G.pend,L=G.last,c1=box.querySelector('.card');if(!c1)return;let ch=0;
  if(P){const I=P.ix||{},v=me;
   if(P.ph==='i1'||P.ph==='i2'){c1.querySelectorAll('.rzr,.rzn').forEach(n=>n.remove());[...c1.children].forEach(n=>{if(n.classList&&n.classList.contains('mu')){const t=n.textContent;if(t.includes('칩을 올리시겠어요')||t.includes('상대의 선택을 기다리는 중'))n.remove()}});c1.insertAdjacentHTML('afterend',vxWinH(P));ch=1}
-  else if(P.ph==='ra'&&v===P.a&&(I.ad||'').includes(P.e)){c1.querySelectorAll('[data-a="r"]').forEach(b=>{if(+b.dataset.v>5)b.remove()});const ri=c1.querySelector('#rci');const mx=Math.max(0,Math.min(5,G.chips[P.a],G.chips[P.e]));if(ri){ri.max=mx;ri.placeholder='1~'+mx}const rm=c1.querySelector('.rzm');if(rm)rm.textContent='(최대 '+mx+'칩 · 💸 상대의 올인 방어)';ch=1}
+  else if(P.ph==='ra'&&v===P.a&&(I.ad||'').includes(P.e)){c1.querySelectorAll('[data-a="r"]').forEach(b=>{if(+b.dataset.v>5)b.remove()});const ri=c1.querySelector('#rci');const mx=Math.max(0,Math.min(5,G.chips[P.a],G.chips[P.e]));if(ri){ri.max=mx;ri.placeholder='1~'+mx}const rm=c1.querySelector('.rzm');if(rm)rm.textContent='(최대 '+mx+'칩 · 🛑 상대의 올인 방어)';ch=1}
   const info=vxSdInfoH(P);if(info){c1.insertAdjacentHTML('beforeend',`<div class="vxsd vxsi">${info}</div>`);ch=1}
   if(v&&(v===P.a||v===P.e)){const mh=c1.querySelector('.myh b');if(mh&&P.cm.every(x=>x>=0)){const e2=vxEval(P,v);if(e2.ids.length){mh.textContent=hName(best(e2.ids,P.cm));ch=1}}}}
  else if(L&&Array.isArray(L.vn)&&L.vn.length&&L.id!=dis){const hv=`<div class="vxsd vxsi vxvn">${L.vn.map(x=>`<div>${esc(x)}</div>`).join('')}</div>`,ok=c1.querySelector('.okr');if(ok)ok.insertAdjacentHTML('beforebegin',hv);else c1.insertAdjacentHTML('beforeend',hv);ch=1}
@@ -3431,7 +3443,7 @@ const VXR={
  zh:[['주머니',['쇼다운에서 이겨서 상대 기물을 잡으면, 그 기물이 <b>내 색으로 바뀌어 내 주머니</b>에 들어갑니다.','공격에 실패하면(쇼다운 패배) 주머니에 들어가지 않습니다.','주머니는 오른쪽 크레이지 하우스 카드에서 볼 수 있어요.']],['드롭',['내 차례에 기물을 움직이는 대신, 주머니의 기물 하나를 <b>아무 빈칸</b>에 내려놓을 수 있습니다. 드롭은 쇼다운이 없습니다.','폰은 1랭크·8랭크에 드롭할 수 없습니다.','드롭한 뒤 내 킹이 체크 상태가 되는 곳에는 둘 수 없고, 드롭으로 체크·체크메이트를 걸 수 있습니다.','체크를 받았을 때 드롭으로 막을 수 있으면 체크메이트가 아닙니다.']],['승급한 기물',['폰이 승급해서 된 기물은 잡히면 <b>폰</b>으로 주머니에 들어갑니다.']]],
  fog:[['시야 (체스닷컴 포그 오브 워와 같음)',['내 기물이 있는 칸과, 내 기물이 <b>규칙상 움직일 수 있는 모든 칸</b>만 보입니다. 나머지는 안개로 가려집니다.','상대 기물은 내 기물이 잡을 수 있는 칸에 있을 때만 보입니다. 내 룩·비숍·퀸의 길을 막고 있는 첫 번째 상대 기물은 보이고, 그 뒤는 안 보여요.','폰: 앞칸은 비어 있을 때만 보이고(막고 있는 기물은 안 보임), 대각선 칸은 잡을 수 있는 상대 기물이 있을 때만 보입니다.','앙파상을 할 수 있으면 그 칸과 잡을 수 있는 상대 폰이 보입니다.','기보(전체 보기 포함)에서도 상대의 이동은 ?? 로 가려지고, 게임이 끝나면 모두 공개됩니다.']],['체크가 없음',['킹이 공격받는 칸으로 움직여도 막지 않고, 체크 경고도 없습니다. 체크 상태이거나 공격받는 칸을 지나가도 캐슬링할 수 있어요.','체크메이트로는 이기지 않습니다. <b>상대 킹을 쇼다운으로 잡거나</b>, 상대 칩을 모두 없애면 승리합니다.','둘 수 있는 수가 하나도 없으면 스테일메이트입니다.']]],
  '3c':[['체크 3번',['상대 킹에게 체크를 걸 때마다 1번으로 셉니다. <b>3번을 먼저 채우면 바로 승리</b>합니다.','쇼다운에서 이겨 기물을 잡은 뒤 체크가 되어도 1번으로 셉니다.','지금까지 건 체크 수는 오른쪽 쓰리 체크 카드에 점으로 표시됩니다.']],['그 밖의 승리',['체크메이트 · 킹 포획 · 상대 칩 소진으로도 이길 수 있습니다.']]],
- item:[['아이템 얻기',['게임을 시작할 때 무작위 아이템 <b>3개</b>를 받습니다.','쇼다운에서 지면(폴드 포함) 아이템 <b>1개</b>를 받습니다.','<b>10수마다</b> 보드 가운데(3~6랭크) 빈칸에 🎁 상자 칸이 생기고(최대 3개), 상자 칸에 도착한 기물의 주인이 아이템 1개를 얻습니다.','가질 수 있는 아이템 개수에는 제한이 없습니다.']],['등급',['브론즈 · 실버 · 골드 · 다이아 · <b style="color:#a66bff">전설(보라색)</b> 다섯 등급이 있고, 높은 등급일수록 잘 나오지 않습니다.','모든 아이템은 한 번 쓰면 사라집니다. 같은 아이템을 연속으로 써도 됩니다.']],['쓰는 시점',['체스 · 칩 · 특수 아이템: <b>내 차례</b>에 기물을 움직이기 전에 씁니다. (여러 개 써도 됨)','쇼다운 아이템: 쇼다운마다 <b>아이템 시간</b>이 두 번 있습니다. ① 쇼다운 화면이 뜨고 손패를 고르기 전 ② 바닥패가 공개되고 칩을 올리기 전. 두 사람 모두 <b>준비 완료</b>를 누르면 넘어갑니다. 쓸 아이템이 없어도 직접 준비 완료를 눌러야 해요. (온라인은 15초가 지나면 자동으로 넘어감)','킹 포획 쇼다운에서도 아이템을 쓸 수 있습니다.','아이템에 마우스를 올리면(휴대폰은 누르면) 설명이 뜹니다. 쓴 아이템은 모두 기보에 아이템 모양으로 함께 표시되고, 상대가 방금 쓴 아이템은 내가 다음 수를 둘 때까지 오른쪽 아이템전 카드에 보여요.','쇼다운 아이템 중 <b>바닥패 공개 전</b>에만 쓸 수 있는 아이템은, 바닥패가 공개된 뒤의 아이템 시간에는 목록에 나오지 않습니다.','아이템 끄기 옵션은 없습니다. 🔄 비무장 지대가 켜져 있을 때만 쓸 수 없습니다.']],['알아 두기',['<b>1턴</b> = 나와 상대가 한 번씩 두는 것입니다. (예: 벽 3턴 = 양쪽이 3번씩 둘 동안)','킹은 지뢰 · 함정 · 얼리기의 영향을 받지 않습니다.','시간 압박 · 시간 도둑은 온라인 대전 전용이라 AI 대전에서는 나오지 않습니다.','아이템을 쓸 수 없는 상황이면 아이템 창에서 이유를 알려 줍니다.']]],
+ item:[['아이템 얻기',['게임을 시작할 때 무작위 아이템 <b>3개</b>를 받습니다.','쇼다운에서 지면(폴드 포함) 아이템 <b>1개</b>를 받습니다.','<b>10수마다</b> 보드 가운데(3~6랭크) 빈칸에 🎁 상자 칸이 생기고(최대 3개), 상자 칸에 도착한 기물의 주인이 아이템 1개를 얻습니다.','가질 수 있는 아이템 개수에는 제한이 없습니다.']],['등급',['브론즈 · 실버 · 골드 · 다이아 · <b style="color:#a66bff">전설(보라색)</b> 다섯 등급이 있고, 높은 등급일수록 잘 나오지 않습니다.','모든 아이템은 한 번 쓰면 사라집니다. 같은 아이템을 연속으로 써도 됩니다.']],['쓰는 시점',['체스 · 칩 · 특수 아이템: <b>내 차례</b>에 기물을 움직이기 전에 씁니다. (여러 개 써도 됨)','쇼다운 아이템: 쇼다운마다 <b>아이템 시간</b>이 두 번 있습니다. ① 쇼다운 화면이 뜨고 손패를 고르기 전 ② 바닥패가 공개되고 칩을 올리기 전. 두 사람 모두 <b>준비 완료</b>를 누르면 넘어갑니다. 쓸 아이템이 없어도 직접 준비 완료를 눌러야 해요. (온라인은 15초가 지나면 자동으로 넘어감)','킹 포획 쇼다운에서도 아이템을 쓸 수 있습니다.','아이템에 마우스를 올리면(휴대폰은 누르면) 설명이 뜹니다. 쓴 아이템은 모두 기보에 아이템 모양으로 함께 표시되고, 상대가 방금 쓴 아이템은 내가 다음 수를 둘 때까지 오른쪽 아이템전 카드에 보여요.','쇼다운 아이템 중 <b>바닥패 공개 전</b>에만 쓸 수 있는 아이템은, 바닥패가 공개된 뒤의 아이템 시간에는 목록에 나오지 않습니다.','아이템 끄기 옵션은 없습니다. ⛔ 비무장 지대가 켜져 있을 때만 쓸 수 없습니다.']],['알아 두기',['<b>1턴</b> = 나와 상대가 한 번씩 두는 것입니다. (예: 벽 3턴 = 양쪽이 3번씩 둘 동안)','킹은 지뢰 · 함정 · 얼리기의 영향을 받지 않습니다.','시간 압박 · 시간 도둑은 온라인 대전 전용이라 AI 대전에서는 나오지 않습니다.','아이템을 쓸 수 없는 상황이면 아이템 창에서 이유를 알려 줍니다.']]],
  bh:[['팀과 판',['네 명이 두 팀으로 나뉩니다. <b>1번 판 백 + 2번 판 흑</b>이 A팀, <b>1번 판 흑 + 2번 판 백</b>이 B팀입니다. (같은 팀 동료는 서로 다른 색)','두 판은 동시에 진행되고, 각 판에서는 백과 흑이 번갈아 둡니다.','칩과 손패는 사람마다 따로이고, 쇼다운은 같은 판의 두 사람끼리 합니다.']],['기물 넘겨주기',['쇼다운에서 이겨 잡은 기물은 <b>동료의 주머니</b>로 갑니다.','동료는 자기 차례에 기물을 움직이는 대신 주머니의 기물을 빈칸에 드롭할 수 있어요. (폰은 1·8랭크 불가, 승급했던 기물은 폰으로)']],['승리',['두 판 중 <b>한 판이라도</b> 체크메이트 · 킹 포획 · 상대 칩 소진으로 이기면 그 팀이 승리합니다.','둘 수 있는 수가 없지만 체크가 아니면 차례를 넘깁니다.']],['방 · 진행',['로비에서 원하는 자리(팀)를 골라 앉고, 빈자리는 AI가 채웁니다.','온라인에서는 내 차례 60초 · 쇼다운 선택 20초 안에 두지 않으면 자동으로 진행되고, 연결이 끊기면 AI가 대신 둡니다.','간단하게: 앙파상은 없고, 폰은 끝 줄에 닿으면 자동으로 퀸이 됩니다. 캐슬링은 가능합니다.']]],
  '3p':[['육각형 보드 (얄타식 3인 체스)',['정육각형을 여섯 조각(조각마다 4×4칸)으로 나눈 <b>96칸 보드</b>입니다. 한 사람이 두 조각, 즉 4줄×8칸을 자기 진영으로 씁니다.','내 화면에서는 항상 내 진영이 아래쪽에 보이도록 보드가 돌아갑니다. 진영의 바깥 테두리 색이 그 사람의 색입니다.']],['줄이 이어지는 방법',['내 진영의 4번째 줄(가운데 쪽)을 넘어가면, 오른쪽 절반(e~h 파일)은 <b>오른쪽 위 사람의 진영</b>으로, 왼쪽 절반(a~d 파일)은 <b>왼쪽 위 사람의 진영</b>으로 이어지고 그 사람의 맨 뒷줄 쪽으로 계속 갑니다.','가운데에서는 여섯 칸이 한 점에서 만납니다. 대각선으로 가운데 점을 지나가면 <b>같은 색 칸 두 갈래</b> 중 하나로 갈 수 있고(비숍·퀸·킹, 폰의 포획도 같음), 정반대쪽의 다른 색 칸으로는 갈 수 없습니다.','나이트는 두 칸+한 칸의 L자로 움직이고, 가운데 근처에서는 길에 따라 갈 수 있는 칸이 더 많아질 수 있어요.']],['폰 · 캐슬링',['폰은 자기 진영에서는 가운데 쪽으로, 다른 사람의 진영에 들어가면 그 사람의 맨 뒷줄 쪽으로 움직입니다. 첫 이동은 2칸까지 가능합니다.','상대의 맨 뒷줄에 닿으면 퀸으로 자동 승급합니다. 앙파상은 없고, 캐슬링은 보통 체스처럼 할 수 있습니다.']],['순서 정하기',['시작 전에 모두 <b>주사위 두 개</b>를 굴려 합이 높은 사람부터 둡니다. 동점이면 그 사람들만 다시 굴려요. 순서를 정하는 동안에도 채팅할 수 있습니다.','1번 빨강(아래) → 2번 파랑(오른쪽 위) → 3번 노랑(왼쪽 위) 순서로 돌아갑니다.']],['탈락과 승리',['쇼다운은 공격자와 방어자 두 사람만 하고, 나머지는 구경합니다.','킹이 잡히거나 · 내 차례에 체크인데 둘 수 있는 수가 없거나(체크메이트) · 칩이 0이 되면 탈락하고, 그 사람의 기물은 보드에서 사라집니다. 체크가 아닌데 둘 수가 없으면 차례를 넘깁니다.','<b>마지막까지 살아남은 한 명</b>이 승리합니다.','온라인에서는 내 차례 60초 · 쇼다운 선택 20초 안에 두지 않으면 자동으로 진행되고, 빈자리와 연결이 끊긴 자리는 AI가 대신 둡니다.']]],
  '4p':[['보드',['모서리가 잘린 <b>14×14 십자형 보드</b>에서 네 명이 아래 · 왼쪽 · 위 · 오른쪽에 자리를 잡습니다.','내 화면에서는 항상 내 기물이 아래쪽에 보이도록 보드가 돌아갑니다.']],['순서 정하기',['시작 전에 모두 <b>주사위 두 개</b>를 굴려 합이 높은 사람부터 둡니다. 동점이면 그 사람들만 다시 굴려요.','순서를 정하는 동안에도 채팅을 할 수 있습니다.','1번 빨강(아래)부터 시계 방향으로 파랑(왼쪽) · 노랑(위) · 초록(오른쪽) 순서입니다.']],['진행',['정해진 순서대로 한 명씩 둡니다. 쇼다운은 공격자와 방어자 두 사람만 하고, 나머지는 구경합니다.','폰은 자기 앞 방향으로 움직이고, <b>8번째 줄</b>(보드 가운데를 넘은 줄)에 닿으면 퀸으로 자동 승급합니다. 앙파상은 없고 캐슬링은 가능합니다.']],['탈락과 승리',['킹이 잡히거나 · 내 차례에 체크인데 둘 수 있는 수가 없거나(체크메이트) · 칩이 0이 되면 탈락하고, 그 사람의 기물은 보드에서 사라집니다.','체크가 아닌데 둘 수 있는 수가 없으면 차례를 넘깁니다.','<b>마지막까지 살아남은 한 명</b>이 승리하는 개인전입니다.','온라인에서는 내 차례 60초 · 쇼다운 선택 20초, 빈자리와 연결이 끊긴 자리는 AI가 대신 둡니다.']]]
@@ -3966,7 +3978,7 @@ function mpChk(g,B,p){return g.pl.some((pl,q)=>q!==p&&pl.al&&B.pi.includes(q)&&(
  const res=f.apply(this,arguments);try{const L=B.last;if(e&&L){e.sd={a:L.a,e:L.e,ok:L.aw,f:L.fold,w:L.win,an:L.An,dn:L.Dn,ak:L.ak,dk:L.dk,ca:L.pa,cb:L.pd,cm:L.cm,pot:L.pot,tb:L.tb};if(L.aw&&mpChk(g,B,L.a))e.t+='+'}}catch(er){}return res}}
 {const f=mpEndTurn;mpEndTurn=function(g,bi){const B=g.bd[bi];if(!B)return f.apply(this,arguments);const i0=B.pi.indexOf(B.t);const res=f.apply(this,arguments);try{const i1=B.pi.indexOf(B.t);if(!g.over&&i1>=0&&i1<=i0)B.rd=(B.rd||1)+1}catch(e){}return res}}
 {const f=mpElim;mpElim=function(g,p,why){const was=g.pl[p]&&g.pl[p].al;const res=f.apply(this,arguments);try{if(was&&!g.bh){const B=g.bd[0];if(!Array.isArray(B.ml))B.ml=[];B.ml.push({p,t:'탈락',x:1,why,r:B.rd||1})}}catch(e){}return res}}
-function mpSdBadge(g,e,full,bi,i){const sd=e.sd;if(!sd||sd.pd)return sd&&sd.pd?'<i class="sdb">쇼다운 중</i>':'';const vp=mpMe(),me=vp===sd.a||vp===sd.e,c=me?(sd.w===vp?'w':'l'):'',t=sd.f?'폴드':(sd.ok?'잡기 성공':'공격 실패'),tip=mpNm(g,sd.a)+' '+(sd.an||'')+' vs '+mpNm(g,sd.e)+' '+(sd.dn||'')+(sd.f?' (방어자 폴드)':''),ck=Array.isArray(sd.cm)&&bi!=null&&i!=null;return`<i class="sdb ${c}${ck?' mpsdk':''}"${ck?` data-a="mpsdv" data-b="${bi}" data-m="${i}"`:''} title="${esc(tip+(ck?' · 눌러서 쇼다운 결과 보기':''))}">${full?t:(sd.f?'폴드':sd.ok?'성공':'실패')}</i>${full?`<div class="mu" style="font-size:11px">${esc(tip)}</div>`:''}`}
+function mpSdBadge(g,e,full,bi,i){const sd=e.sd;if(!sd||sd.pd)return sd&&sd.pd?'<i class="sdb">쇼다운 중</i>':'';const vp=mpMe(),me=vp===sd.a||vp===sd.e,c=me?(sd.w===vp?'w':'l'):'',t=sd.f?'폴드':(sd.ok?'잡기 성공':'공격 실패'),tip=mpNm(g,sd.a)+' '+(sd.an||'')+' vs '+mpNm(g,sd.e)+' '+(sd.dn||'')+(sd.f?' (방어자 폴드)':''),ck=Array.isArray(sd.cm)&&bi!=null&&i!=null;return`<i class="sdb ${c}${ck?' mpsdk':''}"${ck?` data-a="mpsdv" data-b="${bi}" data-m="${i}"`:''} title="${esc(tip+(ck?' · 눌러서 쇼다운 결과 보기':''))}">${full?t:(sd.f?'폴드':sd.ok?'성공':'실패')}</i>`}
 function mpDotC(g,p){return g.bh?(g.pl[p].col?'#222':'#fff'):MPCOL[g.pl[p].col][1]}
 function mpNtList(g,B){const ml=Array.isArray(B.ml)?B.ml:[],bi=g.bd.indexOf(B);if(!ml.length)return'<span class="mu">아직 둔 수가 없습니다.</span>';let h='',lr=0;
  ml.forEach((e,i)=>{if(g.bh){if(i%2===0)h+=`<span class="mvn">${i/2+1}.</span>`}else if(e.r!==lr){lr=e.r;h+=`<span class="mvn">${e.r}.</span>`}
@@ -3989,7 +4001,7 @@ function vxChipH(k,who){const d=VXIT[k];if(!d)return'';return`<span class="vit v
 /* 예전 방식으로 기록된 수 (글씨 [🎁훔치기] 형태)도 아이템 버튼으로 바꿔서 보여 줌 */
 const VXBR=/ \[([^\]]*)\]$/;
 function vxIkOf(e){if(!e)return[];if(Array.isArray(e.ik))return e.ik;let l=Array.isArray(e.it)&&e.it.length?e.it:null;if(!l){const m=VXBR.exec(String(e.t||''));if(!m)return[];l=m[1].split(', ')}
- const o=[];for(const raw of l){let s=e.s==='b'?'b':'w',t=String(raw).trim();const w=/^(백|흑):(.*)$/.exec(t);if(w){s=w[1]==='백'?'w':'b';t=w[2]}const k=Object.keys(VXIT).find(x=>VXIT[x][0]+VXIT[x][1]===t||VXIT[x][1]===t);if(!k)return[];o.push({s,k})}return o}
+ const o=[];for(const raw of l){let s=e.s==='b'?'b':'w',t=String(raw).trim();const w=/^(백|흑):(.*)$/.exec(t);if(w){s=w[1]==='백'?'w':'b';t=w[2]}const k=Object.keys(VXIT).find(x=>VXIT[x][0]+VXIT[x][1]===t||VXIT[x][1]===t)||Object.keys(VXIT).sort((a,b)=>VXIT[b][1].length-VXIT[a][1].length).find(x=>t.endsWith(VXIT[x][1]));if(!k)return[];o.push({s,k})}return o}
 function vxNtT(e){const t=String((e&&e.t)||'');return!Array.isArray(e&&e.ik)&&vxIkOf(e).length?t.replace(VXBR,''):t}
 function vxNtChips(e){const a=vxIkOf(e);return a.length?`<span class="ntits">${a.map(u=>vxChipH(u.k,u.s!==e.s?NM[u.s]:'')).join('')}</span>`:''}
 /* 아직 수와 함께 기록되지 않은 아이템 (방금 쓴 아이템) */
@@ -4001,7 +4013,7 @@ function vxMvH(i){const e=G.mv[i];if(!e)return'';const q=sdI(e);return`<span cla
  let h='';vxNtRows().forEach((r,n)=>{h+=`<span class="mvn">${n+1}.</span>`+r.w.concat(r.b).map(vxMvH).join('')});const pd=vxNtPend();if(pd)h+=`<span class="mvt vxmi vxnp"><span class="mu">방금</span>${pd}</span>`;
  return`<div class="card nt"><b data-a="ntm" style="cursor:pointer">기보${mode==='spec'?' <i class="nwb">쇼다운 결과: 백 기준</i>':''} <span class="mu">(눌러서 전체 보기)</span></b><div class="mvl" id="mvl">${h||'<span class="mu">아직 둔 수가 없습니다.</span>'}</div></div>`}}
 {const f=notationM;notationM=function(){if(!G||G.vr!=='item'||!Array.isArray(G.mv))return f.apply(this,arguments);
- const cell=a=>{if(!a.length)return'<td></td>';return'<td>'+a.map(i=>{const e=G.mv[i],q=sdI(e);return`<div class="ntc">${esc(vxNtT(e))}${e.sd?`<i class="sdb ${q.c}" data-a="sdv" data-m="${i}" title="${esc(q.tip)}">${q.fold?'폴드 '+q.res:'쇼다운 '+q.res}</i>`:''}${e.sd?`<div class="mu" style="font-size:11px">${NM[e.s]} ${esc(e.sd.a||'')} vs ${NM[oth(e.s)]} ${esc(e.sd.d||'')}${q.fold?' (방어자 폴드)':''}</div>`:''}${vxNtChips(e)}</div>`}).join('')+'</td>'};
+ const cell=a=>{if(!a.length)return'<td></td>';return'<td>'+a.map(i=>{const e=G.mv[i],q=sdI(e);return`<div class="ntc">${esc(vxNtT(e))}${e.sd?`<i class="sdb ${q.c}" data-a="sdv" data-m="${i}" title="${esc(q.tip)}">${q.fold?'폴드 '+q.res:'쇼다운 '+q.res}</i>`:''}${vxNtChips(e)}</div>`}).join('')+'</td>'};
  const R=vxNtRows(),pd=vxNtPend();
  openM(`<h3 style="margin:0 0 6px;color:var(--gr)">기보${mode==='spec'?' <i class="nwb">쇼다운 결과: 백 기준</i>':''}</h3><div id="ntsc" style="max-height:calc(var(--vh1,100vh)*.6);overflow-y:auto;overflow-x:hidden"><table class="gtb ntt vxntt"><tr><td class="mu" style="width:34px">#</td><td class="mu">백</td><td class="mu">흑</td></tr>${R.map((r,n)=>`<tr><td class="mu">${n+1}</td>${cell(r.w)}${cell(r.b)}</tr>`).join('')||'<tr><td colspan="3" class="mu">아직 둔 수가 없습니다.</td></tr>'}${pd?`<tr><td class="mu">방금</td><td colspan="2">${pd}</td></tr>`:''}</table></div><div class="mu" style="margin:6px 0">${mode==='spec'?'관전 중에는 쇼다운 승·패를 <b>백 기준</b>으로 적습니다. ':'쇼다운 승·패는 <b>내 기준</b>입니다. '}초록 = 승, 빨강 = 패. 아이템은 그 수와 함께 쓴 것이고, 상대가 쓴 아이템에는 이름(백·흑)이 붙습니다. 아이템을 누르면 설명을 볼 수 있어요.</div><button class="dg" data-a="cm">닫기</button>`);
  if(ntBack!=null){const sc=$('#ntsc');if(sc)sc.scrollTop=ntBack;ntBack=null}}}
@@ -4071,6 +4083,15 @@ function mpWinBn(){const M=MPS,g=M&&M.S&&M.S.g;if(cv!=='mp'||!g||!g.over||M.S.ph
  document.querySelectorAll('#mpm .mpb').forEach(t=>{if(!t.querySelector(':scope>.mpwbn'))t.insertAdjacentHTML('beforeend',h)});
  document.querySelectorAll('#mpm .hxb').forEach(s=>{const t=s.parentElement;if(t&&!t.querySelector(':scope>.mpwbn'))t.insertAdjacentHTML('beforeend',h)})}
 {const f=mpPaint;mpPaint=function(){const r=f.apply(this,arguments);try{mpWinBn()}catch(e){console.error(e)}return r}}
+/* ---- 아이템전: 새로 얻은 아이템 알림 (상자 · 쇼다운 패배 · 혼돈 · 훔치기 등) ---- */
+var VXGOT={sig:'',u:null,n:null,t:0};
+function vxGotCheck(){if(!G||G.vr!=='item'||!me||mode==='spec'||!G.vx||!G.vx.it)return;const X=G.vx;if(!X.sig&&(mode==='ai'||isHost))X.sig=rndHex(4);const cur=(X.it[me]||[]).filter(x=>x&&x.u&&VXIT[x.k]),sig=(X.sig||'')+'|'+me;
+ if(VXGOT.sig!==sig||!VXGOT.u){VXGOT={sig,u:new Set(cur.map(x=>x.u)),n:null,t:0};return}const nw=cur.filter(x=>!VXGOT.u.has(x.u));VXGOT.u=new Set(cur.map(x=>x.u));
+ if(nw.length&&!VTU){VXGOT.n=new Set(nw.map(x=>x.u));VXGOT.t=Date.now();toast('🎁 아이템을 얻었어요: '+nw.map(x=>VXIT[x.k][0]+' '+VXIT[x.k][1]).join(', '))}}
+function vxGotDeco(){if(!VXGOT.n||Date.now()-VXGOT.t>3500)return;document.querySelectorAll('#side [data-a="vit"][data-u]').forEach(b=>{if(VXGOT.n.has(b.dataset.u))b.classList.add('vxgot')})}
+{const f=render;render=function(){const r=f.apply(this,arguments);try{vxGotCheck();vxGotDeco()}catch(e){console.error(e)}return r}}
+/* 기보 전체 보기: 쇼다운 배지 아래의 작은 회색 결과 글씨는 표시하지 않음 (배지를 누르면 결과 창에서 볼 수 있음) */
+{const f=notationM;notationM=function(){const r=f.apply(this,arguments);try{document.querySelectorAll('#mxc .ntt .sdb + .mu').forEach(e=>e.remove())}catch(e){}return r}}
 
 /* ================= v19: 변형 체스 튜토리얼 (7종) =================
    1:1 변형(크레이지 하우스 · 포그 오브 워 · 쓰리 체크 · 아이템전)은 AI 대전 화면에서,
@@ -4257,7 +4278,7 @@ function vtuOkA(k,b){const st=vtuSt();if(!st||VTFREE.has(k))return true;
 /* ---- 기존 흐름 연결 ---- */
 {const f=ai;ai=function(){if(vtuOn2()){vtuTick();return}return f.apply(this,arguments)}}
 /* 튜토리얼 중 다시 그릴 때 스크롤 위치 유지 (안내 카드가 잠깐 빠졌다 들어가며 맨 위로 튀던 문제) */
-function vtuScSave(){if(!(VTU||TUTO))return null;const v=cv;return{v,L:[document.scrollingElement,document.body,document.getElementById('side'),document.querySelector('#pg .mps')].filter(Boolean).map(e=>[e,e.scrollTop])}}
+function vtuScSave(){if(!(VTU||TUTO||(G&&G.vr&&cv==='game')||cv==='mp'))return null;const v=cv;return{v,L:[document.scrollingElement,document.body,document.getElementById('side'),document.querySelector('#pg .mps')].filter(Boolean).map(e=>[e,e.scrollTop])}}
 function vtuScBack(S){if(!S||cv!==S.v)return;S.L.forEach(([e,t])=>{if(e.isConnected&&Math.abs(e.scrollTop-t)>2)e.scrollTop=t})}
 {const f=render;render=function(){const S=vtuScSave();const r=f.apply(this,arguments);if(VTU&&!VTU.mp){if(vtuOn2()){try{vtuTick();vtuMount()}catch(e){console.error(e)}}else if(!G||mode!=='ai'){VTU=null;vtuUnmount()}}vtuScBack(S);return r}}
 {const f=mpPaint;mpPaint=function(){const S=vtuScSave();const r=f.apply(this,arguments);if(VTU&&VTU.mp){if(vtuOnM()&&cv==='mp'){try{vtuTick();vtuMount()}catch(e){console.error(e)}}else if(!MPS||!MPS.tu){VTU=null;vtuUnmount()}}vtuScBack(S);return r}}
