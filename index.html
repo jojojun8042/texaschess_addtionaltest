@@ -2749,7 +2749,7 @@ document.addEventListener('keydown',e=>{const t=e.target;if(!t||e.isComposing)re
   coachMount();achCheck();specAutoOk();if(mode==='ai'&&G&&!TUTO){clearTimeout(AISV_T);AISV_T=setTimeout(aiSaveNow,300)}if(mode==='ai'&&G&&TUTO){clearTimeout(TUSV_T);TUSV_T=setTimeout(tutSave,300)}presGame(mode==='on'&&G&&!G.over&&!expired);wSync()}catch(e){console.error(e)}return r}}
 var DROS='',DRDS='',SPOKT=0,SPOKID=null;
 /* 관전자는 쇼다운 결과 창을 4초 뒤 자동으로 넘김 */
-function specAutoOk(){const id=mode==='spec'&&G&&!G.pend&&G.last&&G.last.id&&G.last.id!==dis?G.last.id:null;if(id===null){if(SPOKID!=null){clearTimeout(SPOKT);SPOKID=null}return}if(SPOKID===id)return;clearTimeout(SPOKT);SPOKID=id;const t0=Date.now(),D=2500;
+function specAutoOk(){const id=mode==='spec'&&G&&!G.pend&&G.last&&G.last.id&&G.last.id!==dis?G.last.id:null;if(id===null){if(SPOKID!=null){clearTimeout(SPOKT);SPOKID=null}return}if(SPOKID===id)return;clearTimeout(SPOKT);SPOKID=id;const t0=Date.now(),D=1500;
  const tk=()=>{if(mode!=='spec'||!G||!G.last||G.last.id!==id||dis===id){SPOKID=null;return}const r=D-(Date.now()-t0),e=document.getElementById('spok');if(r<=0){SPOKID=null;dis=id;render();return}if(e)e.textContent=Math.ceil(r/1000)+'초 뒤 자동으로 넘어갑니다';SPOKT=setTimeout(tk,250)};tk()}
 {const _s=sideExtra;sideExtra=function(){if(mode==='spec')return specExtra();if(TUTO&&mode==='ai')return'';return _s.apply(this,arguments)}}
 {const _n=netInfo;netInfo=function(){const h=_n.apply(this,arguments);if(mode!=='on'||!h)return h;return h.replace(/<\/div>/,`<span class="wct">${WCNT?' · 관전 '+WCNT+'명':''}</span></div>`)}}
@@ -3702,7 +3702,7 @@ function mpLobbyH(S,M){const mySi=mpMySeat(),v=S.v,col=i=>v==='bh'?(i&1?'#222':'
 function mpOrderH(S){const mySi=mpMySeat(),need=mySi>=0&&mpNeedRoll(S,mySi)&&!S.ord.length;let h=`<div class="card mpord"><b>🎲 순서 정하기</b><div class="mu">주사위 두 개를 굴려 합이 높은 사람부터 둡니다. 동점이면 그 사람들만 다시 굴려요.</div><div class="mpseats">`;
  S.seats.forEach((st,i)=>{if(!st.k)return;const r=st.rd||[],rk=S.ord.indexOf(i);h+=`<div class="mpseat${i===mySi?' me':''}">${rk>=0?`<i class="mprk" style="background:${MPCOL[rk][1]}">${rk+1}</i>`:'<i class="mprk">?</i>'}<div class="mpsn"><b>${esc(st.n)}${i===mySi?' (나)':''}</b><span class="mu">${r.length?r.map((x,j)=>'🎲 '+x+' = '+st.r[j]).join(' · '):'아직 굴리지 않음'}${!S.ord.length&&mpNeedRoll(S,i)&&r.length?' · 동점! 다시 굴려요':''}</span></div></div>`});
  h+='</div>';if(need)h+=`<button class="g mproll" data-a="mproll">🎲 주사위 굴리기</button>`;
- if(S.ord.length)h+=`<div class="mpordr"><b>정해진 순서</b>${S.ord.map((s,i)=>`<div><i class="mpdot" style="background:${MPCOL[i][1]}"></i>${i+1}. ${esc(S.seats[s].n)} <span class="mu">· ${MPCOL[i][0]} · ${mpPosN(S.v,i)}</span></div>`).join('')}</div>`;return h+'</div>'}
+ if(S.ord.length)h+=`<div class="mpordr"><b>정해진 순서</b>${S.ord.map((s,i)=>`<div><i class="mpdot" style="background:${MPCOL[i][1]}"></i>${i+1}. ${esc(S.seats[s].n)} <span class="mu">· ${MPCOL[i][0]} · ${mpPosN(S.v,i,S.ord.indexOf(mpMySeat()))}</span></div>`).join('')}</div>`;return h+'</div>'}
 function mpInfoLobbyH(S,M){const I=VXI[S.v],link=M.code?location.origin+ROOT+'#'+M.code:'',emp=S.seats.filter(s=>!s.k).length;let h='';
  if(!M.local)h+=`<div class="card mproom"><b>방 정보</b>${M.host&&!M.open?'<div class="mu">서버에 방을 여는 중입니다...</div>':''}<div class="rcd"><span class="mu">방 코드</span><b>${esc(M.code)}</b></div><div class="rcb"><button class="g cbtn" data-a="cpy" data-k="방 코드" data-v="${esc(M.code)}">${IC.copy}<span class="cbl">코드 복사</span></button><button class="g cbtn" data-a="cpy" data-k="초대 링크" data-v="${esc(link)}">${IC.link}<span class="cbl">링크 복사</span></button></div><div class="mu">친구가 ${I.n} 페이지나 친선 게임에서 이 코드로 들어올 수 있어요.</div></div>`;
  h+=`<div class="card"><b>${S.ph==='order'?'순서 정하기':'대기실'}</b>`;
@@ -3715,7 +3715,7 @@ function mpInfoLobbyH(S,M){const I=VXI[S.v],link=M.code?location.origin+ROOT+'#'
 function mpGameInfoH(S,M,g,vp){let h='';const B0=g.bd[0],st=g.over?`<b>🏆 ${esc(g.over)}</b>`:g.bh?`<b>버그 하우스 진행 중</b>`:`<b>${esc(mpNm(g,B0.t))}의 차례${B0.t===vp?' (나)':''}</b>`;
  h+=`<div class="card mpst">${st}${!g.over&&!M.local&&!g.bh&&!B0.pend?`<span class="ptm" data-dl="${B0.tl}"></span>`:''}<div class="mu">${g.bd.map((B,bi)=>(g.bh?'<b>'+(bi+1)+'번 판</b> ':'')+esc(B.log||'')).join('<br>')}</div>${M.spec?'<div class="mu">👀 관전 중 · 모든 손패가 공개됩니다.</div>':''}${M.gone?'<div class="er">방장과의 연결이 끊겼습니다.</div>':''}</div>`;
  const hand=pl=>M.spec&&pl.h.some(x=>x>=0)?`<div class="cards sm mph">${pl.h.map(x=>mpCd(x)).join('')}</div>`:'';
- if(!g.bh)h+=`<div class="card mppl"><b>플레이어</b>${g.pl.map((pl,p)=>{const s2=S.seats[pl.s]||{};return`<div class="mpbar${B0.t===p&&pl.al&&!g.over?' on':''}${pl.al?'':' out'}"><i class="mpdot" style="background:${MPCOL[pl.col][1]}"></i><div class="mpbn"><b>${p+1}. ${esc(mpNm(g,p))}${p===vp?' (나)':''}</b><span class="mu">${MPCOL[pl.col][0]} · ${mpPosN(g.v,pl.pos)}${s2.k==='ai'?' · AI':s2.k==='h'&&!s2.on?' · 연결 끊김(AI)':''}${pl.al?'':' · 탈락 ('+esc(pl.why)+')'}</span></div><span class="chp${pl.ch<=5?' lw':''}"><i></i>${pl.ch}</span>${hand(pl)}</div>`}).join('')}</div>`;
+ if(!g.bh)h+=`<div class="card mppl"><b>플레이어</b>${g.pl.map((pl,p)=>{const s2=S.seats[pl.s]||{};return`<div class="mpbar${B0.t===p&&pl.al&&!g.over?' on':''}${pl.al?'':' out'}"><i class="mpdot" style="background:${MPCOL[pl.col][1]}"></i><div class="mpbn"><b>${p+1}. ${esc(mpNm(g,p))}${p===vp?' (나)':''}</b><span class="mu">${MPCOL[pl.col][0]} · ${mpPosN(g.v,pl.pos,vp>=0&&g.pl[vp]?g.pl[vp].pos:0)}${s2.k==='ai'?' · AI':s2.k==='h'&&!s2.on?' · 연결 끊김(AI)':''}${pl.al?'':' · 탈락 ('+esc(pl.why)+')'}</span></div><span class="chp${pl.ch<=5?' lw':''}"><i></i>${pl.ch}</span>${hand(pl)}</div>`}).join('')}</div>`;
  else if(M.spec)h+=`<div class="card mppl"><b>손패</b>${g.pl.map((pl,p)=>`<div class="mpbar"><i class="mpdot" style="background:${pl.col?'#222':'#fff'}"></i><div class="mpbn"><b>${esc(mpNm(g,p))}</b><span class="mu">${mpTeam(p)?'B팀':'A팀'} · ${(p>>1)+1}번 판</span></div><span class="chp${pl.ch<=5?' lw':''}"><i></i>${pl.ch}</span>${hand(pl)}</div>`).join('')}</div>`;
  g.bd.forEach((B,bi)=>{h+=mpSdH(g,bi,vp)});
  if(vp>=0&&g.pl[vp].al&&!g.bd.some(B=>B.pend&&mpActor(B)===vp&&(B.pend.ph==='pa'||B.pend.ph==='pd')))h+=`<div class="card"><b>내 손패</b><div class="cards">${g.pl[vp].h.map(x=>mpCd(x)).join('')}</div></div>`;
@@ -3801,7 +3801,8 @@ const mpT=(B,b)=>({W:B.W,H:B.H,hx:B.hx,b});
 const mpHum=(S,g,B)=>B.pi.some(q=>g.pl[q]&&g.pl[q].al&&!mpIsBot(S,g,q));
 const mpAllC=M=>[...Object.values(M.conns||{}),...Object.values(M.sp||{}).map(x=>x.c)];
 const MPPOS3=['아래','오른쪽 위','왼쪽 위'];
-const mpPosN=(v,i)=>v==='3p'?MPPOS3[i]:MPPOS[i];
+/* 위치 이름은 내가 보는 화면 기준 (보드는 항상 내 진영이 아래로 오도록 돌아가므로) */
+const mpPosN=(v,i,m)=>{const n=v==='3p'?3:4,r=(((i-(m>0?m:0))%n)+n)%n;return v==='3p'?MPPOS3[r]:MPPOS[r]};
 function mpChatMsg(M,x){if(x.sys)return{t:'vcx',sys:1,x:x.x};if(x.me){const si=mpMySeat();return{t:'vcx',n:(M.S.seats[si]&&M.S.seats[si].n)||'방장',s:si,x:x.x}}return{t:'vcx',n:x.n,s:x.s,x:x.x}}
 /* 관전 목록에 멀티 게임 올리기 (방장만, '내 게임 관전 허용'을 켠 경우) */
 function mpLive(M,force){if(!M||!M.host||M.local||typeof fbDb==='undefined'||!fbDb||!fbUser)return;const S=M.S,g=S.g,on=S.ph==='play'&&g&&!g.over&&featOn('spec')&&PSPEC;const ref=fbDb.ref('live/'+M.gid);
@@ -3915,7 +3916,7 @@ function mpFit(V){const g=V&&V.g,on=cv==='mp'&&V&&V.ph==='play'&&!!g,b=document.
  if(V.ph==='play'&&g){const vp=g.pl.findIndex(x=>x.s===si);if(g.bh){const mine=vp>=0?g.pl[vp].s>>1:0;MPSKIP.add(1-mine);MPSKIP.add('L'+(1-mine))}
   my=g.over?-1:mpMine(g,vp);let sb=my;if(sb<0&&!g.bh&&!g.over&&g.bd[0]&&g.bd[0].pend)sb=0;
   if(sb>=0){const B=g.bd[sb],P=B.pend,k=[sb,P.s,P.d,B.n||0,P.a].join('|');if(MPI.k!==k){MPI.k=k;MPI.hide=0;MPI.u=Date.now()+1800;clearTimeout(MPI.t);MPI.t=setTimeout(()=>{if(cv==='mp'&&MPS)mpPaint()},1830)}intro=Date.now()<MPI.u;MPSKIP.add(sb);MPI.w[sb]=1;sh={bi:sb,k:my>=0?'sd':'sp'}}else{MPI.k='';MPI.hide=0}
-  if(!sh){const cand=g.bh?(vp>=0?[g.pl[vp].s>>1]:[]):[0];for(const bi of cand){const B=g.bd[bi],L=B&&B.last;if(B&&!B.pend&&L&&L.id&&MPI.w[bi]&&MPI.rd[bi]!==L.id){const sp=!(L.a===vp||L.e===vp);sh={bi,k:'res',spec:sp};if(sp&&MPI.rtid!==L.id){MPI.rtid=L.id;clearTimeout(MPI.rtt);MPI.rtt=setTimeout(()=>{MPI.rd[bi]=L.id;MPI.w[bi]=0;if(cv==='mp'&&MPS)mpPaint()},2500)}break}}}
+  if(!sh){const cand=g.bh?(vp>=0?[g.pl[vp].s>>1]:[]):[0];for(const bi of cand){const B=g.bd[bi],L=B&&B.last;if(B&&!B.pend&&L&&L.id&&MPI.w[bi]&&MPI.rd[bi]!==L.id){const sp=!(L.a===vp||L.e===vp);sh={bi,k:'res',spec:sp};if(sp&&MPI.rtid!==L.id){MPI.rtid=L.id;clearTimeout(MPI.rtt);MPI.rtt=setTimeout(()=>{MPI.rd[bi]=L.id;MPI.w[bi]=0;if(cv==='mp'&&MPS)mpPaint()},1500)}break}}}
   if(M.local&&real.g&&real.g.over)LS.del('choss_vxsave_'+(M.v||real.v))}
  M.S=V;try{f.apply(this,arguments)}finally{M.S=real;MPSKIP=null}
  if(!document.getElementById('mpm'))return;
@@ -4050,7 +4051,6 @@ function mpSdSpecH(g,bi,vp){const B=g.bd[bi],P=B.pend;if(!P)return'';const nm=q=
  h+=`<div class="mu">커뮤니티 카드</div><div class="cards">${mpCmH(P,P.ph==='ra'||P.ph==='ca')}${P.kg&&P.cm.length<4?bk(1):''}</div>`+mpPbsH(g,P,vp);
  const what={pa:'이 카드를 고르는 중...',pd:'이 카드를 고르는 중...',pk:'이 마지막 커뮤니티 카드를 고르는 중...',ra:'이 칩을 올릴지 고르는 중...',ca:'이 콜할지 폴드할지 고르는 중...'}[P.ph]||'의 선택을 기다리는 중...';
  h+=`<div class="mu">${ac>=0?nm(ac)+what:''}</div><div class="mu mpspn">다른 사람끼리의 쇼다운이에요. 끝나면 결과를 보여 드려요.</div></div>`;
- if(vp>=0&&g.pl[vp]&&g.pl[vp].al)h+=`<div class="card"><b>내 손패</b><div class="cards">${g.pl[vp].h.map(x=>mpCd(x)).join('')}</div></div>`;
  return h}
 function mpResH(g,bi,vp,spec){const B=g.bd[bi],L=B&&B.last;if(!L)return'';const nm=q=>esc(mpNm(g,q)),me=L.a===vp||L.e===vp,res=me?(L.win===vp?'내가 이겼습니다! 🎉':'내가 졌습니다.'):nm(L.win)+' 승리';
  return`<div class="card"><b>⚔ 쇼다운 결과${g.bh?' · '+(bi+1)+'번 판':''}</b><div class="sdln">${nm(L.a)} ${PN[L.ak]||'폰'} → ${nm(L.e)} ${PN[L.dk]||'폰'}</div><div class="mu">커뮤니티 카드</div><div class="cards">${(L.cm||[]).map((x,i)=>mpFc(x,i,0)).join('')}</div><div class="pbs">${[[L.a,L.pa,L.An],[L.e,L.pd,L.Dn]].map(([q,ids,hn])=>`<div class="pb"><div class="mu">${nm(q)}이 낸 카드${q===vp?' (나)':''} · ${esc(hn||'')}</div><div class="cards">${(ids||[]).map((x,i)=>mpFc(x,i,q!==vp)).join('')}</div></div>`).join('')}</div><b>${L.fold?'방어자가 폴드했습니다. ':''}${res} · ${L.aw?'잡기 성공':'공격 실패, 기물이 원래 자리로 돌아갑니다'}${L.tb?' (무늬로 결정)':''}</b><div class="mu">팟 ${L.pot}칩 → ${nm(L.win)}</div><div class="okr" style="margin-top:10px"><button class="g" data-a="mprok" data-b="${bi}">확인</button>${spec?'<span class="mu">잠시 뒤 자동으로 닫힙니다</span>':''}</div></div>`}
