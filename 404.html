@@ -1200,7 +1200,8 @@ table.hrk td:first-child{width:34%;white-space:normal}table.hrk td:first-child b
 .vit{display:inline-flex!important;align-items:center;gap:4px;min-height:30px!important;padding:3px 8px 3px 5px!important;border-radius:9px;font-size:12px;font-weight:700;border-left:4px solid var(--g)!important;max-width:100%}
 .vit i{font-style:normal;font-size:15px;line-height:1}
 .vit span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vit.off{opacity:.55}
+.vit,.vit span,.vit.off,.vit.used{color:inherit!important;opacity:1!important}
+.vit.off{filter:saturate(.75)}
 .vit.vg4{box-shadow:0 0 0 1px color-mix(in srgb,#a66bff 60%,transparent),0 0 12px color-mix(in srgb,#a66bff 35%,transparent)}
 .vxfx{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
 .vxfx span,.vxtags span{font-size:11.5px;padding:2px 8px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line)}
@@ -1312,7 +1313,7 @@ table.hrk td:first-child{width:34%;white-space:normal}table.hrk td:first-child b
 .vxth b{font-size:14.5px}
 .vxtg{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--mu);margin-top:1px}
 .vxtw{margin-top:6px;font-size:11.5px;color:var(--mu)}
-.vit.used{cursor:help;opacity:.92}
+.vit.used{cursor:help}
 .vxsub{display:flex;align-items:center;gap:6px;margin:10px 0 5px;font-size:12.5px;font-weight:800;color:var(--mu)}
 .vxsub span{font-size:11px;padding:0 6px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line)}
 .vxsv{background:color-mix(in srgb,var(--gr) 22%,var(--surface-2))!important;color:var(--tx)!important;border-color:color-mix(in srgb,var(--gr) 55%,var(--line))!important}
@@ -2853,10 +2854,10 @@ const VXIT={
  joker:['🃏','조커',4,'sd','i1','이번 쇼다운에서 아무 카드나 될 수 있는 와일드카드 1장을 추가로 씁니다. (자동으로 가장 좋은 카드가 됨)'],
  tpress:['⏱','시간 압박',0,'sd','i1','상대의 쇼다운 제한 시간을 15초에서 5초로 줄입니다. (온라인 전용)'],
  seal:['🔒','봉인',1,'sd','i12','이번 쇼다운에서 상대는 더 이상 아이템을 쓸 수 없습니다.'],
- spy:['🕵','상대 카드 엿보기',1,'sd','i2','상대가 낸 카드 1장을 봅니다.'],
- reroll:['🌀','바닥패 바꾸기',0,'sd','i2','공개된 바닥패 1장을 덱에서 새로 뽑은 카드로 바꿉니다. (양쪽 모두 영향)'],
- suit:['♠','무늬 바꾸기',3,'sd','i2','내가 낸 카드 1장의 무늬를 원하는 무늬로 바꿉니다.'],
- num:['➕','숫자 ±1',2,'sd','i2','내가 낸 카드 1장의 숫자를 1 올리거나 내립니다.'],
+ spy:['🕵','상대 카드 엿보기',1,'sd','i12','상대 카드 1장을 봅니다. (공개 전: 상대 손패 중 1장, 공개 후: 상대가 낸 카드 중 1장)'],
+ reroll:['🌀','바닥패 바꾸기',0,'sd','i12','바닥패 1장을 덱에서 새로 뽑은 카드로 바꿉니다. 공개 전에 쓰면 뒷면인 채로 골라서 바꿉니다. (양쪽 모두 영향)'],
+ suit:['♠','무늬 바꾸기',3,'sd','i12','내 카드 1장의 무늬를 원하는 무늬로 바꿉니다. (공개 전: 내 손패, 공개 후: 내가 낸 카드)'],
+ num:['➕','숫자 ±1',2,'sd','i12','내 카드 1장의 숫자를 1 올리거나 내립니다. (공개 전: 내 손패, 공개 후: 내가 낸 카드)'],
  wall:['🧱','벽 세우기',0,'ch','t','빈칸 하나를 3턴 동안 막아서 아무도 지나가거나 들어갈 수 없게 합니다.'],
  swap:['🏃','변경',1,'ch','t','상대에게 공격받고 있는 내 기물 하나를 나의 다른 기물과 자리를 바꿉니다.'],
  promo:['🎖','진급',1,'ch','t','내 폰 하나를 즉시 나이트나 비숍으로 바꿉니다.'],
@@ -2894,7 +2895,7 @@ const vxCardT=x=>x>=0?ST[x/13|0]+RL(2+x%13):'?';
 function vxArr(o,k){if(!Array.isArray(o[k]))o[k]=o[k]&&typeof o[k]==='object'?Object.values(o[k]):[];return o[k]}
 function vxN(){const X=G&&G.vx;if(!X)return null;
  if(G.vr==='item'){['wall','mine','trap','portal','frz','shd','fog','pg','tax','box','ev','ul'].forEach(k=>vxArr(X,k));if(!X.us||typeof X.us!=='object')X.us={};['w','b'].forEach(q=>vxArr(X.us,q));if(!X.it||typeof X.it!=='object')X.it={};['w','b'].forEach(s=>vxArr(X.it,s));if(!X.pv)X.pv={};if(X.nb==null)X.nb=10;if(X.dmz==null)X.dmz=0;
-  const P=G.pend;if(P){if(!P.ix||typeof P.ix!=='object')P.ix={};const I=P.ix;if(!I.xc||typeof I.xc!=='object')I.xc={};if(!I.spy||typeof I.spy!=='object')I.spy={};['w','b'].forEach(s=>vxArr(I.spy,s));if(P.rdy==null)P.rdy=''}}
+  const P=G.pend;if(P){if(!P.ix||typeof P.ix!=='object')P.ix={};const I=P.ix;if(!I.xc||typeof I.xc!=='object')I.xc={};if(!I.spy||typeof I.spy!=='object')I.spy={};['w','b'].forEach(s=>vxArr(I.spy,s));if(I.sph&&typeof I.sph==='object')['w','b'].forEach(s=>vxArr(I.sph,s));if(P.rdy==null)P.rdy=''}}
  if(G.vr==='zh'){if(!X.pk||typeof X.pk!=='object')X.pk={};['w','b'].forEach(s=>vxArr(X.pk,s));vxArr(X,'pr')}
  if(G.vr==='3c'&&!X.ck)X.ck={w:0,b:0};return X}
 function vxRand(){if(!G)return null;const on=!!G.clk;let r=Math.random()*VXGW.reduce((a,b)=>a+b,0),g=0;for(;g<VXGW.length;g++){r-=VXGW[g];if(r<0)break}g=Math.min(g,4);const ks=Object.keys(VXIT).filter(k=>VXIT[k][2]===g&&(on||(k!=='tpress'&&k!=='tthief')));return{k:ks[Math.random()*ks.length|0],u:rndHex(4)}}
@@ -3030,9 +3031,11 @@ const vxPawnOk=(bd,a,b)=>{const ok=(c,q)=>c.toLowerCase()!=='p'||(q>7&&q<56);ret
 const VXST={w:{r:[56,63],n:[57,62],b:[58,61],p:[48,49,50,51,52,53,54,55]},b:{r:[0,7],n:[1,6],b:[2,5],p:[8,9,10,11,12,13,14,15]}};
 function vxRevTypes(s){const c=(G.cap[oth(s)]||[]);return[...new Set(c)].filter(k=>k!=='q'&&k!=='k'&&VXST[s][k].some(q=>vxEmpty(q,s)))}
 /* 대상 고르기 단계: sq(보드 칸) · card(내 손패) · pcard(내가 낸 카드) · cm(바닥패) · opt(선택지) */
+/* 공개 전 바닥패 중 이 사람이 이미 볼 수 있는 칸 (룩 1장, 바닥패 엿보기 2장) */
+function vxCmSeen(P,s,i){const I=P.ix||{};return(i===0&&(s===P.a?G.bd[P.s]:G.bd[P.d])&&(s===P.a?G.bd[P.s]:G.bd[P.d]).toLowerCase()==='r')||((I.pk2||'').includes(s)&&i<2)}
 function vxSpec(k,s){const e=oth(s),M=q=>vxMineP(q,s),NK=q=>M(q)&&G.bd[q].toLowerCase()!=='k',E=q=>vxEmpty(q,s);
  const adj=p=>{const o=[];for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){const R=row(p)+a,F=col(p)+b;if(R<1||R>6||F<0||F>7)continue;const q=R*8+F;if(E(q))o.push(q)}return o};
- const P=G.pend,mp=P?(s===P.a?P.pa:P.pd):[];
+ const P=G.pend,mp=P?(s===P.a?P.pa:P.pd):[],pre=!!P&&P.ph==='i1';
  return({
   wall:[{t:'sq',m:'벽을 세울 빈칸을 고르세요.',ok:E}],
   swap:[{t:'sq',m:'상대에게 공격받고 있는 내 기물을 고르세요.',ok:q=>M(q)&&atk(G.bd,q,e)},{t:'sq',m:'자리를 바꿀 나의 다른 기물을 고르세요.',ok:(q,a)=>M(q)&&q!==a[0]&&vxPawnOk(G.bd,a[0],q)&&vxKS(vxSwapB(G.bd,a[0],q),s)}],
@@ -3050,9 +3053,9 @@ function vxSpec(k,s){const e=oth(s),M=q=>vxMineP(q,s),NK=q=>M(q)&&G.bd[q].toLowe
   fogx:[{t:'sq',m:'상대 화면에서 숨길 내 기물을 고르세요.',ok:M}],
   steal:[{t:'card',m:'상대에게 줄 내 손패 1장을 고르세요.',o:G.h[s].slice()}],
   redraw:[{t:'card',m:'버리고 새로 뽑을 내 손패 1장을 고르세요.',o:G.h[s].slice()}],
-  reroll:[{t:'cm',m:'바꿀 바닥패를 고르세요.',o:P?P.cm.map((x,i)=>[i,x]):[]}],
-  suit:[{t:'pcard',m:'무늬를 바꿀, 내가 낸 카드를 고르세요.',o:mp.slice()},{t:'opt',m:'어떤 무늬로 바꿀까요?',o:[[0,'♠ 스페이드'],[1,'♥ 하트'],[2,'♦ 다이아'],[3,'♣ 클로버']]}],
-  num:[{t:'pcard',m:'숫자를 바꿀, 내가 낸 카드를 고르세요.',o:mp.slice()},{t:'opt',m:'숫자를 어떻게 바꿀까요?',o:[[1,'+1 올리기'],[-1,'-1 내리기']]}]
+  reroll:[{t:'cm',m:pre?'바꿀 바닥패를 고르세요. (아직 뒷면이에요)':'바꿀 바닥패를 고르세요.',o:P?P.cm.map((x,i)=>[i,pre&&!vxCmSeen(P,s,i)?-1:x]):[]}],
+  suit:[{t:'pcard',m:'무늬를 바꿀 카드를 골라주세요.',o:(pre?G.h[s]:mp).slice()},{t:'opt',m:'어떤 무늬로 바꿀까요?',o:[[0,'♠ 스페이드'],[1,'♥ 하트'],[2,'♦ 다이아'],[3,'♣ 클로버']]}],
+  num:[{t:'pcard',m:'숫자를 바꿀 카드를 골라주세요.',o:(pre?G.h[s]:mp).slice()},{t:'opt',m:'숫자를 어떻게 바꿀까요?',o:[[1,'+1 올리기'],[-1,'-1 내리기']]}]
  })[k]||[]}
 /* 실제 적용 (호스트 · AI 대전에서 실행). 문제가 있으면 오류 문장을 돌려주고 아이템은 그대로 남습니다. */
 function vxUse(s,u,a){const X=vxN();if(!X)return'아이템전이 아닙니다.';a=Array.isArray(a)?a:[];const ix=X.it[s].findIndex(x=>x&&x.u===u);if(ix<0)return'가지고 있지 않은 아이템입니다.';const k=X.it[s][ix].k,d=VXIT[k];if(!d)return'알 수 없는 아이템입니다.';
@@ -3095,10 +3098,10 @@ function vxUse(s,u,a){const X=vxN();if(!X)return'아이템전이 아닙니다.';
   case'joker':if((I.jk||'').includes(s))return'이미 조커를 쓰고 있습니다.';I.jk=(I.jk||'')+s;break;
   case'tpress':I.tp=(I.tp||'')+e;break;
   case'seal':I.seal=(I.seal||'')+e;break;
-  case'spy':{const op=(e===P.a?P.pa:P.pd),sp2=I.spy[s]||(I.spy[s]=[]),c=op.map((_,i)=>i).filter(i=>!sp2.includes(i));if(!c.length)return'더 볼 카드가 없습니다.';sp2.push(c[Math.random()*c.length|0]);break}
+  case'spy':{if(P.ph==='i1'){const sh=I.sph||(I.sph={}),l=vxArr(sh,s),c=G.h[e].filter(x=>!l.includes(x));if(!c.length)return'더 볼 카드가 없습니다.';l.push(c[Math.random()*c.length|0]);msg+=' → 상대 손패 1장 확인';break}const op=(e===P.a?P.pa:P.pd),sp2=I.spy[s]||(I.spy[s]=[]),c=op.map((_,i)=>i).filter(i=>!sp2.includes(i));if(!c.length)return'더 볼 카드가 없습니다.';sp2.push(c[Math.random()*c.length|0]);break}
   case'reroll':{P.cm[a[0]]=vxDraw();msg+=' → 바닥패 1장 교체';break}
   case'suit':case'num':{const id=a[0],r=id%13,su=id/13|0;let nid;if(k==='suit'){if(a[1]===su)return'이미 그 무늬입니다.';nid=a[1]*13+r}else{const nr=r+a[1];if(nr<0||nr>12)return a[1]>0?'A보다 높일 수 없습니다.':'2보다 낮출 수 없습니다.';nid=su*13+nr}
-   if(G.h[s].includes(nid))return'내 손패에 같은 카드가 이미 있어서 바꿀 수 없습니다.';const pl=s===P.a?P.pa:P.pd,pi=pl.indexOf(id),hi=G.h[s].indexOf(id);if(pi<0)return'내가 낸 카드가 아닙니다.';pl[pi]=nid;if(hi>=0)G.h[s][hi]=nid;msg+=' ('+vxCardT(id)+' → '+vxCardT(nid)+')';break}
+   if(G.h[s].includes(nid))return'내 손패에 같은 카드가 이미 있어서 바꿀 수 없습니다.';const pl=s===P.a?P.pa:P.pd,pi=pl.indexOf(id),hi=G.h[s].indexOf(id);if(P.ph==='i1'){if(hi<0)return'내 손패에 없는 카드입니다.';G.h[s][hi]=nid;msg+=' → 손패 1장 변경';break}if(pi<0)return'내가 낸 카드가 아닙니다.';pl[pi]=nid;if(hi>=0)G.h[s][hi]=nid;msg+=' → 낸 카드 1장 변경';break}
   case'allin':if(s!==P.e)return'내가 방어자일 때만 효과가 있습니다. (칩은 공격자만 올립니다)';I.ad=(I.ad||'')+s;break;
   case'insure':if((I.ins||'').includes(s))return'이미 사용했습니다.';I.ins=(I.ins||'')+s;break;
   case'dbl':I.dbl=(I.dbl||0)+1;break;
@@ -3229,7 +3232,7 @@ function vxSdInfoH(P){const I=P.ix||{},v=me,spec=!v||mode==='spec',o=[],open=P.p
  if(!spec&&(I.fo||'').includes(v))o.push(`<div class="vxl2"><b>📢 상대 손패 (강제 공개)</b><div class="cards sm">${cs(G.h[oth(v)]||[])}</div></div>`);
  if(!spec&&(I.pk2||'').includes(v)&&!open)o.push(`<div class="vxl2"><b>👁 미리 본 바닥패 2장</b><div class="cards sm">${cs(P.cm.slice(0,2))}</div></div>`);
  ['w','b'].forEach(s=>{const x=I.xc&&I.xc[s];if(x==null)return;if(s===v||open||spec)o.push(`<div class="vxl2"><b>🔢 ${s===v?'내':NM[s]} 전용 바닥패</b><div class="cards sm">${cs([x])}</div></div>`);else o.push(`<div class="vxl2"><b>🔢 ${NM[s]}이 바닥패 +1을 썼습니다</b></div>`)});
- if(!spec){const sp=(I.spy&&I.spy[v])||[],e=oth(v),op=e===P.a?P.pa:P.pd;if(sp.length)o.push(`<div class="vxl2"><b>🕵 엿본 상대 카드</b><div class="cards sm">${cs(sp.map(i=>op[i]))}</div></div>`)}
+ if(!spec){const sp=(I.spy&&I.spy[v])||[],e=oth(v),op=e===P.a?P.pa:P.pd;if(sp.length)o.push(`<div class="vxl2"><b>🕵 엿본 상대 카드</b><div class="cards sm">${cs(sp.map(i=>op[i]))}</div></div>`);const sh=(I.sph&&I.sph[v])||[];if(sh.length)o.push(`<div class="vxl2"><b>🕵 엿본 상대 손패</b><div class="cards sm">${cs(sh)}</div></div>`)}
  const tg=[];if(I.jk)tg.push('🃏 조커: '+ns(I.jk));if(I.seal)tg.push('🔒 봉인됨: '+ns(I.seal));if(I.dbl)tg.push('💰 팟 ×'+Math.pow(2,I.dbl));if(I.ins)tg.push('🧯 보험: '+ns(I.ins));if(I.ad)tg.push('💸 올인 방어 (상한 5칩)');if(I.bon)tg.push('👑 족보 보너스: '+ns(I.bon));if(I.ante)tg.push('🎫 앤티 면제: '+ns(I.ante));if(I.tp)tg.push('⏱ 시간 압박: '+ns(I.tp));if(I.fo)tg.push('📢 강제 공개: '+ns(I.fo.split('').map(oth).join('')));
  if(tg.length)o.push(`<div class="vxtags">${tg.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`);return o.join('')}
 function vxSdDeco(){const o2=$('#sd');if(!o2||o2.style.display==='none'||G.vr!=='item')return;const box=o2.firstElementChild;if(!box)return;box.querySelectorAll('.vxsd').forEach(n=>n.remove());const P=G.pend,L=G.last,c1=box.querySelector('.card');if(!c1)return;let ch=0;
